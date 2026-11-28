@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T22:44:18.562Z",
+  "generatedAt": "2026-11-28T23:43:38.866Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,78 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2845,
+      "title": "Refresh the ZWO AM5 USB and Wi-Fi ConformU reports for 6.0",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2845",
+      "author": "pauleyj",
+      "base": "stable/6.0",
+      "mergedAt": "2026-11-28T23:33:16Z",
+      "additions": 889,
+      "deletions": 887,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The official compatibility test results for the ZWO AM5 mount were re-run on real hardware with the 6.0 beta build, over both USB and Wi-Fi, and both passed with no errors or warnings. The team also checked by hand several 6.0 behaviors that simulated tests can't prove, such as unplugging one connection without affecting the other, and recorded which checks passed and which could not be run (one needs a second mount). Only test reports and notes changed, no code.",
+      "category": "docs",
+      "summaryHash": "b3cc476f7557c1b2958e59658d062fd43814afcf"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2847,
+      "title": "Add an opt-in per-client MoveAxis lease and a 10 s silence stop while a MoveAxis runs",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2847",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-28T23:19:28Z",
+      "additions": 911,
+      "deletions": 35,
+      "changedFiles": 13,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds a safety net for when software is manually nudging a telescope mount and then crashes or loses its connection. Client programs can now ask for a short time limit of 1 to 30 seconds, and the mount stops on its own if that program doesn't renew it in time. Separately, a nudged mount with no requests coming in from anyone now stops after 10 seconds instead of 30. This is a deliberate change in default behavior, chosen based on how long real tools and tests normally go quiet, and it comes with new tests and documentation.",
+      "category": "feature",
+      "summaryHash": "d97f9dac9ca9d4e5bb1219f909cf693e439398a2"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2844,
+      "title": "Refresh the QHY miniCam8M camera and CFW ConformU reports for 6.0",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2844",
+      "author": "pauleyj",
+      "base": "stable/6.0",
+      "mergedAt": "2026-11-28T23:13:47Z",
+      "additions": 446,
+      "deletions": 442,
+      "changedFiles": 5,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The official compatibility test results for the QHY miniCam8M camera and its built-in filter wheel were re-run on real hardware with the 6.0 beta build, and both passed cleanly. Hands-on checks confirmed several 6.0 fixes, including recovering after a USB cable is pulled and a stuck filter wheel move now failing instead of hanging. One check did not pass: the wheel still shows as connected after the camera is unplugged, which is a known limit of the camera maker's software. Only test reports and documentation changed, no code.",
+      "category": "docs",
+      "summaryHash": "bc25a3c26fc9b18baa1b125e668d03dd843601b4"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2842,
+      "title": "Merge stable/6.0 into main for the 6.0.0-beta.6 merge-down",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2842",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-28T23:02:08Z",
+      "additions": 658,
+      "deletions": 48,
+      "changedFiles": 15,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Brings the fixes from the 6.0 beta 6 release into the main development line so the next version doesn't lose them. The fixes for three mount brands had already been copied over separately. This merge adds two more: ZWO cameras now respond right away when an exposure is cancelled instead of freezing for up to about 3 seconds, and devices that are working normally are no longer wrongly reported as disconnected. The camera change was measured on real hardware for the beta, but on the main line it has only been checked with simulated tests.",
+      "category": "fix",
+      "summaryHash": "82774caa5d511c1dacf78944e0486ca76dafeb40"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 2843,
