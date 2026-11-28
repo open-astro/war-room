@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T14:13:41.527Z",
+  "generatedAt": "2026-11-28T15:51:39.251Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -23,9 +23,9 @@
       "labels": [
         "safe-to-review"
       ],
-      "summary": null,
-      "category": null,
-      "summaryHash": null
+      "summary": "This is a test-only change that stops some nightly test failures that were false alarms. Seven stress tests for the dome, camera, cover calibrator and filter wheel drivers ran their workload for one fixed, short burst. Under the slower memory-checking nightly build, that burst could end before a single command reached a connected device. The tests now repeat the burst, up to eight times, until the command gets through, which is the same fix earlier tests already received. The product itself is unchanged, and the code matches what the description says.",
+      "category": "tests",
+      "summaryHash": "74185176685de123a824bff2eb3aa79969b10e9b"
     },
     {
       "repo": "open-astro/AlpacaBridge",
