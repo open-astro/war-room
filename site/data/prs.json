@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T15:51:39.251Z",
+  "generatedAt": "2026-11-28T22:44:18.562Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2843,
+      "title": "Refresh the ZWO EFW ConformU report for 6.0",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2843",
+      "author": "pauleyj",
+      "base": "stable/6.0",
+      "mergedAt": "2026-11-28T22:23:35Z",
+      "additions": 141,
+      "deletions": 137,
+      "changedFiles": 3,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This updates the official compatibility test results for the ZWO filter wheel so they reflect the upcoming 6.0 release instead of the older 5.0.2 version. The new run on real hardware passed the standard ASCOM conformance test with no errors or warnings. It also records extra hands-on checks for recent 6.0 changes: unplugging and replugging the wheel, reading its position while it moves, and showing its firmware version. These all passed. No program code changed, only the test report and the supporting notes and changelog.",
+      "category": "docs",
+      "summaryHash": "94e0e109f0205135612f461de45886ed7e861c9c"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 2841,
