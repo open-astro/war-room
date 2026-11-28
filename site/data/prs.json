@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T13:52:09.431Z",
+  "generatedAt": "2026-11-28T14:13:41.527Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2841,
+      "title": "Storm the newer remotealpaca stress cases until their check lands (#2839, #2840)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2841",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-28T13:58:34Z",
+      "additions": 26,
+      "deletions": 9,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": null,
+      "category": null,
+      "summaryHash": null
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 2838,
