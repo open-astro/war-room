@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T12:53:03.091Z",
+  "generatedAt": "2026-11-28T13:52:09.431Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,60 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2838,
+      "title": "Bisque: a retired FindHome no longer reads as homing or still homes (#2809 follow-up)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2838",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-28T13:17:50Z",
+      "additions": 49,
+      "deletions": 6,
+      "changedFiles": 3,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes two problems with the \"go to home position\" command on telescopes controlled through TheSkyX. If a user stopped the mount while it was homing, the software could keep reporting the telescope as moving and refuse guiding corrections. A cancelled home could also still be sent to the telescope after it had been called off. Now stopping or aborting during a home ends it cleanly, and new tests cover both cases.",
+      "category": "fix",
+      "summaryHash": "ee6966be82dc707cd565b7fd77aac90b1842e36b"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2834,
+      "title": "SynScan: port the no-repeat of a refused GOTO and the Park fault test to main (#2763, #2811)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2834",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-28T13:11:53Z",
+      "additions": 455,
+      "deletions": 16,
+      "changedFiles": 10,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Brings two SynScan telescope fixes from the stable release line into the main development line. Before, when a move to a target ended far from where it was aimed, the driver always tried the move once more. Now it only tries again if the mount actually travelled most of the way there. A move the handset refused, or one a safety limit stopped short, now fails straight away with a clear message instead of being blindly repeated. A test for parking when the mount fails was also made more reliable. This was checked only against simulated hardware, not a real mount.",
+      "category": "fix",
+      "summaryHash": "596c1ae21bd35a315dbdd6c2214941a4a482e4b2"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2836,
+      "title": "iOptron: port the verified stops, bound-stop Tracking and Sync pier side to main (#2760, #2761, #2762)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2836",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-28T13:06:40Z",
+      "additions": 692,
+      "deletions": 18,
+      "changedFiles": 9,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Brings three iOptron telescope fixes from the stable release line into the main development line. After an emergency stop, or the automatic stop when a move runs past five minutes, the driver now checks that the mount really stopped and sends the stop again (up to three times) if it did not. After that automatic stop, star tracking is turned back on unless the user changed it in the meantime. Which side of the mount the telescope is on is now reported correctly after the user recalibrates its position. Part of the original stable fix was not ported because the main line already handles that case another way, and all testing was done on simulated hardware only.",
+      "category": "fix",
+      "summaryHash": "743488b643ef7b9c36cfc59d14b29c65de1cf9fc"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 2837,
