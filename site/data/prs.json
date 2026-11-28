@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T09:55:34.870Z",
+  "generatedAt": "2026-11-28T12:53:03.091Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,42 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2837,
+      "title": "Add ZWO AM and OnStep mount fakes on the shared motion model",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2837",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-28T12:17:59Z",
+      "additions": 1908,
+      "deletions": 16,
+      "changedFiles": 17,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The simulated ZWO AM and OnStep telescope mounts used in automated compatibility testing now actually move like real mounts: slewing takes time, tracking holds position, and parking and homing behave realistically. Before, they just returned fixed canned answers. With this change the ZWO AM mount now runs the full standard compatibility check in automated testing. The OnStep mount stays on hold because the more realistic simulation exposed a real bug in the OnStep driver (it accepts a 'stop moving' command while parked when it should refuse), which is left for a later fix. This is test infrastructure only and does not change the drivers themselves.",
+      "category": "tests",
+      "summaryHash": "b3c621b4094a6ae804a8240eb1735685c4fd5967"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2835,
+      "title": "Bisque: port Park and FindHome returning at once to main (#2809)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2835",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-28T12:17:59Z",
+      "additions": 490,
+      "deletions": 169,
+      "changedFiles": 7,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "For telescopes controlled through TheSkyX (Bisque), the Park and Find Home commands now return immediately instead of making the client wait. Before, a park took about 12 seconds and a home about 21 seconds. The mount still reports that it is moving until it finishes, and any failure is reported afterward through the mount's status. This brings a fix already made on the 6.0 stable branch onto the main development branch. It has only been tested against simulated equipment, not real hardware, and apps that expected these calls to wait until done will now need to watch the mount's 'moving' status instead.",
+      "category": "fix",
+      "summaryHash": "dab891773f2e805c846a7719232a69dc7434ae18"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 2833,
