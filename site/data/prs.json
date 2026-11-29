@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T07:36:36.694Z",
+  "generatedAt": "2026-11-29T11:01:29.274Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,42 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2876,
+      "title": "Clear the MoveAxis-running flag on stops that do not go through a route",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2876",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-29T10:39:17Z",
+      "additions": 285,
+      "deletions": 4,
+      "changedFiles": 25,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "When a telescope's manual movement stops in some way other than a client's request (the driver's built-in 60-second safety cutoff, the server's own stop after a client goes quiet, or a stop sent while reconnecting), the server now records that movement as finished. Before, it could still think a manual move was running, so a later slew started some other way could get the short 10-second safety timeout instead of the configured one. Nothing triggered this problem today, so it fixes a hidden issue before it can bite. The fix covers eight mount brands and comes with new tests and updated docs, matching the description.",
+      "category": "fix",
+      "summaryHash": "f96ea8fb3a17db81febe25b9e01e30ca545a70f7"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2875,
+      "title": "Merge stable/6.0 into main after the 6.0.0-beta.6 merge-down",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2875",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-29T10:35:41Z",
+      "additions": 3776,
+      "deletions": 3080,
+      "changedFiles": 40,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This brings the fixes from the 6.0 beta line into the main development line so the next release includes them. It carries a Sky-Watcher fix so a mount that is still braking after an abort keeps reporting that it is moving, a ZWO camera change that waits up to 5 seconds for a cancelled exposure to finish before starting a new one or changing frame size, a ZWO frame-format fix for long exposures, fixes for unreliable automated tests, and refreshed compatibility test reports for several cameras and mounts. Two of the fixes had to be adapted to changes already on the main line. The Sky-Watcher fix was checked on real hardware only on the beta line, and only against a simulated mount here.",
+      "category": "chore",
+      "summaryHash": "53de497b8f3d8dd2a699e4de817ac4a61aea9efe"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 2874,
