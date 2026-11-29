@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T21:25:22.800Z",
+  "generatedAt": "2026-11-29T22:24:53.539Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,96 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2937,
+      "title": "Release 6.0.0-beta.7",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2937",
+      "author": "diegopereiran",
+      "base": "stable/6.0",
+      "mergedAt": "2026-11-29T22:15:56Z",
+      "additions": 338,
+      "deletions": 4,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Prepares the 6.0.0-beta.7 test release. It updates the version number and dates and adds plain-language release notes. This beta collects recent fixes for ZWO cameras, including the abort problems affecting ASI120MM Mini owners, and a Sky-Watcher mount stop fix, so testers can get them now. There are no code changes, only version files and documentation.",
+      "category": "chore",
+      "summaryHash": "8755b3a37c58a3438f61e73d5c11fed0b0c715f7"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2936,
+      "title": "WandererAstro box fake: make the status frame follow switch commands (ISSUE#2877 - 11)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2936",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-29T21:58:23Z",
+      "additions": 145,
+      "deletions": 4,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This is a test-only change for the WandererAstro power box. The pretend box used in tests now updates its reported state when a switch is changed, and it ignores values the real box would reject. Before, tests could not confirm that a switch change actually reached the box and came back. A new test now checks this for all twelve controllable outputs. Nothing changes for users.",
+      "category": "tests",
+      "summaryHash": "eb3b982f881aee10bfed05c15af202975ead695b"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2935,
+      "title": "Report driver_limits false on ZWO AM in motionsafety (#2819 follow-up)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2935",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-29T21:37:39Z",
+      "additions": 13,
+      "deletions": 7,
+      "changedFiles": 5,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "ZWO AM mounts no longer claim that their built-in safety limits fully protect every slew. The mount's meridian limit is only documented for tracking, and the software never reads it, so the mount now reports that it does not provide full limits. Client apps such as polar-alignment tools will keep their own limits on these mounts, which is the safer choice. This change was meant for an earlier pull request but missed it, and no released version reported the old value.",
+      "category": "fix",
+      "summaryHash": "17ea1346c6a7e325b25bca2aa4cf79a645ce203e"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2915,
+      "title": "Give FindHome, AutoHome and the CGX home one shared home-search bound",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2915",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-29T21:32:14Z",
+      "additions": 740,
+      "deletions": 98,
+      "changedFiles": 24,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Every mount's \"find home\" search now has the same 5-minute time limit. If a mount is still searching when the limit runs out, it is told to stop, and the software confirms that it really stopped. Before, some mounts (NexStar, ZWO AM, and iOptron's go-to-home) had no limit at all, so an unattended mount could keep moving indefinitely. Others had shorter limits or gave up without sending a stop. This branch also includes the earlier Park time-limit work from #2911 that it was built on, so it brings both changes into the main code together.",
+      "category": "fix",
+      "summaryHash": "e8bc694d3fac1457bd725ffe7a6b4d91aa12b0e2"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2925,
+      "title": "Bring the Astroasis driver code to 100% line coverage (ISSUE#2877 - 2)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2925",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-29T21:25:41Z",
+      "additions": 629,
+      "deletions": 53,
+      "changedFiles": 7,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This is a test-only change for the Astroasis Oasis focuser driver. Almost every line of its code is now exercised by tests, using a pretend USB layer so tests can never touch a real device. It adds 19 new test cases and found no bugs. Nothing changes for users. One line still shows as untested on the author's machine but not in the official CI report.",
+      "category": "tests",
+      "summaryHash": "448e151cc5b7af6d89dad4534525bd1a1b6493ee"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 2928,
