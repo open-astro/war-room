@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T22:24:53.539Z",
+  "generatedAt": "2026-11-29T23:23:43.576Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,114 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2939,
+      "title": "Bring the QHY driver code to 100% line coverage (ISSUE#2877 - 9)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2939",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-29T23:21:49Z",
+      "additions": 1787,
+      "deletions": 181,
+      "changedFiles": 25,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This adds 79 automated tests so that every line of the QHY camera, filter wheel and focuser code now runs during testing. The tests use fake devices and fake device folders, so they never touch real hardware on the machine running them. Along the way it tidies the code and removes safety checks that could never trigger. It is meant to change nothing for users, except that an absurdly oversized camera frame is now rejected with a slightly different error message.",
+      "category": "tests",
+      "summaryHash": "dc2b7dc923e89d8e654b9b2e08f6c91502eb24a4"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2946,
+      "title": "Fix remotealpaca Telescope rate offsets with a shared rate-offset model (#2923)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2946",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-29T23:16:43Z",
+      "additions": 635,
+      "deletions": 58,
+      "changedFiles": 10,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes telescopes connected through the Remote Alpaca proxy, which reported position slightly behind when a client asked the mount to drift at a custom speed. Compatibility testing measured that speed as 12 to 16% too slow. While such a drift is running, the server now estimates the current position from the last reading plus the drift since, so the reported motion matches what was asked. The same estimating logic already worked for OnStep mounts, and it is now shared between the two drivers with no intended change for OnStep.",
+      "category": "fix",
+      "summaryHash": "280f370bf7139f1973f9169d8221e2f4b2ee5517"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2949,
+      "title": "Cover the WiFi manager with a fake NetworkManager bus (ISSUE#2877 - 12)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2949",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-29T23:13:36Z",
+      "additions": 2942,
+      "deletions": 86,
+      "changedFiles": 8,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This adds a pretend network service so the Wi-Fi settings code behind the web UI can be fully tested without touching a real network. Writing those tests uncovered a real bug, which this also fixes: after the first request, each Wi-Fi hardware request read the reply meant for the previous one. As a result, a refused Wi-Fi country change was reported as successful and saved, and a check for the hotspot adapter type never worked. The rest of the code changes are tidying with no intended change in behavior.",
+      "category": "fix",
+      "summaryHash": "e93e67d3396649bce5f829910926af74d4c2aea5"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2948,
+      "title": "Merge stable/6.0 into main",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2948",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-29T23:01:10Z",
+      "additions": 418,
+      "deletions": 7,
+      "changedFiles": 6,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Brings the latest fixes from the 6.0 beta line into the main development line, after the 6.0.0-beta.7 release. The main carried fix is for the ZWO ASI120MM Mini camera, where the next long exposure after a cancelled one kept failing with an \"early frame\" error. The merge also removes two duplicated test helpers that would otherwise have broken the build, and keeps the main line's own version number.",
+      "category": "fix",
+      "summaryHash": "d87d017cb7af1b0525b8f278eb69c362cb9c3a03"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2938,
+      "title": "Fix watchdog stop clearing a MoveAxis noted during the stop",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2938",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-29T22:43:17Z",
+      "additions": 72,
+      "deletions": 11,
+      "changedFiles": 5,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes a timing edge case in the telescope safety watchdog, which stops the mount when a client goes silent. If a client sent a manual \"move axis\" command at the moment the watchdog was stopping the mount, the watchdog also erased that new command's safety tracking. That left the move protected only by the 60-second hard limit. Now the watchdog only clears moves that existed before its stop began, so a move sent during the stop keeps its shorter safety timeout.",
+      "category": "fix",
+      "summaryHash": "30c519b963eb994468630e19fd35cb4ea9180513"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2941,
+      "title": "Tests: fix three fake-clock flakes in Celestron and OnStep driver tests",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2941",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-29T22:33:55Z",
+      "additions": 12,
+      "deletions": 2,
+      "changedFiles": 3,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This is a test-only change that fixes driver tests failing at random on busy build machines, with no change to the drivers themselves. The description says it fixes three tests, two for Celestron and one for OnStep. However, the code only changes the two Celestron tests, and the OnStep fix it describes is not in this change.",
+      "category": "tests",
+      "summaryHash": "8f64bad7f9b896f1e252ad1047fc3625906a980b"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 2937,
