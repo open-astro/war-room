@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T00:42:50.195Z",
+  "generatedAt": "2026-11-29T01:41:42.137Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2860,
+      "title": "Validate Uranus-C PRO and ASIAIR Pro switch on ConformU 4.6.0-rc.1",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2860",
+      "author": "joeytroy",
+      "base": "stable/6.0",
+      "mergedAt": "2026-11-29T01:02:04Z",
+      "additions": 938,
+      "deletions": 939,
+      "changedFiles": 5,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Three devices were re-tested against the upcoming 6.0 release using the latest version of the standard compatibility checker, and all passed with no errors or issues: the Player One Uranus-C PRO camera, its heater and fan control, and the ZWO ASIAIR Pro power outlets. The new test reports replace older ones from earlier versions, giving the 6.0 release current proof that these devices work. The notes also record that the ASIAIR Pro's outlets correctly stay off after a cold start, and that unplugging the camera's cable still isn't detected, which is a known, already-tracked gap and not new in 6.0. No driver code changed; this is test evidence and documentation only.",
+      "category": "docs",
+      "summaryHash": "392b61f667a9abea36d04215869731a25b2755de"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 2848,
