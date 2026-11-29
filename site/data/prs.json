@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T23:43:38.866Z",
+  "generatedAt": "2026-11-29T00:42:50.195Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2848,
+      "title": "ZWO camera: StartExposure and ROI setters wait out the aborted body's SDK stop",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2848",
+      "author": "diegopereiran",
+      "base": "stable/6.0",
+      "mergedAt": "2026-11-29T00:31:29Z",
+      "additions": 252,
+      "deletions": 18,
+      "changedFiles": 7,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes a problem with ZWO cameras where starting a new exposure, or changing the image size, binning or crop position, right after cancelling an exposure was refused with an error. That happened because the camera can take from under half a second up to about 3 seconds to fully stop, and the server only waited 2 seconds for new exposures and not at all for size changes. The server now waits up to 5 seconds for the camera to finish stopping in both cases, so these requests succeed instead of making the user retry. Other camera brands keep their existing 2-second wait, and the change comes with new tests and updated design notes; the main ZWO driver code change was not shown in the diff, so it could only be checked against the description and tests.",
+      "category": "fix",
+      "summaryHash": "390e72f24bc6982fe1998b69a36e066203b773aa"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 2845,
