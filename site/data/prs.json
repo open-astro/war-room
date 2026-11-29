@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T12:33:09.564Z",
+  "generatedAt": "2026-11-29T13:31:58.471Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,60 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2909,
+      "title": "Celestron NexStar: refuse Tracking while parked, land a short blocking slew on L (#2692)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2909",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-29T12:59:34Z",
+      "additions": 95,
+      "deletions": 17,
+      "changedFiles": 7,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The Celestron NexStar telescope driver now refuses to turn on tracking while the mount is parked, as the telescope standard requires. A short slew that waits until it finishes now ends as soon as the mount reports it has arrived, instead of always waiting a fixed 8 seconds while the target drifted away. The automated compatibility check for this driver still cannot be switched on, because slews still land outside its accuracy limit due to a built-in aiming correction that was left alone on purpose. The PR also fixes an unrelated, already-existing flaky test that broke one of the automated build runs.",
+      "category": "fix",
+      "summaryHash": "bb1c75098647a1d9dd1643430fb99041a88f2f47"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2914,
+      "title": "fix(zwo): write the format at the fast clock before every long exposure (#2912)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2914",
+      "author": "diegopereiran",
+      "base": "stable/6.0",
+      "mergedAt": "2026-11-29T12:43:10Z",
+      "additions": 89,
+      "deletions": 6,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes a problem on the ZWO ASI120MM Mini camera where, after a long exposure was cancelled, every following long exposure failed because the camera handed back an old frame too early. Before each exposure longer than a tenth of a second, the driver now sets up the camera's image settings twice, first at a short exposure setting and then at the real one, which cleared the problem in tests on the real camera. The fix is confirmed on real hardware only for 2-second exposures so far, and the longer 4 and 5 second cases from the bug report still need to be checked there.",
+      "category": "fix",
+      "summaryHash": "f39b18ee5cbd9b1fede1bd3b0dd8bc294279c805"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2908,
+      "title": "iOptron: refuse site latitude/longitude writes during motion",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2908",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-29T12:39:11Z",
+      "additions": 316,
+      "deletions": 0,
+      "changedFiles": 6,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The iOptron telescope driver now refuses to change the observing site's latitude or longitude while the mount is moving, because the mount uses those values to work out its safety limits mid-motion. Moving the site to the other hemisphere is only allowed when the mount is parked or at its home position, while small changes within the same hemisphere still work during tracking. This is marked as a breaking change, so users may need to set their site before slewing or park the mount first. Accepted changes are now recorded in the log with the old and new values.",
+      "category": "feature",
+      "summaryHash": "84783feab551401caf6beea50a3bbb5be8d2046c"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 2910,
