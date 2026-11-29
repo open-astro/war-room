@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T05:38:22.886Z",
+  "generatedAt": "2026-11-29T06:37:40.402Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,78 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2862,
+      "title": "[6.0] ZWO camera: rewrite the frame format at its exposure's clock",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2862",
+      "author": "diegopereiran",
+      "base": "stable/6.0",
+      "mergedAt": "2026-11-29T06:31:29Z",
+      "additions": 672,
+      "deletions": 550,
+      "changedFiles": 8,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes a problem where certain ZWO cameras (seen on an ASI120MM Mini on a Raspberry Pi 4) could lock up during long exposures and fail every frame until the camera was unplugged from power. An earlier fix had changed the camera's settings in a way that clashed with exposures longer than a tenth of a second; the camera now re-applies its frame settings to match each exposure, the way the older 5.0.2 release did. Long exposures go back to the slower, reliable data speed, while short exposures keep the faster one. Tests and compatibility reports were also updated, and the code matches the description.",
+      "category": "fix",
+      "summaryHash": "58f75243fcb92a57986f902b6ee2d3f5a888d3ad"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2873,
+      "title": "[6.0] Sky-Watcher: AbortSlew reads Slewing until a braking board stops (#2872)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2873",
+      "author": "diegopereiran",
+      "base": "stable/6.0",
+      "mergedAt": "2026-11-29T06:17:55Z",
+      "additions": 324,
+      "deletions": 14,
+      "changedFiles": 6,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes Sky-Watcher mounts reporting themselves as stopped right after an abort, while the motors were actually still slowing down. On the test mount, the telescope kept moving about two degrees after an abort and then wrongly reported that the stop had failed. The software now keeps saying the mount is moving until it truly comes to rest, and it treats a mount that is slowing down as a stop that is working. Mounts that stop instantly behave as before. The fix passed simulated tests but has not yet been tried on the real mount.",
+      "category": "fix",
+      "summaryHash": "fc01894941a1d7d3d88224f26b708644c51878c4"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2871,
+      "title": "Wait for the reply to a raw read sent blind, and make CommandBool read its reply",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2871",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-29T06:11:47Z",
+      "additions": 175,
+      "deletions": 41,
+      "changedFiles": 10,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes a mix-up in how four telescope mount drivers (iOptron, OnStep, Celestron NexStar and SynScan) handle raw commands sent by other programs. Before, the software sometimes sent a question to the mount without waiting for the answer, so a slow reply could be mistaken for the answer to the next command. In one case it also always reported \"yes\" without checking what the mount said. Now every allowed question waits for its own answer, and yes-or-no commands return what the mount actually said, which may change results for programs that relied on the old always-yes behavior.",
+      "category": "fix",
+      "summaryHash": "4c89dae49bef10f27038d19290517f54ccb5618d"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2867,
+      "title": "Count a MoveAxis noted late after another client's stop as running",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2867",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-29T05:44:18Z",
+      "additions": 44,
+      "deletions": 10,
+      "changedFiles": 6,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Closes a safety gap where a telescope could keep moving longer than intended if two programs sent commands at nearly the same moment. If one program started moving the mount while another sent a stop or a GoTo, the movement could slip past the 10-second safety shutoff and fall back to the slower 30-second one. The software now still counts that movement as running, so the 10-second safety stop applies. It has been tested in simulation only, not on real hardware.",
+      "category": "fix",
+      "summaryHash": "e24db09d8f44b07d0072dc80f91b3db42dd7762c"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 2868,
