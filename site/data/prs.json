@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T04:39:15.871Z",
+  "generatedAt": "2026-11-29T05:38:22.886Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,42 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2868,
+      "title": "ZWO EAF fake: travel at the rig EAFN's measured rate",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2868",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-29T05:37:40Z",
+      "additions": 151,
+      "deletions": 5,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The simulated ZWO focuser used in automated tests now moves gradually at the speed measured on the real hardware (about 500 steps per second), instead of jumping straight to its destination. It also copies how the real unit behaves when it is stopped, given a second move while already moving, or sent below zero, so tests can check how the software behaves while a move is in progress. This is test-only and does not change the shipped software, though it makes one compatibility test run about 2 seconds longer. While testing, the author noted that a new move request sent during a move is refused rather than redirected; that behaviour was left unchanged.",
+      "category": "tests",
+      "summaryHash": "b80ad9ee54c840fce3235825d0a696fa7eeca7f6"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2865,
+      "title": "Refresh the ZWO EAFN ConformU report for 6.0.0-beta.6",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2865",
+      "author": "diegopereiran",
+      "base": "stable/6.0",
+      "mergedAt": "2026-11-29T04:40:11Z",
+      "additions": 89,
+      "deletions": 86,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The saved compatibility test report for the ZWO EAFN focuser has been rerun on the real hardware against the current 6.0 beta 6 build, replacing an older report from beta 1. The new run passes the standard ASCOM compatibility check with no errors, warnings or slow responses. Only the report and a changelog note changed, with no code changes.",
+      "category": "docs",
+      "summaryHash": "d8db0946e9e51d2cf31a0c09cca6d866e22a5ccf"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 2864,
