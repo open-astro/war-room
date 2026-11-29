@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T01:41:42.137Z",
+  "generatedAt": "2026-11-29T03:40:11.949Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2846,
+      "title": "Refuse raw motion, limit, site and time commands through Command* on six telescope drivers",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2846",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-29T03:15:14Z",
+      "additions": 1309,
+      "deletions": 74,
+      "changedFiles": 38,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Six telescope drivers (iOptron, ZWO AM, OnStep, Sky-Watcher, Celestron NexStar and SynScan) no longer pass any raw command a network client sends straight to the mount. Before, anyone on the local network could use this back door to slew, park or move the telescope, or change its limits, location or clock, skipping all of the server's safety checks. Now only a fixed list of harmless read-only queries goes through and everything else is refused, unless an owner ticks a new \"Allow raw motion commands\" box for that device in the web settings page (off by default). This is marked as a breaking change for anyone who relied on sending motion commands this way, and the author notes some smaller existing quirks in these raw commands that were left for a separate fix.",
+      "category": "feature",
+      "summaryHash": "11c2abb7333ebba2ec52ba97c3ef393bc741b67f"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 2860,
