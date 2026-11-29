@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T13:31:58.471Z",
+  "generatedAt": "2026-11-29T20:26:47.404Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,42 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2916,
+      "title": "Tests: wait for both zero-rate commands in the SynScan #2416 synchronous slew leg",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2916",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-29T19:59:02Z",
+      "additions": 4,
+      "deletions": 2,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Test-only fix for an automated check on the SynScan telescope driver that sometimes failed by chance, turning unrelated pull requests red. The check was counting the mount's stop commands too early, after only the first of two had arrived; it now waits for both. No telescope behavior changes.",
+      "category": "tests",
+      "summaryHash": "1130ba56dbe2c742e318033ff528e949d4e0415a"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2918,
+      "title": "Tests: keep four NexStar slews west of the meridian at any host hour",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2918",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-29T19:58:45Z",
+      "additions": 11,
+      "deletions": 3,
+      "changedFiles": 3,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Test-only fix for four checks on the Celestron NexStar telescope driver that failed during certain hours of every day, breaking unrelated pull requests. The driver works out where the sky is from the computer's real clock, but these tests aimed at fixed sky positions or used a simulated mount stuck on a fixed date, so at some hours the target looked like it needed a move the driver deliberately refuses. The tests now use the real clock and aim at a spot that is safe at any hour. No telescope behavior changes.",
+      "category": "tests",
+      "summaryHash": "f84b827d5180fb0e9927feecc7e9e20d369578ed"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 2909,
