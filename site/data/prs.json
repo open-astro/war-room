@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T11:01:29.274Z",
+  "generatedAt": "2026-11-29T12:33:09.564Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,78 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2910,
+      "title": "Move the two Celestron CGX fakes on the shared mount motion model (#2692)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2910",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-29T12:24:31Z",
+      "additions": 655,
+      "deletions": 13,
+      "changedFiles": 10,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The two simulated Celestron CGX mounts used in automated testing (one for the USB connection, one for the WiFi adapter) now move like a real mount: slews take realistic time, tracking follows the sky, and guiding nudges actually move the scope. They do this by plugging into the same shared motion simulator the other mount simulators already use, and the shared simulator now lands mechanical slews more precisely. This is test-only work. The CGX simulators are still not part of the nightly compatibility check runs, so those checks stay marked as pending.",
+      "category": "tests",
+      "summaryHash": "8eb10c4097ec934dc18faaba01df7aad3fa75c51"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2913,
+      "title": "Tests: start the driver_rig wait_until clock before the setter thread",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2913",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-29T12:24:15Z",
+      "additions": 6,
+      "deletions": 2,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes an automated test that sometimes failed for no real reason because it started its stopwatch slightly too late and measured just under the expected 50 milliseconds. It had turned an unrelated change's checks red. Test-only change; nothing users run is affected.",
+      "category": "tests",
+      "summaryHash": "71713739eafe8394bfc37dbcea1ac7b253adaa04"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2907,
+      "title": "Celestron NexStar: refuse a GoTo that needs the forced meridian flip",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2907",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-29T11:39:35Z",
+      "additions": 96,
+      "deletions": 4,
+      "changedFiles": 5,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "For Celestron NexStar German equatorial mounts, the driver now refuses a GoTo that would require it to force a meridian flip by driving the motors directly, bypassing the hand controller's own safety limits. That path was never verified on real hardware and could drive the telescope into its pier. The mount now stays still and returns a clear error; GoTos that need no flip work as before. This is a breaking change for affected users, who should flip the mount with the hand controller or wait for the target to cross the meridian. The related log message was also lowered from a warning to an informational note, and several tests were adjusted so they no longer fail at certain times of day.",
+      "category": "fix",
+      "summaryHash": "a9d4de708b70c95946ff507ce6ffeb950bdf1697"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2866,
+      "title": "ZWO fake SDK: fail a binned exposure across the sensor clock so fake ConformU catches #2850",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2866",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-29T11:35:13Z",
+      "additions": 142,
+      "deletions": 4,
+      "changedFiles": 3,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The simulated ZWO camera used in automated testing now reproduces a real-world bug where some USB 2.0 cameras freeze on binned images when the exposure length crosses about 100 milliseconds. Once frozen, every later image fails until the camera is unplugged. The standard compatibility test run now uses a USB 2.0 simulated camera, so this freeze would be caught automatically if it ever came back. A new test also checks that the driver delivers every image in this situation. This is test-only work. The author notes the simulation is harsher than some real setups, since a Raspberry Pi 5 could not reproduce the freeze.",
+      "category": "tests",
+      "summaryHash": "9d77b7a09c8cc7d59620747956650801c6eb23f9"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 2876,
