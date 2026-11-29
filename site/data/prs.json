@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T20:26:47.404Z",
+  "generatedAt": "2026-11-29T21:25:22.800Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,240 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2928,
+      "title": "Test the ZWO SDK wrappers against a fake C library; fix two defects it found (ISSUE#2877 - 4)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2928",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-29T21:17:41Z",
+      "additions": 2340,
+      "deletions": 188,
+      "changedFiles": 14,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The code that connects AlpacaBridge to ZWO's cameras, focusers, filter wheels and rotators is now tested against a stand-in copy of ZWO's own software library, so every line of it runs in a test. Before this, that code was skipped entirely by the tests. The new tests found two real bugs, and both are fixed. In the first, a device name that filled its whole storage space could be read past its end, picking up garbage or causing a memory error. In the second, an unexpected status value from the ZWO library could cause unpredictable behaviour.",
+      "category": "fix",
+      "summaryHash": "ed501c403c51685ad5256b3c4c29f19feacf3c72"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2933,
+      "title": "Tests: start the Celestron AbortSlew step loop once the stop check waits",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2933",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-29T21:15:43Z",
+      "additions": 14,
+      "deletions": 0,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This is a test-only fix for a flaky Celestron mount test that sometimes failed for no real reason and turned unrelated changes red. The test started moving its simulated clock before the driver's stop check was ready, so the stop was sometimes sent twice. The test now waits until the check is ready. The mount driver itself is unchanged.",
+      "category": "tests",
+      "summaryHash": "172322c9e46feaf963abc73cbeae13081b0c9863"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2932,
+      "title": "Bring the Player One driver code to 100% line coverage (ISSUE#2877 - 8)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2932",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-29T21:15:43Z",
+      "additions": 1001,
+      "deletions": 100,
+      "changedFiles": 8,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This adds 38 new tests so that every line of the Player One camera, filter wheel and camera heater/fan control code now runs in a test, up from about 73% for the camera. It also removes code that could never actually run, and simplifies a few spots. The authors say behaviour is unchanged for users. A small hook was added so the tests can simulate the guiding timer failing to start.",
+      "category": "tests",
+      "summaryHash": "e6a042ca485904f380a318de095526b1bd44d825"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2931,
+      "title": "Bring the GPhoto camera driver to 100% line coverage; keep the server up when libraw refuses a frame (ISSUE#2877 - 7)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2931",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-29T21:15:43Z",
+      "additions": 704,
+      "deletions": 42,
+      "changedFiles": 6,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This fixes a crash in the DSLR and mirrorless camera driver (GPhoto). With builds made on Ubuntu 24.04, a photo the image decoder could not read shut down the whole server, for example when the camera was left in JPEG mode or the file was corrupt. The decoder now keeps its large working data in a safer place, so a bad file gives an error instead of a crash. The official release package was not affected. The PR also adds 23 tests that bring this driver to full test coverage, with small internal tidy-ups meant not to change behaviour.",
+      "category": "fix",
+      "summaryHash": "4d90652df11e886a9bfdb597582bec70d890468a"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2911,
+      "title": "Give every handset and serial mount Park a deadline on the shared slew budget",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2911",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-29T21:14:27Z",
+      "additions": 444,
+      "deletions": 74,
+      "changedFiles": 18,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Parking a telescope now has the same 5-minute time limit on the Bisque, Celestron NexStar, SynScan, Sky-Watcher, iOptron and ZWO AM mounts. Before, the limit differed by mount, and ZWO AM and iOptron had none, so a stuck park could keep an unattended mount moving forever. When the limit passes, the server stops the mount and checks that it really stopped, and it reports an error if the mount ignores the stop. The limit is longer than before for some mounts (2 or 3 minutes up to 5), while OnStep and Celestron CGX keep their own rules.",
+      "category": "feature",
+      "summaryHash": "ec12223eb1c0f17742a3634619eec3f50d62d16f"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2929,
+      "title": "Bring the SVBONY camera driver to 100% line coverage; keep an aborted body's unconfirmed stop (ISSUE#2877 - 5)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2929",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-29T21:06:26Z",
+      "additions": 660,
+      "deletions": 154,
+      "changedFiles": 7,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This fixes a safety gap in the SVBONY camera driver. If a cancelled exposure could not confirm that the camera had stopped, a later exposure that failed early could wrongly clear that warning. The next exposure was then allowed to start while the camera might still be busy. That warning is now kept. The PR also adds tests that bring the driver to full test coverage and removes code that could never run.",
+      "category": "fix",
+      "summaryHash": "73278c00d182d3628fc0ec4f21ee7f48257497ae"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2930,
+      "title": "Bring the ToupTek driver code to 100% line coverage (ISSUE#2877 - 6)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2930",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-29T21:00:32Z",
+      "additions": 856,
+      "deletions": 102,
+      "changedFiles": 15,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds 37 new automated tests for the ToupTek camera, filter wheel, focuser and switch drivers (also used for Altair cameras), so every line of their code is now checked by a test. Along the way it removes safety checks that could never trigger and merges some duplicated ones. The code changes also make two small differences users could notice: a thermal switch read during an unlucky reconnect now reports \"not connected\" instead of \"invalid value\", and one rare filter wheel error message is gone. Otherwise the drivers should behave the same.",
+      "category": "tests",
+      "summaryHash": "9ee5182cf505699ea26ac9339c19eea2eb9f781f"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2924,
+      "title": "Add the read-only motionsafety Action (v1) to every telescope driver",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2924",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-29T20:56:35Z",
+      "additions": 689,
+      "deletions": 26,
+      "changedFiles": 24,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Every telescope driver AlpacaBridge runs itself (iOptron, ZWO AM, OnStep, Sky-Watcher, Celestron NexStar and CGX, SynScan, Bisque) now answers a new read-only \"motion safety\" question. The answer tells apps like Ara and the guider which safety guarantees that mount keeps, such as whether it has built-in slew limits. Those apps refuse automated polar alignment unless they get this answer, so until now it was blocked on every AlpacaBridge build. Asking the question never moves the mount. Telescopes passed through from another Alpaca server deliberately do not answer it, so polar alignment stays blocked there, and the PR also adds a written report on the iOptron collision that started this work.",
+      "category": "feature",
+      "summaryHash": "8c01ec69972e24cb403ecbcffef3c3c9a0d0f26f"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2927,
+      "title": "Report per-file line coverage drops on every pull request (coverage ratchet, report mode) (ISSUE#2877 - 1)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2927",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-29T20:55:22Z",
+      "additions": 591,
+      "deletions": 5,
+      "changedFiles": 8,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Each pull request's automated checks now list any file where fewer lines are tested than on the main branch, and any new file that is not fully tested. For now this is only a warning and never blocks a merge, because the coverage numbers still vary slightly from run to run. One setting can turn it into a hard check later. The PR also adds a script so contributors can measure test coverage on their own machine the same way the checks do.",
+      "category": "ci",
+      "summaryHash": "2d135a05423d352fb134e99a2105717089c47ccd"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2926,
+      "title": "Bring the WeeWX driver to 100% line coverage (ISSUE#2877 - 3)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2926",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-29T20:55:22Z",
+      "additions": 168,
+      "deletions": 20,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds seven tests for the WeeWX weather station driver, so every line of its code is now tested. It also removes two safety checks that could never trigger and rewrites a small text-cleanup helper so the coverage tool counts it correctly. Users should see no change in behaviour.",
+      "category": "tests",
+      "summaryHash": "55b4c4be4fdcb4fb2a2cf42ac97895c684e508db"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2917,
+      "title": "docs(remotealpaca): ConformU reports against the ASCOM Alpaca Simulators (#1753)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2917",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-29T20:55:22Z",
+      "additions": 1233,
+      "deletions": 10,
+      "changedFiles": 10,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds official compatibility test reports (ConformU) for seven device types passed through AlpacaBridge from the ASCOM Alpaca simulators: camera, cover calibrator, filter wheel, focuser, weather, rotator and safety monitor. All seven passed cleanly. Switch, dome and telescope have no report, because of slow simulator timings, a simulator bug, and a known position-update issue tracked separately, and the supported drivers list explains why for each. The runs also turned up a real telescope sync bug, which is fixed in a separate PR.",
+      "category": "docs",
+      "summaryHash": "a786a8def26a6a3ce4b20a883833c01849afa6cb"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2919,
+      "title": "fix(remotealpaca): write the targets through as the SyncToTarget position",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2919",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-29T20:42:52Z",
+      "additions": 32,
+      "deletions": 1,
+      "changedFiles": 3,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes telescopes passed through from another Alpaca server. After a \"sync to target\" command, the reported position now updates straight away instead of showing the old position until the next periodic refresh, matching how the other sync commands already worked. The bug was found during simulator compatibility testing, and a new test covers it.",
+      "category": "fix",
+      "summaryHash": "90d1bb5c594ba9c48a78ffe4364d06b729e18068"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2870,
+      "title": "Replace the OnStep :G raw-read wildcard with an exact list",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2870",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-29T20:40:52Z",
+      "additions": 81,
+      "deletions": 12,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "For OnStep telescope mounts, the server now passes along a raw 'read' command from an app only if it appears on a fixed list of 205 known, harmless reads taken from both OnStep firmware versions. Before, almost any command starting with 'G' was let through. This closes a gap where a read could quietly change something on the mount; one such command, which resets a timing counter on older OnStep firmware, is now blocked. Commands not on the list are refused unless the device's 'Allow raw motion commands' setting is turned on, and the change has only been checked with automated tests, not on a real mount.",
+      "category": "fix",
+      "summaryHash": "cf86fc04b35d1b9e46797cb3dc7a76c78c8215ce"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 2916,
