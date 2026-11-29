@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T06:37:40.402Z",
+  "generatedAt": "2026-11-29T07:36:36.694Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2874,
+      "title": "ZWO fake: camera models of the rig's ASI533MC Pro and ASI120MM Mini",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2874",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-29T07:09:29Z",
+      "additions": 312,
+      "deletions": 0,
+      "changedFiles": 3,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This test-only change makes the pretend ZWO camera used in automated tests able to behave like the two real ZWO cameras on the team's test rig, a cooled ASI533MC Pro and a small ASI120MM Mini. When a test turns this on, the pretend camera copies what was measured on the real hardware: each camera's own settings and ranges, the extra delay before a picture is ready, the ASI120's habit of sometimes handing back a frame early, a 'stop exposure' request that takes a noticeable moment to return, and a cooler that changes temperature gradually. Nothing uses these models yet, so existing tests and the app itself are unchanged, and a new test checks the models against the rig measurements. Some parts are simplified, for example the cooling is modelled as a steady straight-line change and one delay range was never measured.",
+      "category": "tests",
+      "summaryHash": "df4500befeaa8ffc635256541420620eb769da1e"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 2862,
