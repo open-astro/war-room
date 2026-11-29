@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T03:40:11.949Z",
+  "generatedAt": "2026-11-29T04:39:15.871Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,42 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2864,
+      "title": "Set a MoveAxis lease only for a client that sent Connected=true",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2864",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-29T04:37:40Z",
+      "additions": 54,
+      "deletions": 7,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Telescope apps on the network can now set a safety timer on manual telescope movement (the \"MoveAxis lease\") only after they have properly connected to the telescope. Before this, one misbehaving computer on the network could keep inventing new names and use up all 256 slots, locking real users out of the feature. Apps that never connected can still check or clear a lease, but they can no longer set one. The feature has not shipped in a release yet, so no released behavior changes.",
+      "category": "fix",
+      "summaryHash": "e2be2ae5e24ea9e081c88dfb1af5aaa42a6ba153"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2861,
+      "title": "Fix three CI test flakes: CGX home, SynScan V3 far miss, test_server_socket watchdogs",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2861",
+      "author": "diegopereiran",
+      "base": "stable/6.0",
+      "mergedAt": "2026-11-29T03:41:41Z",
+      "additions": 21,
+      "deletions": 7,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This internal, test-only change fixes three automated tests that sometimes failed at random and blocked merges, even though nothing was wrong with the telescope drivers. The fixes are: one Celestron test now waits until the mount has fully stopped moving, one SynScan test fixes the timing of its simulated clock, and one network-server test gives slow checking machines six times more time before it treats the run as stuck. The product itself is unchanged.",
+      "category": "tests",
+      "summaryHash": "dacc12f113adb03200c0051b6a10a7daa7c98322"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 2846,
