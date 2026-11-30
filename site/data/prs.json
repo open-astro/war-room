@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T00:22:52.891Z",
+  "generatedAt": "2026-11-30T01:22:01.669Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,96 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2954,
+      "title": "Bring the Gemini driver code to 100% line coverage (ISSUE#2877 - 10)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2954",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-30T01:14:59Z",
+      "additions": 1607,
+      "deletions": 59,
+      "changedFiles": 22,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds a large set of automated tests so that every line of the Gemini focuser, flat panel and power hub code now runs in a test, closing a gap where a change could break device auto-detection or error handling without any test noticing. To make this possible, the code gained small test-only hooks and some unreachable lines were removed. One cleanup changes how the power hub shuts down when it is removed, but the description says the result is the same. Users should see no difference.",
+      "category": "tests",
+      "summaryHash": "019ba2017ac0d6cb62da9b7230ab522c2f3df111"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2947,
+      "title": "iOptron: read the mount's altitude limit, refuse GOTOs below -30 degrees, stop jogs below it",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2947",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-30T01:09:30Z",
+      "additions": 751,
+      "deletions": 18,
+      "changedFiles": 14,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "iOptron mounts are now safer to move. When it connects, the driver reads the altitude limit stored in the mount. If that limit is -30 degrees or lower, or cannot be read, the driver refuses GOTO slews and shows a warning telling the user to fix the limit in the hand controller. Manual jogs, which the mount's own limit never covered, are now stopped when the telescope drops below that limit, so the tube can no longer be driven into the ground or tripod. There is a new \"Accept a low altitude limit\" setting in the web page that allows GOTOs anyway, but jogs stay protected; the change is flagged as breaking and some users may need to adjust their mount's limit after upgrading.",
+      "category": "feature",
+      "summaryHash": "1ef4028c641aef8d948bb8e13f1fbc32b5f3f396"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2957,
+      "title": "Read the remotealpaca sync-anchor case before the next poll (#2956)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2957",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-30T00:44:14Z",
+      "additions": 6,
+      "deletions": 2,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes an unreliable test for the remote Alpaca telescope that sometimes failed under load because it checked the position at the exact moment a background update was due. The test now checks half a second earlier, so the timing clash can no longer happen. Only the test changed; the telescope behaves the same as before.",
+      "category": "tests",
+      "summaryHash": "ca9e054041e66a3cd848071e5a49a423ac72b517"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2955,
+      "title": "Cover AlpacaHTTP message parsing and serialization (ISSUE#2877 - 22)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2955",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-30T00:41:59Z",
+      "additions": 204,
+      "deletions": 85,
+      "changedFiles": 10,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds tests for how the web server reads incoming requests and builds its replies, including request IDs and the standard error numbers and messages, so all of that code now runs in tests. The pull request also includes some small code tidy-ups in the same area that should not change what clients see. One example is that the text decoder now reuses its input instead of making a copy.",
+      "category": "tests",
+      "summaryHash": "7d6325ad8935da26eb30d5c54811f4acaa323c11"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2950,
+      "title": "Mount wrappers: shared bounded TCP connect, and a Disconnect cancels a pending connect (#2712)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2950",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-30T00:24:58Z",
+      "additions": 777,
+      "deletions": 409,
+      "changedFiles": 33,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "All seven mount drivers that can connect over the network (Bisque, Celestron NexStar and CGX, iOptron, OnStep, SynScan and ZWO) now use one shared connection routine instead of their own separate copies. This gives every mount the same behaviour, including support for host names and IPv6, plus a clear reason when a network connect fails. Before, clicking Disconnect while a mount was still trying to connect had no effect until the attempt timed out, which could take up to 7 seconds. Now Disconnect stops the attempt within about 50 milliseconds. One side effect is that iOptron auto-detection now also looks up host names instead of rejecting them straight away.",
+      "category": "feature",
+      "summaryHash": "f94f7009ac323dacef2c4342a43a0dc4c272668e"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 2944,
