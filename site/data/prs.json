@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T06:18:45.574Z",
+  "generatedAt": "2026-11-30T07:17:52.286Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,186 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2991,
+      "title": "Wait for the iOptron poll to park before the AtPark case advances the clock (#2990)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2991",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-30T07:08:18Z",
+      "additions": 6,
+      "deletions": 0,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes an automated test for iOptron telescopes that failed now and then on busy build machines. The test sometimes moved its simulated clock forward before the driver's background status check was ready, so the check missed that the mount had parked. The test now waits for that check to be ready first. Only the test changed; the driver itself is untouched.",
+      "category": "tests",
+      "summaryHash": "d8bc0b8ed7836cf79235e20d653dc5e305a4b446"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2970,
+      "title": "fix(ioptron): refuse a jog restart toward the altitude floor",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2970",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-30T07:08:18Z",
+      "additions": 161,
+      "deletions": 2,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Closes a safety gap on iOptron mounts. The driver already stops a manual arrow-key move when the telescope drops below the mount's minimum altitude. Until now, pressing the same arrow again let it creep a bit lower each time. That repeat press is now refused while the telescope is below the limit, or when its position is unknown. The opposite direction still works, so the user can always raise the telescope back up, and the block lifts once it is above the limit again.",
+      "category": "fix",
+      "summaryHash": "689145b8ff839fc5bcc619a418d9cc4b935a0db9"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2989,
+      "title": "Step the Sky-Watcher AbortSlew resend case until its stop check ends (#2988)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2989",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-30T07:06:27Z",
+      "additions": 9,
+      "deletions": 3,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes an automated test for Sky-Watcher mounts that sometimes failed on busy build machines. The test checks how many times the driver re-sends a stop command, and it jumped its simulated clock forward before the driver had finished checking the stop. The test now waits until that check is done. Only the test changed; the driver itself is untouched.",
+      "category": "tests",
+      "summaryHash": "112c412c5c766206cb052339541000395d4f9ab9"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2974,
+      "title": "Bisque: land an async slew when TheSkyX reports it complete, not after the 8 s hold (#2719)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2974",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-30T06:47:55Z",
+      "additions": 247,
+      "deletions": 38,
+      "changedFiles": 5,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Telescopes run through TheSkyX (Bisque) now report a short slew as finished as soon as TheSkyX says it is done. Before, they always waited at least 8 seconds. TheSkyX might report \"done\" before the mount has started to move, so for the first 8 seconds the driver does not trust that answer while the mount is still at its starting point or far from the target. This was not tested on a real TheSkyX setup, only on a simulated one. The open question is written down in the docs so a later real-world run can settle it.",
+      "category": "fix",
+      "summaryHash": "bfbbb38593e6ad508f6b57cd710464d19b6f58f4"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2987,
+      "title": "Cover AlpacaHTTP discovery recovery and socket errors (ISSUE#2877 - 28)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2987",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-30T06:44:01Z",
+      "additions": 264,
+      "deletions": 34,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Makes the network discovery service, which lets apps find the server on the local network, more robust. It can now restart cleanly after it failed to claim its network port, where before a restart could crash the process. It also correctly reports itself as stopped after a fatal network error. Most of the change is new tests that simulate network failures, plus a small cleanup that removes an unused internal reply builder.",
+      "category": "fix",
+      "summaryHash": "53d3f8e49666f27ee2782ac35bd2b73083ae98cc"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2979,
+      "title": "ZWO AM: run the AbortSlew and bound stop checks on util::run_verified_stop (#2966)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2979",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-30T06:34:23Z",
+      "additions": 275,
+      "deletions": 97,
+      "changedFiles": 6,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Makes stopping more reliable on ZWO AM mounts. After an abort, or an automatic stop when a slew, park or home runs too long, the driver no longer treats the mount as stopped just because its status says so. Two position readings half a second apart must also agree, and a failed reading no longer counts as stopped. It still re-sends the stop up to three times and reports an error if the mount never settles. This check now uses the same shared routine as other mount drivers and keeps running even while routine status polling is paused.",
+      "category": "fix",
+      "summaryHash": "93e57db81b2fe628e6679b5fd14fca047f4719fa"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2981,
+      "title": "Celestron CGX: accept a host name for the SkyPortal WiFi adapter",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2981",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-30T06:33:01Z",
+      "additions": 36,
+      "deletions": 45,
+      "changedFiles": 10,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Users connecting a Celestron CGX mount over the SkyPortal WiFi adapter can now type a network name such as cgx.local instead of only a numeric IP address, matching how the older NexStar WiFi option already worked. An earlier change made the driver able to look up names safely, so the old numbers-only rule was no longer needed. The trade-off is that a mistyped name is no longer caught when saving and instead shows a clear \"host not found\" error when connecting. The web form still labels the field \"IP Address\".",
+      "category": "feature",
+      "summaryHash": "4425d0732c1a9c55914be49d1bd588edabe6d285"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2986,
+      "title": "Test the ToupTek and Altair SDK bindings with fake C libraries (ISSUE#2877 - 27)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2986",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-30T06:32:26Z",
+      "additions": 1708,
+      "deletions": 14,
+      "changedFiles": 13,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds a stand-in version of the ToupTek and Altair camera software library so the code that talks to these cameras, focusers and filter wheels can be tested without real hardware. The new tests found a real bug: a device name, ID or serial number that completely filled its space could be read past its end, picking up garbage or causing a crash. That bug is now fixed, so users with these devices get correct names and serial numbers.",
+      "category": "fix",
+      "summaryHash": "a393de5445026f162e86011821919fd72a171a50"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2985,
+      "title": "Step the SynScan GOTO cases only while the slew waits on the clock (#2982)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2985",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-30T06:31:50Z",
+      "additions": 54,
+      "deletions": 13,
+      "changedFiles": 3,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Internal test fix only. Some automated tests for SynScan mount slewing failed now and then on busy build machines, which also made unrelated changes look broken. The tests' simulated clock now only moves forward while the slew itself is waiting, so the tests give the same result every time. The mount driver itself is unchanged.",
+      "category": "tests",
+      "summaryHash": "d3c2cb9c6767dd4bb9e3d89f1103e76cb1dc2c48"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2984,
+      "title": "Cover AlpacaHTTP configuration and persisted devices (ISSUE#2877 - 24)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2984",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-30T06:27:38Z",
+      "additions": 269,
+      "deletions": 17,
+      "changedFiles": 7,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds tests for how the server loads its settings file, environment settings and saved device list, including cases like missing or unreadable files and bad values. Users should see no change in behavior. It also removes some unused leftover code, including an unused per-device on/off setting that never did anything (devices were and still are always treated as enabled).",
+      "category": "tests",
+      "summaryHash": "a8dba622a1c0a2f39ce00d8809d63a0c771af25f"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 2976,
