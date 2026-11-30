@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T23:23:43.576Z",
+  "generatedAt": "2026-11-30T00:22:52.891Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,42 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2944,
+      "title": "OnStep: run the AbortSlew stop check on util::run_verified_stop (#2698)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2944",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-30T00:08:50Z",
+      "additions": 322,
+      "deletions": 71,
+      "changedFiles": 6,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "When a user tells an OnStep telescope mount to stop, or the software stops a slew that ran too long or landed far off target, the driver now checks the stop more strictly. Before, it trusted the mount if its status said \"not moving\". Now it also takes two position readings half a second apart, and they must match. This catches a mount that claims to be stopped while it is still moving. The stop command is resent up to three times as before, but the whole check now takes about 3 seconds instead of about 6. OnStep is the first of several mount types to move to this shared stop check, and the others still use their own older checks.",
+      "category": "fix",
+      "summaryHash": "0bec10ffbbc8270f86a2bdbc6872880b3f2107d5"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2953,
+      "title": "Tests: wait for the iOptron connect pass to publish before a re-sync (#2952)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2953",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-29T23:41:00Z",
+      "additions": 18,
+      "deletions": 0,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This is an internal test fix. One automated test for the iOptron mount's clock syncing sometimes failed at random, because the test moved on a moment too early, before the mount's start-up clock sync had fully finished. The test now waits for that sync to finish. How the actual driver behaves is unchanged; the only code added to it is a small helper that lets the test see when the sync is still running.",
+      "category": "tests",
+      "summaryHash": "c6a5e161201e3b68286f8b95fd4875c292df3c70"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 2939,
