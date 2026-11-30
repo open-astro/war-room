@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T10:15:15.852Z",
+  "generatedAt": "2026-11-30T11:14:33.458Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,42 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3007,
+      "title": "iOptron: refuse a GOTO past the pole, carry the Sync offset in SlewToAltAz, track site coordinates separately (6.0)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3007",
+      "author": "diegopereiran",
+      "base": "stable/6.0",
+      "mergedAt": "2026-11-30T11:08:42Z",
+      "additions": 301,
+      "deletions": 42,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes three ways the iOptron telescope driver could send the mount to the wrong place after a user had used Sync to correct its pointing, for the 6.0 release line. A move that would end up past the celestial pole is now refused up front instead of driving the mount to the pole and failing there. Moves given as altitude and azimuth now apply the Sync correction like other moves do. Setting only latitude or only longitude no longer leaves the other one treated as set to zero. The main code change was too large to show, so this relies on the description, notes, and changelog; the fixes are tested against a simulated mount only, not real hardware.",
+      "category": "fix",
+      "summaryHash": "24aa485324735f5e50a0005f45bb67f102c50cb1"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3006,
+      "title": "iOptron: refuse a GOTO past the pole, carry the Sync offset in SlewToAltAz, track site coordinates separately (main)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3006",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-30T10:52:49Z",
+      "additions": 328,
+      "deletions": 34,
+      "changedFiles": 5,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Brings the same three iOptron telescope fixes to the main development line, adjusted for the differences in that code. After a Sync correction, a move that would end past the pole is refused before the mount moves, altitude/azimuth moves now apply the correction, and setting just one of latitude or longitude no longer makes the driver assume a made-up value for the other. One small visible change is that the altitude/azimuth background move now reports an impossible target right away rather than later. The main code change was too large to show, so this relies on the description and notes, and testing was on a simulated mount only.",
+      "category": "fix",
+      "summaryHash": "fe46eea6027f75c2ca07d824f186407fa98e0271"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3002,
