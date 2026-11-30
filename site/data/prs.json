@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T23:04:35.460Z",
+  "generatedAt": "2026-11-30T23:43:42.478Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,64 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2204,
+      "title": "build(client): update Flutter to 3.50.1",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2204",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-11-30T23:26:58Z",
+      "additions": 776,
+      "deletions": 641,
+      "changedFiles": 497,
+      "labels": [
+        "dependencies"
+      ],
+      "summary": "The app's user interface toolkit (Flutter) was upgraded to the latest version, which moved its standard buttons, menus and other screen elements into separate add-on packages, so nearly 500 files were switched over to the new packages. The upgrade also needed a fix so translated text such as Brazilian Portuguese keeps working, plus a few test adjustments. It restores the weekly automatic check for new toolkit versions, which had failed four Mondays in a row. No visible change for users is expected, and the code changes themselves were not available to confirm the details beyond the description.",
+      "category": "chore",
+      "summaryHash": "bf43ed5c8b803fb4ca043e0b34393bd7dab79038"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2196,
+      "title": "build: Bump the pub group in /client/openastroara_client with 2 updates",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2196",
+      "author": "app/dependabot",
+      "base": "master",
+      "mergedAt": "2026-11-30T23:26:06Z",
+      "additions": 38,
+      "deletions": 33,
+      "changedFiles": 5,
+      "labels": [
+        "dependencies",
+        "dart",
+        "safe-to-review"
+      ],
+      "summary": "Routine update of two outside components in the app: the file chooser and the embedded web view used for the sky atlas. The web view update includes a fix for a possible crash on Android. The file chooser now marks the folder-picking method the app uses as outdated, so the change notes this and keeps using it for now, because downloads still need a normal folder location. The license list was updated to match.",
+      "category": "chore",
+      "summaryHash": "943c5df175863ba6553ca282d08662dd9c603484"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2197,
+      "title": "build: Bump the nuget group with 2 updates",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2197",
+      "author": "app/dependabot",
+      "base": "master",
+      "mergedAt": "2026-11-30T23:06:24Z",
+      "additions": 4,
+      "deletions": 4,
+      "changedFiles": 2,
+      "labels": [
+        "dependencies",
+        ".NET",
+        "safe-to-review"
+      ],
+      "summary": "Routine update of two outside components used by the telescope-side server: the tool that generates its built-in API documentation page, and a data compression library. No changes were made to the project's own code beyond the version numbers and the license list.",
+      "category": "chore",
+      "summaryHash": "7140ae74491146eb93579c49870dd5749f7c6449"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3026,
