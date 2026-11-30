@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T13:13:08.161Z",
+  "generatedAt": "2026-11-30T20:07:10.052Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,78 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3021,
+      "title": "Cover the AlpacaHTTP device routes and image payload, accept a pre-1970 UTCDate (ISSUE#2877 - 39)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3021",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-30T20:05:08Z",
+      "additions": 573,
+      "deletions": 174,
+      "changedFiles": 12,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes a small bug where the server rejected a request to set a telescope's clock to one second before midnight on 1 January 1970, even though that is a valid time. Most of the change adds tests confirming that values sent to each device type (telescopes, cameras, domes, rotators, switches and others) actually reach the device. It also removes code that could never run, mostly in camera image handling. The telescope part of the code changes was not included in the material provided, so the bug fix itself could not be checked directly.",
+      "category": "fix",
+      "summaryHash": "1156dc91a80c1e56ee56eb4a91f9d09d35a44095"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3012,
+      "title": "Cover the ToupTek, Astroasis and Gemini lines only stress runs reached (ISSUE#2877 - 31)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3012",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-30T20:02:01Z",
+      "additions": 82,
+      "deletions": 0,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Internal test work only: three new tests cover rare timing situations in the ToupTek filter wheel, Astroasis focuser and Gemini flat panel drivers. Before, these situations were only reached during random stress runs. They now happen reliably in every test run, so the coverage report stops showing false drops on unrelated changes. Nothing changes for users.",
+      "category": "tests",
+      "summaryHash": "2c5b60623e6129315c4bca4243dc6c883a5477a9"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3010,
+      "title": "iOptron: give each GoTo its own deadline from distance and top axis rate",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3010",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-30T20:01:00Z",
+      "additions": 252,
+      "deletions": 47,
+      "changedFiles": 6,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "iOptron mounts now get a time limit for each GoTo that matches how far the mount has to move and the top slewing speed it reports when it connects. Before, every GoTo got a flat 5-minute limit. A stuck GoTo is now stopped after roughly 40 seconds to just over 2 minutes, which lowers the risk of the mount running into a pier or pulling a cable. If the mount's position, site or speed setting is unknown, the old 5-minute limit still applies, and GoTos that finish normally are not affected.",
+      "category": "feature",
+      "summaryHash": "b9d19ba353a91dc4639e00755317648a92d56a35"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3008,
+      "title": "Move the Bisque slew stops onto enforce_motion_deadline (#2699)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3008",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-30T20:01:00Z",
+      "additions": 686,
+      "deletions": 216,
+      "changedFiles": 13,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "When a slew takes too long, the Bisque (Paramount), NexStar and Sky-Watcher mount drivers now confirm the mount has really stopped, by checking that its position stays still. Before, they trusted a \"stopped\" or \"slew complete\" reply, which could appear while the mount was still moving. All mount drivers now share one tested way of stopping a slew that runs past its time limit. The time limits themselves are unchanged, and most of the driver code changes were not included in the material provided, so they could not be checked directly.",
+      "category": "fix",
+      "summaryHash": "33047d69003b1b7ec3548d4fc1a63958c3b2534c"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3009,
