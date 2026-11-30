@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T02:21:07.490Z",
+  "generatedAt": "2026-11-30T04:19:45.424Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,60 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2971,
+      "title": "fix(remotealpaca): Altitude and Azimuth follow the rate-offset model",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2971",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-30T04:18:47Z",
+      "additions": 103,
+      "deletions": 25,
+      "changedFiles": 6,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "When this server applies a small speed adjustment to a remote telescope mount it relays, the reported height above the horizon and compass direction now move along with the adjusted position, just as the sky coordinates already did. Before this, those two readings could lag behind by up to one update cycle, so a single status reply could show two slightly different positions at once. Outside of these adjustments the readings work as before. The change also moves the sky-to-horizon math out of the Sky-Watcher mount driver into a shared spot, without changing the math.",
+      "category": "fix",
+      "summaryHash": "390e193e4a01eb04bbecfd7365fc70c6d876bb3f"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2973,
+      "title": "Tests: wait for the OnStep re-send body before the refused re-send case steps the clock",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2973",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-30T04:16:37Z",
+      "additions": 10,
+      "deletions": 1,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Test-only change that fixes a test for OnStep mounts that failed at random in the nightly checks. The test was moving its simulated clock forward too early, before the step it was checking was ready, so it now waits for that step first. This change was meant to land with an earlier fix but was left out, and this brings it in. No product behavior changes.",
+      "category": "tests",
+      "summaryHash": "1f340af80f14a2c8f6bea88eaccec8fbda3b257a"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2965,
+      "title": "Test the QHY SDK wrapper against a fake C library; refuse a negative wheel slot (ISSUE#2877 - 23)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2965",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-30T04:06:18Z",
+      "additions": 1228,
+      "deletions": 21,
+      "changedFiles": 10,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds a stand-in for the QHY camera maker's software library, so the code that talks to QHY cameras and filter wheels can now be tested without a real camera attached. About 280 lines of this code had never run in any test before. The new tests found one small gap: asking the filter wheel for a negative slot number would send a garbage command, and it is now refused with a clear error. Users were not affected, because the filter wheel driver already blocked negative slots before they reached this code.",
+      "category": "tests",
+      "summaryHash": "955e2074ae95e9f35bf0f03735579c0f9ca4ab57"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 2961,
