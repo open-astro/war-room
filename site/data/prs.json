@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T05:19:00.288Z",
+  "generatedAt": "2026-11-30T06:18:45.574Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,60 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2976,
+      "title": "Bisque: run the AbortSlew stop check on util::run_verified_stop (#2966)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2976",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-30T06:14:56Z",
+      "additions": 301,
+      "deletions": 40,
+      "changedFiles": 6,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "When you tell a Paramount mount (controlled through TheSkyX) to stop a slew, the driver now uses the same shared stop check as the other mount drivers. The stop is confirmed only when the mount says it is done and two position readings half a second apart agree; before, the mount's word alone was enough even if it might still be moving. The stop command now returns right away and the check runs in the background, resending the stop up to three times over about three seconds. If the mount never confirms, the error now appears when the mount's moving status is next read, rather than as an error from the stop command itself. The driver's other automatic safety stops (for example, a slew that takes too long) still use the old method, as the description says.",
+      "category": "fix",
+      "summaryHash": "aeeb521463c4137ce4ba9b220a23d193d84b8d5d"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2975,
+      "title": "OnStep tests: queue one focuser poll per telescope exchange in the pulse-guide shared-link case (#2921)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2975",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-30T06:01:26Z",
+      "additions": 49,
+      "deletions": 15,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Test-only fix for an OnStep test that sometimes failed on a busy machine. The test ran its simulated focuser checks in a nonstop loop, which could keep the telescope from using the shared connection for more than five seconds. The simulated focuser now takes one turn each time the telescope talks to the mount, so it still competes for the connection without blocking it. The product itself did not change, and the test still checks the same things.",
+      "category": "tests",
+      "summaryHash": "cced6f1014f22ddf7dc19704d77afd7e46524073"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2983,
+      "title": "Cover shared AlpacaCore utilities and driver contracts (ISSUE#2877 - 15)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2983",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-30T05:29:07Z",
+      "additions": 2207,
+      "deletions": 194,
+      "changedFiles": 61,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Mainly a large batch of new tests for the shared parts of the server. These cover error and timing cases that rarely happen in normal use, such as connection mix-ups, disk and clock failures, network errors, and bad saved settings. To make those cases testable, the change adds small test-only hooks to the main code and rearranges some code for coverage measurement. It also removes a few safety checks that could never trigger, including an image-size overflow check now ruled out when the code is built. Normal behavior should not change, but this touches far more than test files.",
+      "category": "tests",
+      "summaryHash": "5cad6db050009ab9715da2fbc8c98eecb9c1c784"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 2980,
