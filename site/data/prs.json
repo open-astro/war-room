@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T01:22:01.669Z",
+  "generatedAt": "2026-11-30T02:21:07.490Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,78 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2961,
+      "title": "Cover the SVBONY SDK wrapper with a fake C library (ISSUE#2877 - 16)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2961",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-30T02:15:27Z",
+      "additions": 1130,
+      "deletions": 51,
+      "changedFiles": 8,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The SVBONY camera support now has thorough automated tests that run its code against a simulated version of the camera maker's software, taking test coverage of that part from about 3% to 100%. The new tests found two real bugs, both now fixed. Camera names, serial numbers, setting names and firmware versions that exactly filled their space could spill into neighboring data or past the end of memory. An unexpected color-filter layout value reported by a camera could also cause unpredictable behavior. The rest of the change is test setup and tidying that does not change how the driver behaves.",
+      "category": "fix",
+      "summaryHash": "6901ca1e3653b8f8e364639479ef5f7a52714f38"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2963,
+      "title": "Bring the RemoteAlpaca driver code to 100% line coverage (ISSUE#2877 - 14)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2963",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-30T02:14:21Z",
+      "additions": 724,
+      "deletions": 72,
+      "changedFiles": 13,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This adds many automated tests for the feature that relays devices from another Alpaca server, bringing that code to full test coverage. The tests check what users see when a command fails, a reply never arrives, or the connection drops. The description presents this as a testing effort, but the code also includes small internal rewrites, removal of code that could never run, and new hooks that let tests simulate startup failures. None of these is meant to change normal behavior.",
+      "category": "tests",
+      "summaryHash": "0f47ebbff687bdbb9c7b9b56a292d79fecd9688e"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2964,
+      "title": "Send the slew before the failed stop can be confirmed in a Sky-Watcher limits case",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2964",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-30T02:14:04Z",
+      "additions": 9,
+      "deletions": 3,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This fixes an unreliable Sky-Watcher mount test that sometimes failed on busy build machines. The test released a simulated motor state before sending a slew command, so a background status check could slip into that short gap and cause the slew to be refused. The test now sends the slew first. This is a test-only change, and the mount driver itself is unchanged.",
+      "category": "tests",
+      "summaryHash": "c384882d839ac9db29570c2772801284087ce5d9"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2962,
+      "title": "OnStep tests: wait for the stop check to park before stepping the clock (#2960)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2962",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-30T02:14:04Z",
+      "additions": 78,
+      "deletions": 20,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This fixes unreliable OnStep mount tests about stopping a slew, which sometimes failed when the build machine was busy. The tests now wait until the background stop check they started is actually running before they move the simulated clock forward, so a slow-starting check no longer misses its time. The driver gains one extra hook that only tests use, and nothing changes when that hook is not set.",
+      "category": "tests",
+      "summaryHash": "eccca4a9dfbbdc8b2ff22dba4c65bca7c19e030b"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 2954,
