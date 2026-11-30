@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T08:16:56.382Z",
+  "generatedAt": "2026-11-30T09:16:20.124Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,60 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3003,
+      "title": "Refresh the EQM-35 Pro direct-serial and ZWO ASI533/ASI120 ConformU reports on 6.0.0-beta.7",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3003",
+      "author": "diegopereiran",
+      "base": "stable/6.0",
+      "mergedAt": "2026-11-30T09:09:18Z",
+      "additions": 1087,
+      "deletions": 1065,
+      "changedFiles": 5,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The published compatibility test reports for the Sky-Watcher EQM-35 Pro mount (connected directly over its USB serial port) and the ZWO ASI533MC Pro and ASI120MM Mini cameras were re-run on the 6.0.0-beta.7 release. All three now pass the standard ASCOM test tool with no errors, warnings or slow responses, so the reports match the version people actually install. The mount report also hides the test site's location and time zone, which the old report had exposed. No software behaviour changed; the author flagged two small documentation mismatches (including an out-of-date firmware version) for maintainers to decide on separately.",
+      "category": "docs",
+      "summaryHash": "fa5de4f59a40de14ffb54f3d3bd386298c15f98e"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2997,
+      "title": "Bisque: finish the AbortSlew stop check (relink stop, pulse gate, clean disconnect) (#2966)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2997",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-30T09:05:43Z",
+      "additions": 160,
+      "deletions": 13,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Closes three safety gaps in the Bisque (TheSkyX) telescope driver that could appear in the short window after a user hits \"stop slew\" but before the driver has confirmed the mount really stopped. If the connection drops or the client disconnects during that window, the driver now sends a stop command first when it reconnects. Guiding pulses are now refused until the stop is confirmed, and if the stop check cannot start at all, the driver reports the stop as unconfirmed instead of silently blocking guiding. Part of this fix was meant to ship in an earlier change but was accidentally left out, and the PR adds five new tests covering these cases.",
+      "category": "fix",
+      "summaryHash": "953182e9ee21dc6ecb20724a74ebfcb85f389db3"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3001,
+      "title": "Wait for the SynScan V3 never-at-rest GOTO body before stepping the clock (#3000)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3001",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-30T08:50:57Z",
+      "additions": 6,
+      "deletions": 0,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "A test-only fix for an intermittently failing automated test of the SynScan mount driver, which showed up on an unrelated change. On a busy build machine the test could move its simulated clock forward too early and wrongly conclude a mount move never started. The test now waits until the simulated move is actually underway first, the same fix an earlier sibling test already received. The driver itself is unchanged.",
+      "category": "tests",
+      "summaryHash": "d26e5c8deca3b6710b823d2b46a21d62cf41a0eb"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 2999,
