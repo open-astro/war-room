@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T20:07:10.052Z",
+  "generatedAt": "2026-11-30T22:06:06.605Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,208 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2194,
+      "title": "build: Bump third_party/supernovas from `c7a2462` to `360c2ef` in the astrometry-sources group",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2194",
+      "author": "app/dependabot",
+      "base": "master",
+      "mergedAt": "2026-11-30T21:29:23Z",
+      "additions": 1,
+      "deletions": 1,
+      "changedFiles": 1,
+      "labels": [
+        "dependencies",
+        "safe-to-review",
+        "submodules"
+      ],
+      "summary": "Automatic update of the third-party astronomy calculation library used for star and planet positions to a new release candidate. According to its change notes, the update makes the correction for light bending around the Sun and planets more accurate and fixes a small error in Earth-orientation calculations. No code diff was available to confirm the details.",
+      "category": "chore",
+      "summaryHash": "edcba68aa0ea9c0ab4fecb00d6ae27ac845844c1"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2195,
+      "title": "build: Bump the gradle group in /client/openastroara_client/android with 2 updates",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2195",
+      "author": "app/dependabot",
+      "base": "master",
+      "mergedAt": "2026-11-30T21:16:07Z",
+      "additions": 2,
+      "deletions": 2,
+      "changedFiles": 2,
+      "labels": [
+        "dependencies",
+        "safe-to-review",
+        "java"
+      ],
+      "summary": "Routine automatic update of the tools that build the Android app, to slightly newer patch versions. Nothing changes for users; this is build maintenance only.",
+      "category": "chore",
+      "summaryHash": "bf6ece70dbefa6209a439721d086b8c42d9bd3c8"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3015,
+      "title": "Test the iGuider V4L2 wrapper with fake kernel calls (ISSUE#2877 - 30)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3015",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-30T21:05:30Z",
+      "additions": 615,
+      "deletions": 3,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds automated tests for the code that talks to the iOptron iGuider guide camera on Linux, using a simulated camera so the tests need no real hardware. The tests check finding the camera, starting and stopping the video stream, reading frames, handling errors, and releasing the camera cleanly when the program exits. The team's testing guide was also updated to describe this approach. The camera code itself did not change.",
+      "category": "tests",
+      "summaryHash": "9244b3f41049dcf16c633bbec605867c435a089f"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3014,
+      "title": "Test the libgphoto2 wrapper with a fake C API (ISSUE#2877 - 29)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3014",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-30T21:05:30Z",
+      "additions": 941,
+      "deletions": 18,
+      "changedFiles": 9,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds automated tests for the code that controls DSLR and mirrorless cameras through the gphoto library. A simulated camera covers detecting cameras, reading and changing settings, taking pictures, long bulb exposures, and cleanup. Alongside the tests there is a small real fix: if the program runs out of memory partway through reading a camera's setting options or downloading a photo, it now still releases what it was holding instead of leaking it. A redundant safety check for camera sessions that were never opened was also removed.",
+      "category": "tests",
+      "summaryHash": "080766e3060eec4e0eae9dae1fe7a7a5c2d161e2"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3024,
+      "title": "Cover SynScan handset discovery, motion and cancellation (ISSUE#2877 - 36)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3024",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-30T20:31:20Z",
+      "additions": 1196,
+      "deletions": 148,
+      "changedFiles": 10,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds a large set of tests for Sky-Watcher SynScan mount support, using simulated hand controllers over USB-serial and network links. The tests cover finding the mount, slewing, parking, stopping, syncing, reconnecting and clock handling. The change goes beyond tests: it also edits the mount driver itself, removing several safety checks the authors consider redundant (for example, the early exit when asked to park an already-parked mount, and checks for empty replies from the hand controller) and reworking some internal plumbing. These are described only briefly as simplifications, so any unexpected mount behavior should be traced back here.",
+      "category": "tests",
+      "summaryHash": "e698ebc6f18aa600edf7ba3e364ab97c0d31227d"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3017,
+      "title": "test(weewx): kill the real-gap survivors of a Mull mutation trial",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3017",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-30T20:18:58Z",
+      "additions": 250,
+      "deletions": 0,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds 11 tests for the WeeWX weather-station driver to catch mistakes the existing tests would have missed. The gaps were found by a trial of an automated \"mutation testing\" tool, which deliberately introduces small bugs to see whether tests notice. The share of introduced bugs caught on this driver went from about 80% to 88%. The developer guide also gains a short how-to for running the tool. The driver code itself did not change.",
+      "category": "tests",
+      "summaryHash": "f457eba0b7094dcac9b271ade9844bf26533c510"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3023,
+      "title": "Cover AlpacaHTTP software update and logging through a system-call seam (ISSUE#2877 - 41)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3023",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-30T20:17:19Z",
+      "additions": 1441,
+      "deletions": 113,
+      "changedFiles": 15,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This adds automated tests for the server's software update feature and its logging, raising those parts to full test coverage on the author's machine. To make that safe, the update code now reaches the network and the system service manager through a swappable layer, so tests use stand-ins and never download anything or start a real update. Logging also gets a test-only clock to check the switch to a new log file at midnight, and a few unreachable code paths were removed. Shipped behaviour should not change. The changes also touch a dependency-tracking script that the description does not mention.",
+      "category": "tests",
+      "summaryHash": "430799c6cacdf126446b2746d2c8822ae2d9ac14"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3020,
+      "title": "Cover the OnStep drivers to 100% and make their #2942 lines deterministic (ISSUE#2877 - 35)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3020",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-30T20:14:25Z",
+      "additions": 2926,
+      "deletions": 257,
+      "changedFiles": 16,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This adds about 90 new automated tests for the OnStep telescope, focuser, rotator and switch drivers. Almost every line of those drivers now runs in a test, in a fixed order, so the coverage numbers stop changing from one test run to the next. To support this it adds test-only hooks, removes code that nothing could reach (including several unused helper functions), and fixes two existing tests that sometimes failed by chance. Behaviour for users should be unchanged.",
+      "category": "tests",
+      "summaryHash": "0eb3094f8463bfcce74220456cdd0b9f96b9ffb1"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3019,
+      "title": "Cover the AlpacaHTTP server lifecycle and its two #2942 race lines (ISSUE#2877 - 34)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3019",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-30T20:12:44Z",
+      "additions": 427,
+      "deletions": 11,
+      "changedFiles": 6,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This adds 12 tests for how the web server starts, stops, shuts down and restarts, including what happens when a shutdown or restart request is repeated or fails partway. It also makes one small real change to the check for whether the server is running: instead of re-checking in a loop when a restart overlaps the check, it now reports the server as running. The goal is coverage numbers that stay the same from one test run to the next.",
+      "category": "tests",
+      "summaryHash": "0ee561912a789c9dab39db7601f08a5fd51b7c73"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3016,
+      "title": "Cover the Sky-Watcher wrapper, discovery and the #2942 race lines (ISSUE#2877 - 33)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3016",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-30T20:12:05Z",
+      "additions": 1583,
+      "deletions": 116,
+      "changedFiles": 12,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This adds 50 tests for the Sky-Watcher telescope driver, covering USB auto-detection, Wi-Fi discovery and many failure paths. It also makes 22 lines that were only sometimes tested run in every test run. It adds test-only hooks, removes unused or duplicate code, and merges some duplicated connection error handling without changing what users see. The author says this is only a first part, and several hundred lines are still left for a follow-up.",
+      "category": "tests",
+      "summaryHash": "c0254f3a5b3ff83d74a35643ab6d03715d0137e6"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3013,
+      "title": "Cover the QHY and SVBONY camera race lines deterministically (ISSUE#2877 - 32)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3013",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-30T20:07:01Z",
+      "additions": 154,
+      "deletions": 3,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This adds four tests for timing-sensitive cases in the QHY and SVBONY camera drivers, such as cancelling an exposure that is just starting, or disconnecting when the camera will not stop capturing. Before this, those cases were only reached by luck, so coverage numbers changed between runs. It also makes a small cleanup to how the SVBONY camera reports whether it is guiding. That cleanup gives the same answer as before, but the code is now simpler.",
+      "category": "tests",
+      "summaryHash": "dd797ef50c7901015dd31cf0e79352ac935b7995"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3021,
