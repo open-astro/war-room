@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T22:06:06.605Z",
+  "generatedAt": "2026-11-30T23:04:35.460Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,42 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3026,
+      "title": "Cover the Sky-Watcher OS-call failures and driver race paths through new seams (ISSUE#2877 - 40)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3026",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-30T22:34:19Z",
+      "additions": 2461,
+      "deletions": 245,
+      "changedFiles": 11,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Mostly a testing effort for the Sky-Watcher telescope driver: it adds 66 new tests for rare failure, cancel and timing-collision situations that no test reached before. To make those situations testable, it adds test-only hooks, including a way for tests to fake operating-system errors. It also includes a few small behavior-related changes: the end-of-guide-pulse stop now locks once instead of several times in a row, so another command can no longer slip in between steps, and several checks that could never trigger were removed. The pull request says this is one slice of a larger coverage goal, and some driver paths are still not covered.",
+      "category": "tests",
+      "summaryHash": "b35eb320f091969308aeaf4e1e2cd453ce7232b5"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3027,
+      "title": "test(astroasis): kill the Mull survivors that are real test gaps (#2959)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3027",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-30T22:12:56Z",
+      "additions": 316,
+      "deletions": 1,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds 20 new tests for the Astroasis focuser driver. They close gaps found by a trial of a tool that deliberately plants small mistakes in the code to see whether the tests catch them (\"mutation testing\"). The tests cover reconnecting and disconnecting, Halt when the link is lost, the maximum-step limit, temperature readings, large positions, and the exact data sent to the device. The developer notes also explain how to run the tool when the needed hardware library is not installed. No driver behavior changed, and this result is a second data point for deciding whether to adopt mutation testing.",
+      "category": "tests",
+      "summaryHash": "348fbdc37d58f239bb11875aaae984a04cb266fc"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2194,
