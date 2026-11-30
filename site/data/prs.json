@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T11:14:33.458Z",
+  "generatedAt": "2026-11-30T13:13:08.161Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3009,
+      "title": "feat(catalog): camera listers for ToupTek and Player One (attachedcameras)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3009",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-30T12:23:30Z",
+      "additions": 211,
+      "deletions": 2,
+      "changedFiles": 14,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The server can now list attached ToupTek and Player One cameras, not just ZWO ones. A setup tool can see which of these cameras are plugged in before adding them. Listing does not open or disturb a camera that is already connected or taking a picture. ToupTek cameras show up without a serial number, because reading it would mean opening the camera; Altair cameras and the web setup page's camera picker (which still only asks for ZWO) are not covered, and a check on real hardware is still pending.",
+      "category": "feature",
+      "summaryHash": "b2441ca2ae19a59a5a49e7e267bf0d534c940a2f"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3007,
