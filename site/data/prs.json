@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T07:17:52.286Z",
+  "generatedAt": "2026-11-30T08:16:56.382Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,60 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2999,
+      "title": "Wait for the Sky-Watcher dispatch :J before the pulse-end case holds RA running (#2998)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2999",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-30T08:07:42Z",
+      "additions": 9,
+      "deletions": 3,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes an automated test for Sky-Watcher mounts that sometimes failed on busy test machines, even though the mount driver itself was working correctly. The test was reacting to the wrong signal from the simulated mount and stepped in too early. It now waits for a later signal that shows the mount really stopped. This is a test-only change and does not affect how the software controls real telescopes.",
+      "category": "tests",
+      "summaryHash": "63ebd8ca5b641fbc64cddfdb349cddf6cac5f849"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2996,
+      "title": "Step the SynScan held-tick fixture only while the slew waits on the clock (#2992)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2996",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-30T07:49:04Z",
+      "additions": 8,
+      "deletions": 1,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes a group of automated tests for SynScan mounts that could fail when the test machine was under heavy load. The test's simulated clock was running forward too fast, so the driver correctly concluded the mount had disconnected, and the test then failed. The simulated clock now advances only when the driver is actually waiting on it. This is a test-only change with no effect on the driver's real behavior.",
+      "category": "tests",
+      "summaryHash": "402078ed62b0f51cff10cc27d2fc9bd940d9ee06"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2994,
+      "title": "fix(zwo): order AM stop check starts so an older one never replaces a newer check",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2994",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-30T07:31:41Z",
+      "additions": 39,
+      "deletions": 1,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes a safety gap in the ZWO AM mount driver. If two \"stop the mount\" requests arrived very close together, the check for the newer request could be replaced by the older one, so a mount that failed to stop might go unreported. Requests are now handled strictly in the order they arrive, so a mount that keeps moving after a stop request is always flagged. The change also adds a test for this situation and a short note in the developer documentation.",
+      "category": "fix",
+      "summaryHash": "0bb1e632a69c0d45c48ba8c9256340751fe9c991"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 2991,
