@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T04:19:45.424Z",
+  "generatedAt": "2026-11-30T05:19:00.288Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,78 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2980,
+      "title": "Test the Player One camera and Phoenix wheel SDK wrappers (ISSUE#2877 - 26)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2980",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-30T04:46:43Z",
+      "additions": 1462,
+      "deletions": 21,
+      "changedFiles": 12,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds automated tests for the software layer that talks to Player One cameras and Phoenix filter wheels, using stand-in versions of the vendor libraries so the tests run without real hardware. The tests found a real bug: when a camera or wheel reported a name, serial number, or sensor name that filled its whole text slot, the bridge could read past the end of it. That is now fixed, so these names are always read safely. The rest of the code changes are tidy-ups with no effect on behavior.",
+      "category": "tests",
+      "summaryHash": "dc1bad8ca02bcc9fa7fb79c81b242598e5bffd32"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2977,
+      "title": "Sky-Watcher: run the AbortSlew stop check on util::run_verified_stop (#2966)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2977",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-30T04:41:27Z",
+      "additions": 192,
+      "deletions": 117,
+      "changedFiles": 5,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "After a user aborts a slew on a Sky-Watcher mount, the bridge now uses the same shared stop check as the other mount drivers. It no longer trusts the mount's own \"stopped\" report by itself, and also confirms that the mount's position has stopped changing. This closes a gap where a mount that said it had stopped but was still coasting could be reported as stopped. Side effects: the stop is re-sent once per second rather than four times a second, a mount that is already slowing down can still get another stop command, and a failed stop now always shows the same error message.",
+      "category": "fix",
+      "summaryHash": "5524eb98cec455cb04bbb828d3b6cfb3af860f78"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2978,
+      "title": "Cover WandererAstro driver and protocol branches (ISSUE#2877 - 25)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2978",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-11-30T04:38:04Z",
+      "additions": 1842,
+      "deletions": 162,
+      "changedFiles": 18,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds a large set of automated tests for the WandererAstro cover, filter wheel, rotator, and power box drivers. They cover device discovery, bad replies from the device, failed connections, and lost connections, all without real hardware. The PR also removes several safety checks and error handlers that the author judged could never be triggered. One example: if reading the panel state fails during connect, the code no longer explicitly closes the connection it just opened. This goes somewhat beyond the \"simplify\" wording in the description.",
+      "category": "tests",
+      "summaryHash": "9e05b5614c582879293c8bf1e810fe2f4e3c2923"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 2972,
+      "title": "NexStar: run the AbortSlew stop check on util::run_verified_stop (#2966)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/2972",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-30T04:34:01Z",
+      "additions": 74,
+      "deletions": 51,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Internal cleanup for Celestron NexStar mounts. The check that confirms the mount really stopped after an abort now uses the shared code that other mount drivers use, instead of the driver's own copy. Users should see no difference: the checks, the retries, and the error message stay the same. The new test added here also passed before the change, so this PR does not fix a bug.",
+      "category": "refactor",
+      "summaryHash": "63224e732641f197639e7040062b321882f0a530"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 2971,
