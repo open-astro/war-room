@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T09:16:20.124Z",
+  "generatedAt": "2026-11-30T10:15:15.852Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3002,
+      "title": "iOptron: bound Sync and throw for SideOfPier without a site (#2764)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3002",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-11-30T09:39:40Z",
+      "additions": 169,
+      "deletions": 48,
+      "changedFiles": 5,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "For iOptron telescope mounts, the server now refuses a \"sync\" (telling the mount where it is really pointing) if it would shift the reported position by more than 5 degrees, so a bad plate solve or a mistyped coordinate can no longer silently send every later slew to the wrong part of the sky. Also, when the observing site's location is unknown, asking which side of the pier the telescope is on (now or after a planned slew) returns a clear error asking the user to set the site, instead of a misleading raw value from the mount. This brings iOptron in line with the other mount drivers, and the code matches the description; it also corrects internal notes that had wrongly described how iOptron syncs work. Both behavior changes are flagged as breaking in the changelog.",
+      "category": "fix",
+      "summaryHash": "2b40e9f8081fb3de64d413eb2a6eee5763dad337"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3003,
