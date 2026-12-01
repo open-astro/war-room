@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T20:47:06.649Z",
+  "generatedAt": "2026-12-01T22:45:11.503Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,42 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3117,
+      "title": "Exercise WandererAstro cover halt and brightness deterministically (#2942)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3117",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T22:41:10Z",
+      "additions": 9,
+      "deletions": 0,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Test-only change that adds more checks for the WandererAstro dust cover and light panel using a simulated device. The tests now confirm that a cover stopped partway stays in an \"unknown\" position, and that brightness can be changed on a panel that is already on. Nothing changes for users. This is part of an effort to make the test suite's coverage numbers consistent.",
+      "category": "tests",
+      "summaryHash": "72ef0199c514f37bb34ae1740e1df4ca03608662"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3116,
+      "title": "Keep the SynScan UTCDate fixture within the link freshness window (#2942)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3116",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T22:41:10Z",
+      "additions": 4,
+      "deletions": 2,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Test-only fix for an unreliable SynScan telescope test that checks the mount's date and time. The test used to jump its simulated clock forward 90 seconds, which could make the simulated connection to the mount look stale and cause random failures. It now moves forward less than a second, and it still checks the same things. Nothing changes for users.",
+      "category": "tests",
+      "summaryHash": "5ee2a5afafc7455a627b4c385eaeddca9e203a01"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3070,
