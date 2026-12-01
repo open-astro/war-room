@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T01:03:04.320Z",
+  "generatedAt": "2026-12-01T02:02:14.046Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,96 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3038,
+      "title": "Sky-Watcher: fail closed when the limit guard or status poll cannot start (main, #3011)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3038",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-01T01:54:19Z",
+      "additions": 137,
+      "deletions": 50,
+      "changedFiles": 3,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Sky-Watcher mounts now stop and report an error when a safety watcher fails to start, instead of carrying on silently. Before, if the background check that enforces altitude or meridian limits could not start, the mount would still move or track with those limits unenforced, and if the background status check could not start, the connection still reported success with nothing watching for a dropped link. Now the mount halts the motion and refuses the command, and the connection attempt fails and closes. This is the version for the main development line; the same fix for the 6.0 release is in #3037.",
+      "category": "fix",
+      "summaryHash": "00b6b70b5347aeddc38fe373b4ce85f029d9465c"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3036,
+      "title": "WeeWX: a feed timestamp ahead of the bridge clock falls back to the fetch time (main)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3036",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-01T01:44:39Z",
+      "additions": 36,
+      "deletions": 3,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "For WeeWX weather stations, the \"how long since the last reading\" value can no longer go negative or turn into garbage when the station's clock is ahead of the bridge's clock. If the station reports a time in the future, the bridge now uses the moment it fetched the data instead. The trade-off, which the author notes, is that a frozen station with a fast clock will look fresh at each check rather than stale. A test and a short note in the developer guide were added too.",
+      "category": "fix",
+      "summaryHash": "9d7aa67cf27f15a84d808ccae1a5adac40ae67be"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3037,
+      "title": "Sky-Watcher: fail closed when the limit guard or status poll cannot start (#3011)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3037",
+      "author": "diegopereiran",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-01T01:34:12Z",
+      "additions": 191,
+      "deletions": 3,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This is the same Sky-Watcher safety fix as #3038, applied to the 6.0 release line. If the background check that enforces altitude or meridian limits cannot start, the mount now stops and refuses the command instead of moving with no limits enforced. If the background status check cannot start, connecting now fails and closes the link. Unlike the main-line version, this one also adds the test hooks needed to simulate those failures, which the main line already had.",
+      "category": "fix",
+      "summaryHash": "44db86c02a6adc9c87e3d15a91c698b33535a9b5"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3034,
+      "title": "Run fake ConformU in CI for the Bisque telescope (#2697)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3034",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T01:30:32Z",
+      "additions": 441,
+      "deletions": 1,
+      "changedFiles": 3,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The Bisque telescope driver is now part of the automated standards-compliance checks that run on every change, after a full run against a simulated mount passed cleanly. Earlier runs had found several driver problems that have since been fixed, so this locks in those fixes going forward. The checks use a simulated mount only, not real hardware.",
+      "category": "ci",
+      "summaryHash": "42a7a627d7533f183f7e3b04a378552f45e6f600"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3033,
+      "title": "Cover SynScan reconnect after both initial status samples fail (ISSUE#2877 - 45)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3033",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T01:06:42Z",
+      "additions": 26,
+      "deletions": 0,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Tests only: this adds a check that a SynScan mount connection fails cleanly when the driver's first two attempts to read the mount's status both fail. It also confirms the user can then reconnect successfully. No driver behavior changed.",
+      "category": "tests",
+      "summaryHash": "608beba457efc0469201bdea302e0f7954f11810"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3032,
