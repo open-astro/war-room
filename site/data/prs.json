@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T13:53:02.882Z",
+  "generatedAt": "2026-12-01T14:51:49.068Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,42 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3081,
+      "title": "Per-device MoveAxis cap and sync bound settings for the mounts (#2642)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3081",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-01T14:16:27Z",
+      "additions": 852,
+      "deletions": 138,
+      "changedFiles": 50,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Operators can now adjust two telescope mount safety limits per device from the web settings page: how long a manual 'move axis' motion may run before the server stops it automatically (5 to 300 seconds, default 60), and how far a 'sync' may correct the mount's idea of where it is pointing (1 to 30 degrees, default 5). Before this, both were fixed, which got in the way of slow manual centering routines and plate solvers that need larger sync corrections. The settings cover the supported mount brands, and nothing changes for anyone who leaves them blank. One detail differs from the original request: an out-of-range value is rejected with a general 'out of range' message rather than the more specific wording the request asked for, and the remote-proxy mount type keeps its fixed 60-second limit.",
+      "category": "feature",
+      "summaryHash": "57daa085b11f2bda77714e3fa1502b2014ed863a"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3074,
+      "title": "Delete the mount drivers' local 600 arcsec far-miss constants (#2701)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3074",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-01T13:57:03Z",
+      "additions": 39,
+      "deletions": 44,
+      "changedFiles": 12,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Internal cleanup with no change in behavior. Several mount drivers each kept their own copy of the same 600 arcsecond threshold for deciding that a GoTo ended too far from its target; those copies are gone and every driver now reads one shared value, so future adjustments only need to be made in one place. Each driver still measures the miss its own way, which avoids wrongly failing GoTos that land correctly near the celestial pole. The developer notes were also corrected to describe how one mount brand checks its landings.",
+      "category": "refactor",
+      "summaryHash": "b8a4871c94235b24c6fad6be646e797f2c041b6a"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3072,
