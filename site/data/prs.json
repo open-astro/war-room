@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T09:56:25.179Z",
+  "generatedAt": "2026-12-01T10:55:29.701Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,168 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3100,
+      "title": "Complete Celestron coverage and preserve motion ownership across failures (ISSUE#2877 - 56)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3100",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T10:44:55Z",
+      "additions": 2576,
+      "deletions": 783,
+      "changedFiles": 25,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Makes Celestron mounts safer when things go wrong mid-move, and adds simulated tests that now exercise every line of the Celestron driver code. Parking now gets the same check that stops a normal slew from swinging the telescope to the wrong side of the mount, and an older failed stop can no longer overwrite the status of a newer move. With some older hand controllers, an unrecognised alignment reply is now refused before a first sync could shift the mount's sense of where it is pointing. One visible change: a few park positions that used to slip past that side check are now refused. All of this was checked against simulated mounts only, not real hardware.",
+      "category": "fix",
+      "summaryHash": "07a03368ede7e467b9eca01109ac78bd05f8c715"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3103,
+      "title": "ci(pr-body): drop the template checklist; require an issue link and a Verification command",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3103",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-01T10:22:23Z",
+      "additions": 143,
+      "deletions": 38,
+      "changedFiles": 8,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Internal process change for how pull requests are written. The long tick-box checklist is removed from the pull request template, since nothing actually checked it. The automated check now requires each pull request to properly link its issue (or describe the problem in a set format) and to show at least one command someone can run to repeat its verification.",
+      "category": "ci",
+      "summaryHash": "b3843a5578c96bb5c576ed7b45ec610795d6e9ff"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3107,
+      "title": "Wait for iOptron GOTO motion before testing stops and deadlines",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3107",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T10:19:45Z",
+      "additions": 9,
+      "deletions": 8,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Test-only fix for iOptron mounts that stops some tests from failing at random. Three tests checked that the simulated mount was moving right after it received a slew command, slightly before the simulator had marked itself as moving. They now wait up to five seconds for the movement to show. Nothing changes for users.",
+      "category": "tests",
+      "summaryHash": "4054043b1aa115488a556be24a334a255de86c33"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3102,
+      "title": "Fix Celestron parked-Tracking test stepping before the park body (#3098)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3102",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-01T10:19:45Z",
+      "additions": 4,
+      "deletions": 0,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Test-only fix for a Celestron test that failed at random on busy build machines. The test parks the simulated mount by fast-forwarding a simulated clock, but if the park step started late, it ran out of clock steps before parking finished. Each step now waits for the park step to catch up before moving the clock on. No driver behavior changes.",
+      "category": "tests",
+      "summaryHash": "177258dd0c07a6ce56d0957e47e41a4ad42a9b41"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3104,
+      "title": "Wait for SynScan GOTO acknowledgement before testing a lost link (ISSUE#2877 - 80)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3104",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T10:15:25Z",
+      "additions": 24,
+      "deletions": 12,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Test-only fix for two SynScan tests that failed at random. They cut the simulated network connection during a slew, but sometimes did so before the driver had heard the mount confirm the slew, so no movement was actually under way. The tests now wait for that confirmation before cutting the link, so they reliably test a connection lost while the mount is moving.",
+      "category": "tests",
+      "summaryHash": "ce865e1800a2817b803c0443aa9f45eceba1aac4"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2193,
+      "title": "ci: Bump the github-actions group with 4 updates",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2193",
+      "author": "app/dependabot",
+      "base": "master",
+      "mergedAt": "2026-12-01T10:02:39Z",
+      "additions": 5,
+      "deletions": 5,
+      "changedFiles": 3,
+      "labels": [
+        "dependencies",
+        "github_actions",
+        "safe-to-review"
+      ],
+      "summary": "Routine automated update of four tools used by the project's build and review pipelines to slightly newer versions: the Go setup step, the Claude code-review bot, and the CodeQL security scanner. Nothing changes for users.",
+      "category": "ci",
+      "summaryHash": "0b9f44f82066de2e57879434a2abd4f8b0651590"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2191,
+      "title": "Run the live connect tests on a real rig (motion opt-in)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2191",
+      "author": "joeytroy",
+      "base": "stable/1.0",
+      "mergedAt": "2026-12-01T10:01:48Z",
+      "additions": 753,
+      "deletions": 188,
+      "changedFiles": 15,
+      "labels": [],
+      "summary": "The tests that check the app can connect to each kind of observatory device can now be pointed at a real telescope setup, not just the simulator. Anything that would physically move or switch equipment (slewing the mount, moving the focuser, opening the dome, turning off a power port) is skipped unless the person running the tests gives a second, explicit go-ahead. New read-only connect checks were added so most device types can be checked safely on real gear. The automated build checks behave as before, and this has not yet been tried on real hardware.",
+      "category": "tests",
+      "summaryHash": "fa1514b8aaec9d789f75db9eb15ef56a89cd644a"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3105,
+      "title": "test(gphoto): kill the Mull survivors that were real test gaps (#2959)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3105",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-01T09:57:53Z",
+      "additions": 2767,
+      "deletions": 0,
+      "changedFiles": 7,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This adds about 27 new tests and extends a few existing ones for the driver that controls regular digital cameras. They close 71 gaps found by an automated tool that deliberately plants small mistakes in the code to see whether any test notices. That tool now also checks this camera driver every week, with a recorded list of known harmless leftovers, so new gaps get flagged. No camera behavior changed.",
+      "category": "tests",
+      "summaryHash": "743babecac8ef7f015fdb9809755922d6faaf35b"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3101,
+      "title": "Wait for the first fake server's accept count in the ZWO wrapper reconnect case (#3099)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3101",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-01T09:57:53Z",
+      "additions": 6,
+      "deletions": 1,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This fixes one ZWO mount test that sometimes failed on busy build machines because it checked a result a moment too early. The test now waits, for up to 20 seconds, for that result instead of checking once right away. The failures had been blocking other changes from merging. It is a test-only fix and the mount software itself is unchanged.",
+      "category": "tests",
+      "summaryHash": "f9d90e2ba88ef7279b285c978449eac7085eba71"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2190,
