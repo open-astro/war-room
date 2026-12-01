@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T12:53:45.907Z",
+  "generatedAt": "2026-12-01T13:53:02.882Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,60 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3072,
+      "title": "Move the mount drivers' relink stop onto util::RelinkMotionStop (#2700)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3072",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-01T13:26:19Z",
+      "additions": 154,
+      "deletions": 93,
+      "changedFiles": 16,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Six telescope mount drivers (Bisque, Celestron NexStar, iOptron, Sky-Watcher, SynScan and ZWO AM) now share one common way of remembering that a mount must be stopped when it reconnects after losing its connection mid-move, instead of each keeping its own copy. Two behavior fixes came with it: on NexStar, a stop that failed after a lost connection is now retried on the next connect instead of being forgotten, and Sky-Watcher's log now says when a stop was simply never confirmed rather than calling it a lost connection. The trimmed diff shown only covers the docs and changelog, not the driver code itself, so these changes are described here as the author states them.",
+      "category": "refactor",
+      "summaryHash": "61899865ede0aebb97879bed1fb8eb3ce4e07ead"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3114,
+      "title": "test(synscan): step the unconfirmed-start case only while the slew body waits (#3113)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3114",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-01T13:24:40Z",
+      "additions": 21,
+      "deletions": 1,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This fixes an automated SynScan mount test that sometimes failed at random on busy test machines and blocked unrelated pull requests. The test now waits for the right step of the simulated move before moving its fake clock forward. Only the test changed; the mount software itself and what the test checks are the same.",
+      "category": "tests",
+      "summaryHash": "ac6f74ada1613e11fd89a5d3ba9efb8986e2608f"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3112,
+      "title": "ci(pr-body): add Falsified by to the template; drop the Claude Code footer from the submit-pr skill",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3112",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-01T13:03:44Z",
+      "additions": 64,
+      "deletions": 11,
+      "changedFiles": 9,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This is an internal process change. The pull request template now has a required \"Falsified by\" section, and the automated check rejects a bare \"None\" there, so every pull request either lists its new tests or gives a short reason why it has none. The AI helper that drafts pull requests also stops adding a \"Generated with Claude Code\" line, because a separate section already says which AI model was used.",
+      "category": "ci",
+      "summaryHash": "3ab2fc40882e3d20a90a083b7ad51b2afeed670a"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3111,
