@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T07:57:22.831Z",
+  "generatedAt": "2026-12-01T08:56:39.525Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,132 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3097,
+      "title": "Step the SynScan GOTO worker through its eight-second hold under load (ISSUE#2877 - 74)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3097",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T08:54:06Z",
+      "additions": 31,
+      "deletions": 2,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Test-only change that makes one flaky Sky-Watcher (SynScan) test reliable on busy machines. The test checks that the mount keeps reporting it is moving for eight seconds after a GOTO. Its simulated clock now moves forward only when the GOTO's own background work is ready. Before, unrelated background activity could use up the test's time steps and make it fail. The hold time and the checks themselves did not change.",
+      "category": "tests",
+      "summaryHash": "07ef2e95dd4dad33a8590a688afc5d4f1d9f037e"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3094,
+      "title": "Report failed emergency MoveAxis stops when a deadline worker cannot start",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3094",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T08:54:06Z",
+      "additions": 77,
+      "deletions": 4,
+      "changedFiles": 7,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Some telescope moves have a built-in safety time limit. If that safety limit cannot be started, the software tries an emergency stop. Before, it could tell the user the axis was stopped even when that stop failed. Now the Bisque, iOptron and Remote Alpaca drivers report both problems, so users know the mount may still be moving. For Remote Alpaca, a stop the remote server refuses or never answers is now reported as a failure. Tests cover each case.",
+      "category": "fix",
+      "summaryHash": "fd4f8651dfaa206b9de054fbb910f7555aaf8f0e"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3095,
+      "title": "fix(celestron): treat an unrecognized J reply as a failed alignment query (#3091)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3095",
+      "author": "diegopereiran",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-01T08:50:51Z",
+      "additions": 64,
+      "deletions": 9,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes a safety gap for Celestron NexStar mounts in the 6.0 release line. Before the first position sync of a session, the driver asks the hand controller whether it is aligned. A garbled or empty reply was treated as \"not aligned\", and that answer allows a sync with no distance limit. A noisy connection could therefore let a sync move the mount's idea of its position by a large amount. Now any unexpected reply counts as a failed check, so the normal 5-degree limit applies. The fix still needs to be carried over to the main branch, where it will need manual conflict resolution.",
+      "category": "fix",
+      "summaryHash": "a8c0b237ffc8517fce478354e451de8866f87975"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3096,
+      "title": "Port the iOptron #3077, #3087 and #3088 fixes from #3092 to stable/6.0",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3096",
+      "author": "diegopereiran",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-01T08:35:50Z",
+      "additions": 102,
+      "deletions": 44,
+      "changedFiles": 6,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Brings three iOptron fixes that are already on the main branch to the 6.0 release line. The connection to the mount is now always released when the link drops, even if writing the error log fails. A background clock sync no longer rounds the site elevation (42.75 m used to become 42 m) or overwrite a value the user set. An impossible latitude or longitude reported at connect is now rejected instead of saved as the real site. The changes also remove some unused code, and a new test reproduces each bug.",
+      "category": "fix",
+      "summaryHash": "0152bfab3b9a4018950d5894bd12bb00897f1b98"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3089,
+      "title": "Complete Sky-Watcher telescope coverage and preserve motion ownership (ISSUE#2877 - 78)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3089",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T08:23:39Z",
+      "additions": 430,
+      "deletions": 121,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Makes Sky-Watcher mounts stop more reliably. When stopping, disconnecting, aborting or after a failed move, the driver now tries to stop each axis separately. If one axis refuses, the other is still stopped, and a stop that did not get through is retried on the next connection. It also fixes a bug where a Park, Home or GOTO requested before a reconnect could still move the mount or turn off tracking afterward. The PR adds many new tests and removes two checks that could never trigger.",
+      "category": "fix",
+      "summaryHash": "b7de4e905c62dbd0247e942efed8653e14cf4050"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3086,
+      "title": "Complete Bisque telescope line coverage and verify interrupted stops (ISSUE#2877 - 73)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3086",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T08:00:15Z",
+      "additions": 93,
+      "deletions": 72,
+      "changedFiles": 3,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Mostly test work for the Bisque (TheSkyX) driver. New tests cover a disconnect that happens during the last position check of a move, or while a timed-out move is being stopped. The tests check that the old session never affects the new connection. The one change to the driver itself is a small internal cleanup of how the stop-checking steps are passed around, with no change in behavior.",
+      "category": "tests",
+      "summaryHash": "8e5a03d2c553aa601d77ffa19d390a79f04584c2"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3085,
+      "title": "Complete SynScan telescope coverage and verify stop ownership (ISSUE#2877 - 72)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3085",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T07:59:58Z",
+      "additions": 1233,
+      "deletions": 153,
+      "changedFiles": 13,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds a large batch of new automated tests for the SynScan telescope mount support, aiming for complete test coverage of how the mount handles moving to targets, parking, guiding, clock syncing, and stopping when something goes wrong. The PR reports that every line of the three main SynScan files is now exercised by tests. The actual product changes are small: some internal tidying, plus two small behavior adjustments. A failed connection now reports its original error without guarding against a second failure during cleanup, and the end of a park now skips one early check for whether a newer command has taken over, relying on an earlier check instead.",
+      "category": "tests",
+      "summaryHash": "a78f79cce64f9c612bd06786ca8f98d76cfe45d0"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3079,
