@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T08:56:39.525Z",
+  "generatedAt": "2026-12-01T09:56:25.179Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,58 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2190,
+      "title": "docs: release notes for 1.0.0-beta.1",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2190",
+      "author": "joeytroy",
+      "base": "stable/1.0",
+      "mergedAt": "2026-12-01T09:55:54Z",
+      "additions": 174,
+      "deletions": 57,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "Adds the release notes for the first public test release of the observatory app (1.0.0-beta.1), written in plain language for testers. They explain what to check after upgrading, what is new, which problems were fixed, and what does not work yet, such as moving to the start position from Home not being reliable and Simple Mode still being experimental. The old, out-of-date release notes page was removed, and other documents now point to the new per-release notes. This is a documentation-only change with no effect on how the app works.",
+      "category": "docs",
+      "summaryHash": "e034f7070eb8b30757cf6999da07a89a61341faf"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3092,
+      "title": "Complete iOptron line coverage and verify mount recovery after lost commands (ISSUE#2877 - 77)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3092",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T09:21:46Z",
+      "additions": 1456,
+      "deletions": 526,
+      "changedFiles": 23,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Mostly adds automated tests so that every line of the iOptron equipment support (mounts, focusers, filter wheels, rotators and the guide camera) is now exercised, using simulated equipment instead of real hardware. While doing this the team found and fixed several real problems: a mount could miss a stop command after reconnecting, accept an impossible location, or report an emergency stop as done when it never reached the mount, along with some clock and location syncing issues. These fixes make the mount recover more safely when the connection drops. The testing used simulated equipment only, so physical behaviour such as how far the mount moves before stopping still needs checking on a real telescope.",
+      "category": "tests",
+      "summaryHash": "fe7f26e2085e9ddee0f3a734e32cf7be61086bfa"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3090,
+      "title": "Complete ZWO driver coverage and preserve client state across failed operations (ISSUE#2877 - 79)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3090",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T09:07:12Z",
+      "additions": 1605,
+      "deletions": 610,
+      "changedFiles": 32,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Mostly adds automated tests so that every line of the ZWO equipment support (cameras, mounts, focusers, filter wheels, rotators and switches) is now exercised, using simulated devices. The work also fixed several real problems. A camera that only partly accepted a new frame size is no longer left in a mixed state. The mount no longer starts parking if it cannot read its current mode. A time the user sets on the mount is no longer overwritten by an older reading. Cameras also now report errors for invalid guiding requests in a consistent order. The description says the results come from simulated devices, not real hardware.",
+      "category": "tests",
+      "summaryHash": "84e340c6c047e5a1466d24472fba78fd2a9da0ee"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3097,
