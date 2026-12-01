@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T19:47:50.051Z",
+  "generatedAt": "2026-12-01T20:47:06.649Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3070,
+      "title": "Cover the HTTP restart race before a stopped thread is reaped (ISSUE#2877 - 60)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3070",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T20:45:23Z",
+      "additions": 38,
+      "deletions": 13,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This is an internal testing change with no difference in how the server behaves for users. It adds a test that checks a tricky timing case: if the web server is restarted at the exact moment an old shutdown is still cleaning up, the cleanup must leave the newly started server running so it keeps answering requests. It also tidies how the server's existing send time limits (120 seconds overall, 30 seconds without progress) are written, so normal and error replies share the same settings, which are unchanged. The hook that makes the test possible exists only in test builds.",
+      "category": "tests",
+      "summaryHash": "651a747f188eab4d3620a1e8145f30b0d5de86e4"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3115,
