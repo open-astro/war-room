@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T02:02:14.046Z",
+  "generatedAt": "2026-12-01T03:01:30.502Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,96 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3043,
+      "title": "Cover ZWO slew setup and pier fallback and join ASI warning checks (ISSUE#2877 - 38)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3043",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T02:16:06Z",
+      "additions": 47,
+      "deletions": 3,
+      "changedFiles": 3,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds two automated checks for ZWO telescope mounts. One confirms that if the mount disconnects just as a move is starting, the request is refused and no move command is ever sent. The other confirms that the software stops reporting which side of the pier the telescope is on once it can no longer read that information. It also makes three ZWO camera tests wait for the camera's background work to finish before checking the warning log, which addresses a test that failed at random on another team's change. This is test-only; the program's behavior is unchanged.",
+      "category": "tests",
+      "summaryHash": "1373118b786f41f536955395c6edec9f679a079a"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3040,
+      "title": "Cover log-directory fallback when the write probe fails (ISSUE#2877 - 44)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3040",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T02:14:33Z",
+      "additions": 17,
+      "deletions": 0,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds one automated test for logging. When the chosen log folder exists but a file cannot actually be written into it, the test confirms the software switches to the user's own fallback folder and leaves the original folder untouched. This is test-only; the program's behavior is unchanged.",
+      "category": "tests",
+      "summaryHash": "45ec5c580008d1223d851ebca5a415b8549d4496"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3042,
+      "title": "Run Mull weekly on WeeWX and Astroasis, and on the changed lines of all drivers",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3042",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-01T02:12:00Z",
+      "additions": 1298,
+      "deletions": 15,
+      "changedFiles": 9,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds a weekly automated job, run every Saturday or on demand, that deliberately introduces small bugs into the code to check whether the tests catch them. It does this in full for the WeeWX weather station and Astroasis focuser drivers, and for every other driver it checks only the lines changed since the last run. Known harmless gaps are recorded in an approved list, so the job flags only new gaps, and a failure opens a single tracked issue instead of repeat alerts. This adds no change to the software users run; it is an internal quality check with supporting scripts and documentation.",
+      "category": "ci",
+      "summaryHash": "c2911f7e54ceb75d9c81f875e7cd795169ae766b"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3028,
+      "title": "Cover the AlpacaHTTP router and remove the unused ManagementDriver hook (ISSUE#2877 - 42)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3028",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T02:08:33Z",
+      "additions": 1356,
+      "deletions": 335,
+      "changedFiles": 19,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds a large new set of automated tests for the part of the server that answers web and management requests, such as log settings, device setup, Wi-Fi, software updates and log downloads. The tests cover both success and error replies, so an accidental change in what users or the web page see would now be caught. It also removes a plug-in point that nothing used, deletes checks that could never trigger, and tidies small helper code. The intent is no change in behavior. The detailed changes to the main request-handling file were not included in the diff provided, so only the removal of the unused plug-in point and the smaller tidy-ups could be confirmed.",
+      "category": "refactor",
+      "summaryHash": "8a24b586d1cebc902fc2ab3da4b262c1e8e39690"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3041,
+      "title": "Wait for the ZWO lost-link WARN before counting it in three camera cases (#3039)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3041",
+      "author": "diegopereiran",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-01T02:03:32Z",
+      "additions": 51,
+      "deletions": 27,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes three ZWO camera tests that failed at random on busy build machines, including on an unrelated Celestron change. The tests counted a 'connection lost' warning before the driver had finished writing it. They now wait for the warning, and the warning log is safe to read while the driver is still writing to it. A deliberate short delay makes the old timing mistake fail every time instead of only sometimes. This is test-only with no driver changes, and it covers the same flaky warning check that #3043 also addresses in a different way.",
+      "category": "tests",
+      "summaryHash": "7e3469b02180a228305014f886db129d77ded2bf"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3038,
