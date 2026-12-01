@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T14:51:49.068Z",
+  "generatedAt": "2026-12-01T19:47:50.051Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3115,
+      "title": "Stabilize iOptron clock-sync retry coverage (#2942)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3115",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T19:06:59Z",
+      "additions": 33,
+      "deletions": 2,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This is a test-only change, with no change to how the software behaves for users. It adds an automated check for iOptron telescope mounts: if the user disconnects while the software is waiting to retry sending the mount its location after a failed attempt, the disconnect should finish right away instead of waiting for the retry. The goal is to make test results for this situation consistent from run to run. It also updates an old code comment that said this case wasn't covered yet and adds a changelog note.",
+      "category": "tests",
+      "summaryHash": "eedf5008ee7b8b522239038aac4bbc2dcef6363c"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3081,
