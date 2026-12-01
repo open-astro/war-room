@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T11:54:24.802Z",
+  "generatedAt": "2026-12-01T12:53:45.907Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3111,
+      "title": "ci(review): set allow_fork_prs so the review bot runs on fork PRs again",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3111",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-01T12:21:42Z",
+      "additions": 7,
+      "deletions": 1,
+      "changedFiles": 3,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The automated review bot works again on pull requests from outside contributors (people who submit changes from their own copy of the project). A recent automatic update to the bot's tooling quietly changed it to skip those contributions by default, so they stopped getting reviews. This change switches that setting back on, and the existing safety checks stay the same: a maintainer must still add a label before the bot will look, and only named contributors are allowed. It is an internal change to the project's automation and does not affect the server itself.",
+      "category": "ci",
+      "summaryHash": "089b9ddc647a42caf6419058957d38d069cc2b5a"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3110,
