@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T10:55:29.701Z",
+  "generatedAt": "2026-12-01T11:54:24.802Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,62 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3110,
+      "title": "test(svbony): kill the Mull survivors that are real test gaps (#2959)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3110",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-01T11:25:00Z",
+      "additions": 2561,
+      "deletions": 8,
+      "changedFiles": 6,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds a large batch of new automated tests for the SVBONY camera driver, aimed at gaps found by deliberately planting small bugs in the code and checking whether any test noticed. The new tests cover things like disconnecting and reconnecting after a lost camera, unusual sensor sizes, cooling and temperature settings, and error reporting, and they now catch 72 more of those planted bugs. SVBONY is also added to the weekly bug-planting check, with a longer time limit because its tests run slower. No camera behavior changes for users.",
+      "category": "tests",
+      "summaryHash": "07d298c7ebdedfabbd02417967e6d5e1a9a077c8"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3093,
+      "title": "Synchronize telescope slew settling times across concurrent clients",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3093",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T11:20:11Z",
+      "additions": 104,
+      "deletions": 29,
+      "changedFiles": 13,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes a hidden timing bug in five telescope mount drivers (Bisque, Celestron serial, iOptron, OnStep and SynScan) where two apps reading and changing the \"wait after a slew\" setting at the same time could clash. Each slew now takes one consistent reading of the setting when it starts its post-move wait, so the wait is reliable and the setting can still be read while the telescope settles. The team confirmed the clash with a specialized checking tool and added tests that would catch it again for all five mounts.",
+      "category": "fix",
+      "summaryHash": "808e7e9df7e99bfc99794a3ab27168c74bfe6922"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3108,
+      "title": "ci: bump the github-actions group with 4 updates",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3108",
+      "author": "app/dependabot",
+      "base": "main",
+      "mergedAt": "2026-12-01T11:11:52Z",
+      "additions": 5,
+      "deletions": 5,
+      "changedFiles": 4,
+      "labels": [
+        "dependencies",
+        "github_actions",
+        "safe-to-review"
+      ],
+      "summary": "Routine update of the third-party tools used by the project's automated checks: the AI code-review helper and GitHub's security scanner get minor version bumps. This is internal housekeeping with no effect on users. One note is that the code-review helper's new version skips pull requests from outside contributors' copies of the project by default, which may change when automated reviews run.",
+      "category": "ci",
+      "summaryHash": "0e54326807b84ab11b9dc571ae99e332f90f0b56"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3100,
