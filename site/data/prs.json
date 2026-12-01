@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T23:43:42.478Z",
+  "generatedAt": "2026-12-01T01:03:04.320Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,60 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3032,
+      "title": "Isolate Bisque motion-error recovery checks (ISSUE#2877 - 46)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3032",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T01:01:40Z",
+      "additions": 14,
+      "deletions": 24,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This change only affects tests. One automated test checked four ways a Bisque mount can recover from a stored movement error (reconnecting, moving to a new position, finding home, and parking) one after another. Leftover activity from one step could interfere with the next, which made the test fail intermittently on some build machines. Each recovery is now checked separately from the same starting point. The four checks themselves are kept.",
+      "category": "tests",
+      "summaryHash": "f628cd39057a1fa88918f2dc364d899a1babe118"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3031,
+      "title": "Verify Sky-Watcher auto-discovery uses the requested mount index (ISSUE#2877 - 47)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3031",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T01:01:23Z",
+      "additions": 22,
+      "deletions": 4,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This adds a test confirming that when a Sky-Watcher mount is set to be found automatically, the mount number the user picked is the one used at connect time. For example, asking for a second mount when only one exists now gives a clear 'out of range' error. To make this testable without real hardware, the automatic-setup code was changed slightly so a test can supply its own fake devices and network. The description says normal use is unchanged, though the part of the change that sets those normal defaults was not visible in the trimmed code.",
+      "category": "tests",
+      "summaryHash": "05e21252012e64efb207a923a9abddddf606fe34"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3029,
+      "title": "Cover the AlpacaHTTP server's syscall failures; report a dead accept loop as stopped (ISSUE#2877 - 43)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3029",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T01:00:44Z",
+      "additions": 1236,
+      "deletions": 68,
+      "changedFiles": 6,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This fixes a bug where the web server reported that it was still running after it had silently stopped accepting connections. That could happen after a network error, or after the server lost its connection point and failed ten attempts to reopen it. Because of the wrong status, the service stayed up without answering anyone instead of exiting so the system could restart it automatically. It now reports itself as stopped and still shuts down cleanly. The bug was found while adding 33 new tests for rare failure situations, and four safety checks that could never trigger were removed. The internal rework that made this testable is intended to leave normal behavior unchanged.",
+      "category": "fix",
+      "summaryHash": "5b99ae9b50a5de956e4915a3dd6f0262c448c15e"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2204,
