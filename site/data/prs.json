@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T05:59:15.782Z",
+  "generatedAt": "2026-12-01T07:57:22.831Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,42 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3079,
+      "title": "fix(skywatcher): a delayed slew-slot refusal leaves a newer session's tracking alone (#3071)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3079",
+      "author": "diegopereiran",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-01T07:44:15Z",
+      "additions": 239,
+      "deletions": 21,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes a rare problem with Sky-Watcher mounts. If someone disconnected and reconnected while a Park, Home or GoTo request was still waiting its turn, and that old request was then refused, it could stop the mount and switch off tracking for the new session. Now a refused request still clears its own 'moving' status, but it only stops the mount if nothing newer has happened since it was made. The code matches the description, and new tests reproduce the problem reliably. The fix targets the 6.0 release line, and a port to the main branch is left for later.",
+      "category": "fix",
+      "summaryHash": "bf1c8a2d00b39d6e2f21b40bdf57956494a7df86"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3080,
+      "title": "OnStep: drain a TCP stop run once so AbortSlew stays under 1 s (#3062)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3080",
+      "author": "diegopereiran",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-01T07:20:01Z",
+      "additions": 126,
+      "deletions": 25,
+      "changedFiles": 7,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Makes 'stop moving' (AbortSlew) on OnStep mounts connected over the network finish in about 0.2 seconds instead of a full second. The old speed failed the standard compatibility test, which allows at most one second. The driver sends five stop commands, and it used to pause after each one to clear out stray replies from the mount. Now it pauses only once, after the last stop, and it clears any leftover replies before sending the next real question so the answers don't get mixed up. Serial (cable) connections behave as before, and the change has not been tried on real hardware or with the compatibility test tool on this release line.",
+      "category": "fix",
+      "summaryHash": "3e355d867d063b2b944228dfafd5b05fce4e3d27"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3073,
