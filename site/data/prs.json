@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T03:01:30.502Z",
+  "generatedAt": "2026-12-01T05:00:13.582Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,112 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3044,
+      "title": "Exercise the Gemini calibrator worker handoff deterministically (ISSUE#2877 - 48)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3044",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T04:58:11Z",
+      "additions": 36,
+      "deletions": 0,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds an automated test for the Gemini flat panel light. When a second brightness change arrives while the first is still being sent, the first change finishes and the newer one is applied. The panel should end at the latest requested brightness. This is test-only: it settles a disagreement between two automated runs about whether this situation was being tested, and the app itself does not change.",
+      "category": "tests",
+      "summaryHash": "651f40e0f26252a73e21e4eedca8360e83e613a4"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3065,
+      "title": "ci: keep fewer and shorter-lived artifacts",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3065",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-01T04:53:32Z",
+      "additions": 15,
+      "deletions": 7,
+      "changedFiles": 6,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The automated build system now keeps far fewer stored files, and keeps them for less time, so the project stops paying for storage. The large test coverage report, which was about 20 GB of the 29 GB stored, is now saved only for builds of the main branch and kept for a week instead of 90 days. Other reports are now kept for one to seven days. Proposed changes no longer get a downloadable coverage report, though their numbers still appear in the build summary. The telescope software itself is unchanged.",
+      "category": "ci",
+      "summaryHash": "ce3159bbf8cc846159fbb3aea9b8f794e3b357f9"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3030,
+      "title": "Cover Celestron driver failures and preserve binary firmware replies (ISSUE#2877 - 37)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3030",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T04:52:38Z",
+      "additions": 1747,
+      "deletions": 585,
+      "changedFiles": 26,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Celestron telescope mounts with handset firmware 5.35 should now report their firmware version correctly. Before, one byte of that version could be mistaken for the end of the reply. The PR also adds a large set of simulated-hardware tests for Celestron mounts and focusers, covering error replies, unplugged cables and cancelled moves. It goes beyond tests: it deletes several unused internal commands and some error handling the author judged redundant. The firmware-reading change is not in the visible part of the diff, so it could not be confirmed there.",
+      "category": "fix",
+      "summaryHash": "e73a96630d0849d791d2df66ae9212e5be004713"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3067,
+      "title": "Backport call_stepping parked-step helper to stable/6.0 (fixes SynScan refused-slot flake)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3067",
+      "author": "diegopereiran",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-01T04:50:56Z",
+      "additions": 53,
+      "deletions": 3,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes a randomly failing SynScan mount test on the stable 6.0 release branch. This copies over a test-tool fix that the main branch already had. The shared test tool no longer lets simulated time race ahead while a slow test machine is still working, which had made a stop command appear to be sent twice. This is test-only: no driver behaviour changes.",
+      "category": "tests",
+      "summaryHash": "e58de78bfd40f1fa5e0cb2746818f0ae3e4e7ee7"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2205,
+      "title": "ci: stop storing build artifacts",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2205",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-01T04:49:20Z",
+      "additions": 26,
+      "deletions": 56,
+      "changedFiles": 6,
+      "labels": [],
+      "summary": "The automated builds for the OpenAstro Ara observatory app still build the installable Linux package and desktop bundle, but they no longer save them for download. Saved copies were costing about $31 a month in storage. Testers who need an install package must now build one on their own computer, and the helper script for the test virtual machine and the docs were updated to match. The saved release bundle is also now kept for one day instead of seven, so a failed publish step must be retried the same day.",
+      "category": "ci",
+      "summaryHash": "fc62e29be3ffc63d40ce2f1dbd4246bd5d49ab0e"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3035,
+      "title": "WeeWX: a feed timestamp ahead of the bridge clock falls back to the fetch time",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3035",
+      "author": "diegopereiran",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-01T04:40:21Z",
+      "additions": 36,
+      "deletions": 3,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes WeeWX weather station readings on the stable 6.0 branch when the station's clock runs ahead of the bridge. Before, \"time since last update\" could come out negative, and a wildly wrong timestamp could produce a nonsense value. Now, any timestamp in the future is replaced with the time the bridge fetched the data. The trade-off is that a stuck station with a fast clock will look freshly updated on every check.",
+      "category": "fix",
+      "summaryHash": "a05b5e5634d631ba30c1748c536074146cbf91ac"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3043,
