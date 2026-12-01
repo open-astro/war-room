@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T05:00:13.582Z",
+  "generatedAt": "2026-12-01T05:59:15.782Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,294 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3073,
+      "title": "Cache the zizmor, PMD and OSV-Scanner downloads and retry them",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3073",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-01T05:47:30Z",
+      "additions": 61,
+      "deletions": 16,
+      "changedFiles": 5,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The automated checks now keep a saved copy of three outside tools they download (a workflow security auditor, a duplicate-code checker and a nightly vulnerability scanner) and retry the download several times if GitHub has a brief hiccup. Before this, a single failed download could turn a contributor's check red even though their change was fine, as happened on an earlier pull request. Every copy is still checked against a known fingerprint before use, so a bad saved copy cannot run. A fourth tool download and the local pre-check script get the same retries.",
+      "category": "ci",
+      "summaryHash": "c6cb503a1eea649e7a236f390beb731ac0c4cbe0"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3068,
+      "title": "Cover a recovered NexStar site during tracking and GOTO (ISSUE#2877 - 57)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3068",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T05:47:30Z",
+      "additions": 34,
+      "deletions": 0,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds an automated test for Celestron NexStar mounts where the hand controller fails to report its location the first time but provides it later. The test confirms the driver uses the recovered location both when turning on tracking and when deciding whether a slew would need a forced meridian flip. No driver behavior changes; this is test coverage only.",
+      "category": "tests",
+      "summaryHash": "83f9e6a9ff8272621bce725dc4b4685a75b406d0"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3064,
+      "title": "Compare stable pull requests with their coverage baseline (ISSUE#2877 - 63)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3064",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T05:47:30Z",
+      "additions": 93,
+      "deletions": 31,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The check that warns when a pull request lowers test coverage now works for pull requests aimed at the older stable release branches, not just the main branch. It can now find the right earlier results on those branches and also read the older, less detailed report format some of them saved. With that older format it can tell a file lost coverage but not point to the exact lines. The check still only reports problems and does not block merges.",
+      "category": "ci",
+      "summaryHash": "a90d2cf9815ec3da92295c569d913658a84080bf"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3078,
+      "title": "Check SVBONY held-call getters by the held call, not a 20 ms budget (#3056)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3078",
+      "author": "diegopereiran",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-01T05:47:26Z",
+      "additions": 25,
+      "deletions": 19,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes two flaky SVBONY camera tests that sometimes failed on a busy machine because they required each answer within 20 milliseconds. The tests now instead confirm that the camera's name and basic details are answered while a connect or disconnect is still in progress, which still catches a real lockup but no longer depends on machine speed. This change is on the 6.0 stable branch only; the same fix for the main branch is planned as a follow-up. Test-only, with no change to the camera driver.",
+      "category": "tests",
+      "summaryHash": "ffbb084fbb581135175b176243203285fe7ecdce"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3063,
+      "title": "Fix parked MoveAxis handling and record the arm64 OnStep ConformU run (#2078)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3063",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T05:38:16Z",
+      "additions": 21,
+      "deletions": 9,
+      "changedFiles": 5,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "OnStep mounts now return the standard \"parked\" error when asked to stop an axis while parked, as the ASCOM telescope standard requires, but only after still sending the stop commands to the mount for safety. Previously the driver silently accepted this request, which caused two failures in the official ASCOM conformance tester. A new run of that tester on the simulated OnStep mount now shows no errors, warnings or issues, though that test entry is still marked pending because of a separate, slightly slow abort timing.",
+      "category": "fix",
+      "summaryHash": "00114e1ce46d07dd69d01031c6c416a015b0afdf"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3061,
+      "title": "Document the bare AM5 meridian-limit result for GoTo and MoveAxis",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3061",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T05:36:52Z",
+      "additions": 5,
+      "deletions": 6,
+      "changedFiles": 3,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Records a hardware test result for the ZWO AM5 mount: in testing, both a slew and a manual nudge crossed the mount's own meridian limit setting, so that setting cannot be counted on to stop motion. The open to-do note in the driver and the project's reference table now state this finding. Driver behavior is unchanged, and it still reports that it does not enforce limits itself. The result covers one tested AM5 only.",
+      "category": "docs",
+      "summaryHash": "144a2980066d919b630dcca677625be4bb8e605a"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3060,
+      "title": "Run fake ConformU in CI for the WandererAstro switch (#2078)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3060",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T05:34:35Z",
+      "additions": 1226,
+      "deletions": 1,
+      "changedFiles": 3,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The automated test pipeline now runs the standard ASCOM compliance checker against the WandererBox Pro V3 power box's switch controls, using a simulated device instead of real hardware. This check had been on hold because a full run was expected to take about three hours, well over the 45-minute limit. A recorded full run finished in about 17 minutes, covered all 24 switches and found no problems, so the check can now run automatically.",
+      "category": "tests",
+      "summaryHash": "4d0fec85cf2d3f30cd998e8bd2e14ffed0260f18"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3059,
+      "title": "Stop both Sky-Watcher axes when closing the link (ISSUE#2877 - 54)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3059",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T05:34:35Z",
+      "additions": 90,
+      "deletions": 22,
+      "changedFiles": 3,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes a safety issue with Sky-Watcher mounts: when the software disconnects, or a connection fails partway through, it now tries to stop each of the mount's two axes separately. Before, if the mount refused the stop for the first axis, the software gave up and the second axis could keep moving. If either stop fails, the mount is also flagged to be stopped on the next connection. The change also removes an extra 'motion at link loss' record that the old disconnect code made when a stop failed, which the description does not mention. New simulated-mount tests cover both cases.",
+      "category": "fix",
+      "summaryHash": "a3bfb8fa425a07a71ea0352242ebc3dabc9696af"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3058,
+      "title": "Cover ZWO driver failures and validate ASI guide arguments (ISSUE#2877 - 55)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3058",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T05:34:35Z",
+      "additions": 1817,
+      "deletions": 120,
+      "changedFiles": 24,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds about 90 new tests for ZWO cameras, mounts, focusers, filter wheels, rotators and dew heaters, using simulated devices to exercise error and connection-loss situations. One user-visible change: ZWO cameras now reject an invalid guiding direction or duration with an 'invalid value' error first, before checking the connection or guiding support, so clients get a consistent error. Mount Wi-Fi detection now gives up cleanly if it cannot set its wait time. Some code was also tidied, including removing a few checks the code could never reach.",
+      "category": "tests",
+      "summaryHash": "3e9b6133849bcdc707f2bfccabca12dd67739032"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3055,
+      "title": "Cover SynScan discovery, failed motion verification and pier-side landing (ISSUE#2877 - 53)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3055",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T05:22:51Z",
+      "additions": 136,
+      "deletions": 14,
+      "changedFiles": 6,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds tests for SynScan mounts that cover several cases: picking the right handset during automatic detection, a GOTO the mount never confirms and whose stop cannot be verified, and a Park whose final position read fails. The simulated handset now models which side of the pier the telescope is on, so the tests check that position corrections work on both sides. The only non-test change is a small rewrite of how the detection log message is built, with no change in behavior.",
+      "category": "tests",
+      "summaryHash": "a8230a0c36065568c121cb75e2548e5146f62a28"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3054,
+      "title": "Cover Bisque telescope and TheSkyX protocol failure paths (ISSUE#2877 - 17)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3054",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T05:22:51Z",
+      "additions": 1089,
+      "deletions": 136,
+      "changedFiles": 7,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds a large set of tests for telescopes controlled through TheSkyX (Bisque), using a simulated mount. They cover refused commands, lost connections, failed motion starts, guiding and stops that cannot be confirmed. The PR also tidies the driver code: it simplifies how guiding direction is worked out, merges repeated checks into one place and removes unneeded error handling around disconnecting. These changes are meant to keep the same behavior. The simulated mount can now tell an orderly shutdown apart from an abrupt connection drop.",
+      "category": "tests",
+      "summaryHash": "3f134fe13e7e1cd78e97d091689a3c66fb2ff9e1"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3069,
+      "title": "Isolate SynScan Park threshold tests from the status poll (ISSUE#2877 - 67)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3069",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T05:21:06Z",
+      "additions": 53,
+      "deletions": 49,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Test-only fix for SynScan Park tests that failed at random in the automated pipeline. The software's background status check could grab a scripted reply that was meant for the Park step. The tests now pause that background check and move simulated time forward only while Park is waiting, which makes the results reliable.",
+      "category": "tests",
+      "summaryHash": "f7f49b503590da1f6a3460b12c1245c9df10e8bf"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3053,
+      "title": "Cover iOptron subdevices and mount discovery failure paths (ISSUE#2877 - 49)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3053",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T05:17:40Z",
+      "additions": 1971,
+      "deletions": 213,
+      "changedFiles": 35,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds a large set of automated tests for iOptron mounts and accessories (filter wheel, focusers, rotator and guide camera), using simulated devices rather than real hardware. These tests check device discovery, connecting and disconnecting, and what happens when a device is unplugged or sends a bad reply. According to the description, it also fixes real bugs: a garbled guide-rate or park-position reply from the mount is now rejected instead of being treated as a valid value. The visible code also includes a small behavior change the description does not mention: if the filter wheel's slot count is missing, a move request is now reported as out of range rather than as an internal error.",
+      "category": "tests",
+      "summaryHash": "fd34af07e998bc4ab48c1ac8bdea6413de118b29"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3049,
+      "title": "Cover NexStar target dispatch, tracking read failures and a canceled Connect (ISSUE#2877 - 52)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3049",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T05:17:40Z",
+      "additions": 79,
+      "deletions": 0,
+      "changedFiles": 3,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Test-only change that adds four automated checks for Celestron NexStar mounts using a simulated hand controller. The checks confirm that slewing to and syncing on a saved target sends the correct coordinates. They also confirm that a failed tracking-status read keeps the last known tracking mode, and that disconnecting cancels a connection attempt that has not started yet. The program itself does not change.",
+      "category": "tests",
+      "summaryHash": "d8e38f0575d3c6832cda716a3809e6c878adedcb"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3048,
+      "title": "Check Sky-Watcher position expiry during a getter (ISSUE#2877 - 51)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3048",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T05:03:11Z",
+      "additions": 66,
+      "deletions": 25,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Test-only change that adds a check for Sky-Watcher mounts. The check confirms that if the last known mount position becomes too old in the middle of a position request, the mount is reported as disconnected instead of returning out-of-date coordinates. A small timing helper that two existing tests already used was moved somewhere shared so the new test can use it too. The program itself does not change.",
+      "category": "tests",
+      "summaryHash": "5209fd9825da567e13f414002e4fb202d535b73e"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3047,
+      "title": "Prevent SynScan pulse supersession tests from hanging on a busy runner (ISSUE#2877 - 50)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3047",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-01T05:03:11Z",
+      "additions": 37,
+      "deletions": 32,
+      "changedFiles": 3,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes two SynScan mount tests that could hang and time out the automated build on a busy machine. The tests now keep their simulated clock moving while they wait for a slew to finish. Their checks are unchanged, and the program itself does not change.",
+      "category": "tests",
+      "summaryHash": "9ed76cdea23d83c89e712788736bbaecba18012f"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3044,
