@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T01:43:32.928Z",
+  "generatedAt": "2026-12-02T05:39:45.438Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3122,
+      "title": "Cover the remaining pointing and OnStep resolver lines (#2906)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3122",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-02T05:08:14Z",
+      "additions": 24,
+      "deletions": 5,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This adds tests and does not change how anything behaves for users. One new check confirms that when a target passes almost directly overhead, the software still reports a sensible compass direction (due north or due south) instead of an invalid number. Another confirms that if you ask the OnStep mount auto-detection for a second mount that isn't connected, nothing is probed when the mount is set up, and connecting fails with a clear error. The diff also splits one line of the pointing calculation into smaller steps, which the description doesn't mention, but the math is unchanged.",
+      "category": "tests",
+      "summaryHash": "cafcbec65adc8c1e12e1497c4d7b5c08a04ec847"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3118,
