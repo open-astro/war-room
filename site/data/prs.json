@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T05:39:45.438Z",
+  "generatedAt": "2026-12-02T22:25:47.569Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3129,
+      "title": "Exercise the Bisque jog deadline while AbortSlew verifies its stop (#2942)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3129",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-02T21:31:34Z",
+      "additions": 22,
+      "deletions": 0,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This adds a test only; the telescope control software itself is unchanged. It checks a tricky timing case for Bisque-controlled mounts: when someone cancels a slew right as a manual nudge of the telescope was about to time out on its own, the mount should be told to stop just once, not twice. The goal is to make an earlier test result consistent, since that test had been passing or failing inconsistently from run to run.",
+      "category": "tests",
+      "summaryHash": "a7b07b5010f2c17cd6dc677a0f53d02c21f95c01"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3122,
