@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T22:45:11.503Z",
+  "generatedAt": "2026-12-02T01:43:32.928Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,42 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3118,
+      "title": "Add Celestron Smart DewHeater Controller 2x Switch driver",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3118",
+      "author": "r0msmith",
+      "base": "main",
+      "mergedAt": "2026-12-02T01:31:38Z",
+      "additions": 5288,
+      "deletions": 15,
+      "changedFiles": 39,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "AlpacaBridge can now control the Celestron Smart DewHeater Controller 2x, which until now only worked with a Windows driver. Users with a hub at the telescope can turn each heater on or off, set power or automatic heating strength, and read the ring temperature, outside temperature and humidity, voltage, and current from astronomy apps like N.I.N.A. The controller is found automatically when connecting, even though it looks the same as a Celestron mount to the computer, and the larger 4x model is deliberately not supported. It passed the official ASCOM conformance checker on real hardware with no problems, and the change also adds a setup section in the web page, tests, and documentation.",
+      "category": "feature",
+      "summaryHash": "99c89048be54fa89b8dca61f85cb6e68461c06ca"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3119,
+      "title": "Run fake ConformU for Remote Alpaca SafetyMonitor (#2078)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3119",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-02T01:19:29Z",
+      "additions": 87,
+      "deletions": 5,
+      "changedFiles": 5,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This is an internal testing change with no effect for users. It adds automated conformance checks for the feature that relays a safety monitor (a device that reports whether it is safe to observe) from another Alpaca server, using a simulated device instead of real hardware. The committed test report shows a clean pass.",
+      "category": "tests",
+      "summaryHash": "05757f49fb15fbbbf94485dd07c1e0822c1bb50e"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3117,
