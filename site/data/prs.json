@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T21:06:43.223Z",
+  "generatedAt": "2026-12-03T23:05:14.757Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,42 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3156,
+      "title": "Run fake ConformU for Remote Alpaca Dome (#2078)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3156",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-03T22:56:19Z",
+      "additions": 310,
+      "deletions": 20,
+      "changedFiles": 11,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The Remote Alpaca dome driver is now checked by the automated standards-compliance test suite against a simulated dome whose shutter and dome rotation take realistic time to finish. That testing exposed a real bug: right after a user told the shutter to open or close, the driver briefly said the dome was not moving, which breaks the astronomy standard. The driver now reports the dome as moving as soon as a shutter command is accepted, and also when the reply was lost but the dome may already be moving. A saved test report shows the full run passing with no errors.",
+      "category": "fix",
+      "summaryHash": "f439f9e957965e3eba820e5232a0e470366f715b"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3154,
+      "title": "Exercise the WandererAstro rotator move guard deterministically (#2942)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3154",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-03T22:55:33Z",
+      "additions": 4,
+      "deletions": 0,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This is a test-only change for the WandererAstro rotator. It adds a check that asking the rotator to move while it is already moving is refused with a clear message to stop it first. Before this, the test only sometimes reached that case, so coverage varied from run to run. Nothing changes for users.",
+      "category": "tests",
+      "summaryHash": "e69a5252e7cce75d1989940dc6d2a2e928cfc3e2"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3161,
