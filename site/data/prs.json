@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T08:17:10.265Z",
+  "generatedAt": "2026-12-03T20:07:31.377Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,42 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3157,
+      "title": "Run full fake ConformU for the Remote Alpaca Switch (#2078)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3157",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-03T20:05:09Z",
+      "additions": 347,
+      "deletions": 14,
+      "changedFiles": 8,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds the Remote Alpaca switch to the automated compatibility checks, which test the project's switch support against the standard ASCOM conformance tool using a simulated remote switch rather than real hardware. Before this, the simulated switch waited for a manual signal before finishing a change, so the full check timed out. Now each simulated change finishes on its own after a quarter of a second. The author reports a clean run with no errors or warnings, and the existing switch tests still pass.",
+      "category": "tests",
+      "summaryHash": "98c114d1cf996bc629b5b139697d94da952a3f80"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3155,
+      "title": "Run fake ConformU for Remote Alpaca Rotator (#2078)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3155",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-03T20:05:09Z",
+      "additions": 202,
+      "deletions": 3,
+      "changedFiles": 6,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds the Remote Alpaca rotator to the automated compatibility checks, using a simulated remote rotator rather than real hardware, and includes a passing report with no errors or warnings. The description says nothing beyond test setup and reporting was touched. The code also changes the simulated rotator so its moves finish on their own after a quarter of a second instead of waiting for a manual signal, and slightly adjusts how its position is calculated when a move ends. It also edits test setup for a different device type (weather-style observing conditions), which the description doesn't mention. All of this is test-only and does not affect what users run.",
+      "category": "tests",
+      "summaryHash": "094007be45c2f58f0317084147b0d650ff186308"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3153,
