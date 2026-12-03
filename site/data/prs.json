@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T22:25:47.569Z",
+  "generatedAt": "2026-12-03T00:24:03.672Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,60 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3126,
+      "title": "Run full OnStep telescope ConformU with TCP stop acknowledgments under the response limit (#2078)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3126",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-02T23:32:01Z",
+      "additions": 732,
+      "deletions": 30,
+      "changedFiles": 12,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Stopping an OnStep telescope over a network connection is now about five times faster. An emergency stop sends five separate stop commands. Before this change, the software waited for a reply after each one, so a full stop took about 1 second. Now it sends all five and waits once at the end, which brings the stop down to about 0.2 seconds and keeps it inside the standard's 1-second response target. This carries over a fix already made on the 6.0 release line, and the code changes match the description.",
+      "category": "fix",
+      "summaryHash": "5073b18321515c7183f6549bf78f6b7e2aa418d4"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3125,
+      "title": "Host both Celestron CGX fakes and record all three telescope ConformU results (#2078)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3125",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-02T23:29:03Z",
+      "additions": 54,
+      "deletions": 4,
+      "changedFiles": 5,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This is test-only work. The automated compliance testing setup can now run against two simulated Celestron CGX mounts, one connected by USB and one by WiFi. The recorded results for all three simulated Celestron mounts have also been updated. None of the three passes yet. The NexStar run stops at a meridian-flip move that still needs checking on real hardware. Both CGX runs fail because the simulated motor moves the wrong way, which is tracked separately. So all three stay marked as pending.",
+      "category": "tests",
+      "summaryHash": "ba586d4863e792f6a35b564863fa4bf58bf00b00"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3121,
+      "title": "Run fake ConformU for Remote Alpaca CoverCalibrator (#2078)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3121",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-02T23:29:03Z",
+      "additions": 186,
+      "deletions": 20,
+      "changedFiles": 10,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This is test-only work. The automated compliance check now runs on the Remote Alpaca cover-and-light-panel device (the cover that closes over the telescope and the light panel used for calibration), and it passes with no errors or slow responses. Earlier runs timed out because the simulated device waited to be told when a move was done. Now the simulated cover finishes moving on its own after two seconds, and the light settles on its own after one second. The automated checks also now rerun this test whenever the shared timing helper changes.",
+      "category": "tests",
+      "summaryHash": "d35ce71f52581d546dbac062ba01fa1700d3045a"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3129,
