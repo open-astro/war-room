@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T05:19:53.341Z",
+  "generatedAt": "2026-12-03T06:19:13.027Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,78 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3152,
+      "title": "Fix simulated CGX encoder travel and run both full ConformU transports (#3124)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3152",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-03T06:10:23Z",
+      "additions": 880,
+      "deletions": 46,
+      "changedFiles": 8,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The simulated Celestron CGX telescope mount used in testing now moves the way a real mount's motors would, including when it swings past the celestial pole. Before this, a simulated slew from the home position could make one motor appear to drift away from its target, which falsely tripped the driver's 'moving the wrong way' safety check. The automated test runner now also connects and homes both simulated mount connections before running the standard compatibility checks, and full passing reports for both are included. This only affects the test simulators, not the real driver.",
+      "category": "tests",
+      "summaryHash": "e8cd458aeda09f81bb5315e671db70db1f5cb6f0"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3151,
+      "title": "Isolate concurrent clang-tidy preflight diagnostics (#3057)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3151",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-03T06:10:23Z",
+      "additions": 33,
+      "deletions": 6,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This fixes the local pre-submission code checks so that two runs happening at the same time no longer share one scratch file and overwrite each other's results, which could hide a real problem. The check also now fails if the code-checking tool itself crashes, instead of only failing when it reports a warning. It is internal developer tooling with no effect on users.",
+      "category": "ci",
+      "summaryHash": "29d699c9634ea8d3616458b8a54fac85cb7b19bb"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3150,
+      "title": "Trigger fake ConformU for Celestron changes (#3127)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3150",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-03T06:09:10Z",
+      "additions": 31,
+      "deletions": 6,
+      "changedFiles": 3,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The automated compatibility tests now run whenever the Celestron driver code or its simulated devices change, which they previously did not. Changes to a specific simulated device, such as the focuser or dew heater, run only that device's tests, and telescope tests that are not yet enabled stay out. The team's internal documentation was updated to describe the new rules. This is an internal test-automation change.",
+      "category": "ci",
+      "summaryHash": "00f877529dc53403e6e290366c0d65d6e0a4915b"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3140,
+      "title": "Let ToupTek filter wheel version hooks run during a held SDK open (#3051)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3140",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-03T06:03:01Z",
+      "additions": 46,
+      "deletions": 4,
+      "changedFiles": 3,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This fixes a test setup for the ToupTek filter wheel so that checking the software version no longer has to wait while the wheel is still opening, which matches how the real driver behaves. A new test confirms the firmware and software version answers come back in under a tenth of a second during that opening step, both when the version is known and when it is reported as unknown. Only test code changed; the real driver is untouched.",
+      "category": "tests",
+      "summaryHash": "815050cb37688a05df29d73f72d4391a25ab6102"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3120,
