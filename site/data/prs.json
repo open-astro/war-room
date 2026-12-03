@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T20:07:31.377Z",
+  "generatedAt": "2026-12-03T21:06:43.223Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,42 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3161,
+      "title": "Stabilize the Celestron blocking GOTO ownership test (#3159)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3161",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-03T20:09:56Z",
+      "additions": 13,
+      "deletions": 1,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This is a test-only fix that does not change how Celestron telescopes behave. A test for interrupting a long 'go to' move with a manual move sometimes failed on busy test machines. Its simulated clock could run ahead on behalf of a background status check and use up the move's time limit too early. The test now advances the clock only when the command being tested is actually waiting, and the code matches what the description says.",
+      "category": "tests",
+      "summaryHash": "591583d724f5d14cebd9346e1b3880faa078a51d"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3162,
+      "title": "Wait for the QHY cooler caller before racing a second start (#3160)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3162",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-03T20:08:35Z",
+      "additions": 6,
+      "deletions": 2,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This is a test-only fix that does not change how QHY cameras behave. A test checking that the camera correctly refuses a second 'turn cooler on' request sometimes failed, because it could send the second request before the first one had really started waiting. The test now waits for that specific first request before sending the competing one, which matches the description.",
+      "category": "tests",
+      "summaryHash": "a7c4fda3f6afdb86f7f1d34394c0caeb7d86ad0b"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3157,
