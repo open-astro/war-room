@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T04:20:42.480Z",
+  "generatedAt": "2026-12-03T05:19:53.341Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,60 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3120,
+      "title": "Run fake ConformU for Remote Alpaca FilterWheel (#2078)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3120",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-03T05:14:18Z",
+      "additions": 157,
+      "deletions": 6,
+      "changedFiles": 6,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The automated test suite now runs the standard Alpaca compatibility checker against the Remote Alpaca filter wheel, using a simulated wheel instead of real hardware. This adds a filter wheel row to the automated checks and saves a passing report, so future changes that break connecting to the wheel or reading its position will be caught. The simulated wheel now also takes a realistic amount of time to move between filters, which the description does not spell out. This is test coverage only and is not hardware validation.",
+      "category": "tests",
+      "summaryHash": "7e969767c3cf57ce67018e011d3378d658983f7e"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3143,
+      "title": "test(playerone): kill the Mull survivors that are real test gaps (#3130)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3143",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-03T05:13:40Z",
+      "additions": 3985,
+      "deletions": 4,
+      "changedFiles": 12,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This PR adds many new tests for the Player One camera, filter wheel and switch support. The tool that found the gaps deliberately plants small bugs to check whether tests catch them, and an earlier run showed about half of those bugs went unnoticed; with these tests, 175 more of them now cause a failure. It also adds Player One to the weekly automated bug-planting job and records the remaining accepted cases with reasons. The code changes confirm this is test, automation and documentation work only, with no change to how the Player One devices behave.",
+      "category": "tests",
+      "summaryHash": "a86f8537cc1dc9c97bb5435d736b5fb118681bf0"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3138,
+      "title": "Complete Celestron dew heater coverage across discovery, protocol, driver and schema (#3135)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3138",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-03T04:50:00Z",
+      "additions": 237,
+      "deletions": 9,
+      "changedFiles": 8,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This PR adds tests for the Celestron dew heater using a simulated serial connection. They cover cases such as garbled or incomplete replies during device discovery, a cable pulled during setup or power-off, and making sure a failed connection frees the port for other use. The small changes to the dew heater code itself are tidy-ups that should not change behavior. The description does not mention that the code also gains an optional test hook in the step where a heater setting is saved, used to test a disconnect that happens at that moment. The tests have not been checked on physical hardware.",
+      "category": "tests",
+      "summaryHash": "8f91cc1c792e221599cad305c5a91ee08b173b52"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3144,
