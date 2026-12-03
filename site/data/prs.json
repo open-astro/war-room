@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T00:24:03.672Z",
+  "generatedAt": "2026-12-03T03:21:30.368Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3128,
+      "title": "Cover the Celestron dew heater write acknowledged before disconnect (#2942)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3128",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-03T03:20:46Z",
+      "additions": 40,
+      "deletions": 1,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds a test that makes sure the Celestron dew heater reports \"not connected\" if someone disconnects it at the exact moment a power change is being confirmed, instead of wrongly reporting success. This timing problem used to be hard to hit reliably, so test coverage came and went from run to run; the new test forces that order on every run. To make this possible, the driver gained an optional hook that only tests use. Normal behavior is unchanged.",
+      "category": "tests",
+      "summaryHash": "6238fd53a9236389e8389876387389bac3a3f908"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3126,
