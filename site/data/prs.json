@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T03:21:30.368Z",
+  "generatedAt": "2026-12-03T04:20:42.480Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,96 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3144,
+      "title": "test(touptek): kill the Mull survivors that are real test gaps (#3131)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3144",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-03T03:43:28Z",
+      "additions": 4230,
+      "deletions": 6,
+      "changedFiles": 12,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds a large batch of new automated tests for ToupTek equipment support (cameras, focusers, filter wheels and power switches), aimed at gaps found by a tool that deliberately plants small bugs to see whether the tests notice. About 155 more of those planted bugs are now caught. ToupTek is added to the weekly automated run of this check. No change to how the equipment itself behaves.",
+      "category": "tests",
+      "summaryHash": "62c89820f5007b8c88a92874b53debcf578199fa"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3142,
+      "title": "Validate camera PulseGuide arguments before link and guide-port checks (#3050)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3142",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-03T03:27:21Z",
+      "additions": 75,
+      "deletions": 24,
+      "changedFiles": 10,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "QHY, Player One, SVBONY and ToupTek cameras now reject a guiding request with an impossible direction or length as \"invalid value\" right away. Before, they could answer \"not connected\" or \"not supported\" instead. This matches the astronomy device standard and how ZWO cameras already behave. Apps that look at the exact error type for bad requests will see a different, more accurate error.",
+      "category": "fix",
+      "summaryHash": "4ee69952337b0f70426926aa71f2fc1991e537d9"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3134,
+      "title": "ci(links): space requests to one host in the weekly link check",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3134",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-03T03:25:47Z",
+      "additions": 9,
+      "deletions": 2,
+      "changedFiles": 3,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Internal change to the weekly check that looks for broken web links in the documentation. It now sends requests to the same website more slowly and retries failures after a longer wait. GitHub had been briefly refusing bursts of requests, which caused false alarms with no link actually broken. What counts as a broken link is unchanged.",
+      "category": "ci",
+      "summaryHash": "4a4835c9ec715e8d572476ed2a4ce4690241ce33"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3123,
+      "title": "Run fake ConformU for Remote Alpaca Focuser (#2078)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3123",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-03T03:25:47Z",
+      "additions": 152,
+      "deletions": 7,
+      "changedFiles": 7,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The Remote Alpaca focuser, which controls a focuser on another Alpaca server over the network, now goes through the standard ASCOM compliance checker using a simulated remote focuser, and passes with no issues. Earlier, the simulated focuser never finished its moves, which caused 12 reported problems. This is testing evidence only; it does not prove timing on real hardware.",
+      "category": "tests",
+      "summaryHash": "8cc20c2c508cfd5c24fb6a1ea273601d68b31ebd"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3137,
+      "title": "fix(celestron): refuse Tracking = true once Park has stopped tracking (#3109)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3137",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-03T03:24:51Z",
+      "additions": 133,
+      "deletions": 1,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes a rare timing problem with Celestron NexStar mounts. If an app turned tracking on at just the wrong moment while the mount was parking, the mount could report itself as parked while still moving. That could drive the telescope into the pier or a cable. Turning tracking on is now refused once parking has stopped tracking, while turning tracking off is still allowed when parked.",
+      "category": "fix",
+      "summaryHash": "2aee44c9924bbece91f80b421227059f488f0b99"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3128,
