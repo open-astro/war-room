@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T06:19:13.027Z",
+  "generatedAt": "2026-12-03T08:17:10.265Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3153,
+      "title": "Use the Player One build option for iCAM contract-sweep checks (#3141)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3153",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-03T07:39:12Z",
+      "additions": 11,
+      "deletions": 8,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This is an internal test fix with no change to how any device behaves. The iOptron iCAM camera is actually included in the build through the Player One option, but an automated consistency check was looking at the iOptron setting instead. As a result, builds with Player One turned on and iOptron turned off failed the check for no real reason. Now the check knows the iCAM comes from the Player One option, so these partial builds pass correctly while it still catches genuine mismatches.",
+      "category": "tests",
+      "summaryHash": "8b57dd311f8baf9d0d359b145ea459a7abcce77c"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3152,
