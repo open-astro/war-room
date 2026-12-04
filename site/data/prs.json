@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T23:05:14.757Z",
+  "generatedAt": "2026-12-04T00:04:23.681Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,60 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3167,
+      "title": "Run full fake ConformU for the Remote Alpaca Camera (#2078)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3167",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-03T23:55:25Z",
+      "additions": 324,
+      "deletions": 2,
+      "changedFiles": 6,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds the Remote Alpaca Camera to the project's automated standards-compliance checks (ConformU), run against a simulated stand-in camera rather than real hardware. The simulated camera can now take timed exposures and guide pulses, so the check can confirm that the bridge correctly reports an exposure while it is in progress and after it finishes. A full test report is included and shows no errors. This is test coverage only; the camera feature itself did not change.",
+      "category": "tests",
+      "summaryHash": "6a420e054163eb6b394704a717213f8e73ef93a6"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3165,
+      "title": "Run full fake ConformU for the Remote Alpaca Telescope (#2078)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3165",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-03T23:25:56Z",
+      "additions": 724,
+      "deletions": 4,
+      "changedFiles": 8,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds the Remote Alpaca Telescope to the automated standards-compliance checks (ConformU), using a simulated mount instead of real hardware. The stand-in mount now behaves much more like a real one: it actually moves when told to slew, park, guide or track, and its guide pulses now finish properly. Earlier runs had 37 problems and stopped partway through, and these came from the old, overly simple simulation. The full run now passes all 121 timed checks, and the automated workflow was updated to rerun this check whenever the shared mount simulation changes. This is test infrastructure only and does not change telescope behavior for users.",
+      "category": "tests",
+      "summaryHash": "954535040d5895f0547851f55edab5d2d11e9372"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3164,
+      "title": "test(remotealpaca): kill the Mull survivors that are real test gaps (#3133)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3164",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-03T23:21:06Z",
+      "additions": 6216,
+      "deletions": 3,
+      "changedFiles": 15,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds 143 new automated tests for the Remote Alpaca device connections (camera, telescope, dome, focuser and others) to fill gaps found by a 'mutation testing' run, which deliberately plants small bugs to check whether the tests catch them. With these tests, 411 more of those planted mistakes are now caught. The remaining uncaught ones are recorded and explained in a reference list. No product code changed. Remote Alpaca is not yet part of the weekly mutation-testing job, because its run takes about 13 hours and the job limit is 6 hours, so for now the reference list has to be checked by hand.",
+      "category": "tests",
+      "summaryHash": "8e3217c9a46789164b3d24d8b3c7349915d7fec5"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3156,
