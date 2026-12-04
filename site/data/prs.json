@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T18:49:36.528Z",
+  "generatedAt": "2026-12-04T19:48:45.080Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3179,
+      "title": "Add Deep Sky Dad FP1/FP2 flat panel CoverCalibrator driver",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3179",
+      "author": "df1nrr",
+      "base": "main",
+      "mergedAt": "2026-12-04T19:40:28Z",
+      "additions": 2864,
+      "deletions": 8,
+      "changedFiles": 42,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "AlpacaBridge now supports the Deep Sky Dad FP1 and FP2 motorized flat panels, so users can open and close the panel's dust flap and control its light and brightness from NINA or any other Alpaca app. This matters for people moving off an ASIAIR, who previously had no way to use these panels with an Alpaca setup. The driver was checked on a real FP2 with the standard compatibility tester and passed cleanly, but the FP1 has not been tried on actual hardware, the panel's built-in heater is not controllable, and the stop-the-flap button just stops tracking the movement rather than physically halting it. The change also adds a setup section in the web interface, plus tests and documentation.",
+      "category": "feature",
+      "summaryHash": "b438baee6e32607baa3ed943ab24c7e8bff140c1"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3178,
