@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T10:56:28.315Z",
+  "generatedAt": "2026-12-04T14:52:49.871Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3194,
+      "title": "Sky-Watcher tests: the slot gate waits for its threads before it is destroyed (#3180)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3194",
+      "author": "diegopereiran",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-04T14:18:42Z",
+      "additions": 61,
+      "deletions": 12,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This is a test-only fix for the Sky-Watcher mount tests on the 6.0 stable line, and it does not change how the software behaves for users. Some tests could occasionally crash the entire test run because a temporary testing helper was thrown away while background tasks were still using it. The helper now waits until all of those tasks are done with it before it goes away, and a new test checks exactly that. The code matches the description, and this should make the automated test runs more reliable.",
+      "category": "tests",
+      "summaryHash": "af1b6ad34699abb4726dc8d01bedc53f1178fe44"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3173,
