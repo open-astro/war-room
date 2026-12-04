@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T04:02:18.099Z",
+  "generatedAt": "2026-12-04T05:01:29.743Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,144 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2209,
+      "title": "build: Bump fl_chart from 1.3.1 to 1.3.2 in /client/openastroara_client in the pub group",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2209",
+      "author": "app/dependabot",
+      "base": "master",
+      "mergedAt": "2026-12-04T04:42:21Z",
+      "additions": 6,
+      "deletions": 6,
+      "changedFiles": 4,
+      "labels": [
+        "dependencies",
+        "dart"
+      ],
+      "summary": "Routine update of the charting library the app uses to draw graphs, to a newer minor version. The new version fixes a few small drawing glitches in charts, and the bundled license list was updated to match. No change to how the app works.",
+      "category": "chore",
+      "summaryHash": "ebc5bb6b1ec583c031b410cfaf8f0b0a89c8106a"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2206,
+      "title": "build: Bump third_party/supernovas from `360c2ef` to `a594357` in the astrometry-sources group",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2206",
+      "author": "app/dependabot",
+      "base": "master",
+      "mergedAt": "2026-12-04T04:42:21Z",
+      "additions": 2,
+      "deletions": 2,
+      "changedFiles": 2,
+      "labels": [
+        "dependencies",
+        "submodules"
+      ],
+      "summary": "Routine update of the bundled astronomy calculation library to a newer upstream version, which brings small accuracy refinements to star and planet position math. Note that the new version is a release candidate (a pre-release), not a final release. Only the version reference and the credits file changed here.",
+      "category": "chore",
+      "summaryHash": "17fd1fc47c5d527113b341691f41872a13565414"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2219,
+      "title": "fix(safety): a mount that stops tracking pauses the run and sounds the alarm",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2219",
+      "author": "joeytroy",
+      "base": "stable/1.0",
+      "mergedAt": "2026-12-04T04:27:23Z",
+      "additions": 2236,
+      "deletions": 66,
+      "changedFiles": 23,
+      "labels": [],
+      "summary": "When the telescope mount stops tracking the sky during a night's imaging run, Ara now pauses the run, sounds the safety alarm in the app, and posts a notification explaining why, instead of silently taking hours of useless streaked photos. This follows a real night where the mount stopped at its own safety limit and the run carried on for 1.5 hours with nobody alerted. Ara only tries to restart tracking itself when the mount is safely on the east side of the sky, and stops trying as soon as the user takes over the mount. It avoids false alarms for brief connection hiccups, calibration runs that do not need tracking, and the user's own mount commands.",
+      "category": "fix",
+      "summaryHash": "9ce5dd2c17c52b3ecaf9e921a02941c785d53bf2"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2218,
+      "title": "Say why a run failed, and refuse Start on an unverified mount",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2218",
+      "author": "joeytroy",
+      "base": "stable/1.0",
+      "mergedAt": "2026-12-04T04:19:14Z",
+      "additions": 1211,
+      "deletions": 50,
+      "changedFiles": 40,
+      "labels": [],
+      "summary": "When an imaging run fails to do its work, the app now clearly says why, on the end-of-run screen, the plan and monitor views, the toolbar, and in a notification, instead of misleadingly showing the run as \"Completed\". The Start button also now refuses to begin a plan that needs to move the mount when the mount's position has not been confirmed, and tells the user to press Home first. This catches the most common cause of runs that end at once with nothing done. The changes include English and Brazilian Portuguese wording.",
+      "category": "fix",
+      "summaryHash": "d067b42261f1dc1326fc56c0f7c75ff43f4bae73"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2217,
+      "title": "Meridian flip: after Resume, guiding comes back before the next frame (#1589)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2217",
+      "author": "joeytroy",
+      "base": "stable/1.0",
+      "mergedAt": "2026-12-04T04:11:05Z",
+      "additions": 1847,
+      "deletions": 69,
+      "changedFiles": 20,
+      "labels": [],
+      "summary": "After a meridian flip goes wrong and the user presses Resume, Ara now restarts guiding (the system that keeps the telescope precisely on target) by itself before taking the next photo. Before this change, the rest of the night was shot without guiding and still reported as a success. If guiding cannot be restarted, no photo is taken and the run waits for the user with a clear reason. The change also stops an automatic small-shift step from wrongly firing and starting guiding the wrong way after Resume. This is the last of a chain of related meridian-flip fixes.",
+      "category": "fix",
+      "summaryHash": "a0b7430733fe24e47ede7b90eff0a5080c42f5a7"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3168,
+      "title": "Run fake ConformU for the Celestron NexStar handset (#2078)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3168",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-04T04:06:56Z",
+      "additions": 506,
+      "deletions": 9,
+      "changedFiles": 9,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds an automated standards-compliance test run for Celestron NexStar hand-controller mounts, using a simulated Celestron CPC telescope on an equatorial wedge. The title only mentions testing, but this also changes real mount behaviour: a small built-in pointing correction for go-to moves, which was measured on the Celestron CGX-L, is now applied only to that model instead of every Celestron hand-controller mount. That correction is also reset when a different mount model is connected, so other models no longer get go-tos that are slightly off target.",
+      "category": "fix",
+      "summaryHash": "1ccac0f1bf05ec1e172a173de6270b5a3ad199e9"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3171,
+      "title": "Cover the Celestron dew regulator write-failure log line",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3171",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-04T04:04:02Z",
+      "additions": 38,
+      "deletions": 5,
+      "changedFiles": 3,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Mostly an internal testing change: it adds a check that when the Celestron dew heater controller keeps refusing new heat levels, the log shows one warning and then only quieter debug messages, instead of filling up with repeated warnings. It also removes a bit of driver code that no real situation can reach and replaces it with a safety error, so users should see no difference. This was needed so the project's strict 'every line must be tested' check would pass.",
+      "category": "tests",
+      "summaryHash": "3d76b27ed512f8bb8c5bb16557912c1f7077c8f9"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2216,
+      "title": "Meridian flip: a guider that will not start again after the flip pauses the run and tells you (#1589)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2216",
+      "author": "joeytroy",
+      "base": "stable/1.0",
+      "mergedAt": "2026-12-04T04:03:34Z",
+      "additions": 1186,
+      "deletions": 35,
+      "changedFiles": 14,
+      "labels": [],
+      "summary": "After a meridian flip (when the telescope swings to the other side of its mount partway through the night), Ara now checks whether guiding actually started again on every kind of plan, not just Simple Mode plans. If guiding does not come back, Ara asks the guider a second time, waits up to about a minute if the guider's connection dropped, and if guiding still fails it stops taking pictures, pauses the run, and sends a critical alert explaining why and what to do. Before this, such a run could quietly take the rest of the night's pictures without guiding and still report 'Completed'. It also stops the run from continuing on a telescope that was parked, disconnected or stopped tracking while it waited: pressing Resume keeps it waiting with a clear message until the telescope is ready again. The main guiding retry logic is in parts of the change that were not shown, so this summary of that part relies on the description.",
+      "category": "fix",
+      "summaryHash": "1deb1fe9de44323d5ec01e0862c7b46d16646c89"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3172,
