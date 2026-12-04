@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T00:04:23.681Z",
+  "generatedAt": "2026-12-04T03:03:14.196Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,42 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3169,
+      "title": "Add opt-in dew-point regulation to the Celestron dew heater switch",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3169",
+      "author": "r0msmith",
+      "base": "main",
+      "mergedAt": "2026-12-04T02:35:25Z",
+      "additions": 3855,
+      "deletions": 1726,
+      "changedFiles": 14,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The Celestron dew heater controller now has an optional smarter heating mode that keeps the telescope's heater ring just a few degrees above the dew point, instead of the controller's built-in Auto mode, which was found to run at full power (about 18 W) in humid conditions. In testing on real hardware it held the ring steady at about 1.9 W, which means a dry lens without an overheated corrector or a drained battery. It is off by default, and turning it off or disconnecting puts the heater back to whatever setting it had before. Heating control only runs while an app is connected, so after a crash or power loss the heater stays at its last level. The visible code changes (tests, documentation, conformance reports) match the description, but the main driver code was too large to show and could not be checked directly.",
+      "category": "feature",
+      "summaryHash": "c519d6dedb4896a71b3667d737a47ec596a689c1"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3163,
+      "title": "test(bisque): kill the Mull survivors that are real test gaps (#3132)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3163",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-04T02:21:38Z",
+      "additions": 2902,
+      "deletions": 528,
+      "changedFiles": 6,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This is an internal testing change with no change to how the software behaves. It adds 67 new tests for the TheSkyX (Bisque) telescope driver to cover gaps found by automated \"mutation testing\", which deliberately plants small bugs in the code to see whether any test notices. The share of planted bugs the tests catch rose from about 63% to about 84%. Bisque is not yet part of the weekly automated run because the check takes too long, so for now it has to be run by hand.",
+      "category": "tests",
+      "summaryHash": "ddccfd7bf8a9ac64217c5b505641d013160ebf19"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3167,
