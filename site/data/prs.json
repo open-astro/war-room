@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T08:57:58.624Z",
+  "generatedAt": "2026-12-04T10:56:28.315Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3173,
+      "title": "Keep existing workers from stepping unrelated fake-clock calls (#3046)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3173",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-04T10:29:42Z",
+      "additions": 74,
+      "deletions": 22,
+      "changedFiles": 5,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This is an internal fix to the testing tools only, with no change to how the software behaves for users. Some tests use a simulated clock that only moves forward when the work being tested is actually waiting on it. A background helper that was briefly busy when a test began could later push that clock forward on its own, which could make tests fail at random. The simulated clock now remembers which helpers were already around when a test started so they can no longer move time forward. A new test covers this case, and the diff matches the description.",
+      "category": "tests",
+      "summaryHash": "cc4e434ab920d01a147d6d7fb28b511ecfdf40b3"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3176,
