@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T05:01:29.743Z",
+  "generatedAt": "2026-12-04T06:00:37.505Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,43 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2210,
+      "title": "build: Bump the nuget group with 3 updates",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2210",
+      "author": "app/dependabot",
+      "base": "master",
+      "mergedAt": "2026-12-04T05:15:19Z",
+      "additions": 8,
+      "deletions": 8,
+      "changedFiles": 2,
+      "labels": [
+        "dependencies",
+        ".NET"
+      ],
+      "summary": "Routine automated update of three outside software libraries: the one that generates the project's interactive web API documentation page, and the graphics library used for drawing images, including its Linux support package. The list of third-party licenses was also updated to match, and it shows the graphics library's Mac and Windows support packages moving to the new version too, which the description does not mention. No intended change in behavior for users.",
+      "category": "chore",
+      "summaryHash": "212b7944dc7e6756708d5235ff9456dbe93e0601"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3170,
+      "title": "Enforce 100% per-file line coverage (ISSUE#2877 - 64)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3170",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-04T05:04:32Z",
+      "additions": 88,
+      "deletions": 47,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Internal change to the automated checks: the main required check now blocks any change that leaves even one line of the C++ code untested, on pull requests, on the main branch, and in the merge queue. Previously the check only reported coverage drops and still passed. The team made this switch after five runs in a row on the main branch showed every line covered and consistent results. The trade-off is that a test that randomly misses a line can now block a merge, and merge-queue runs take a little longer.",
+      "category": "ci",
+      "summaryHash": "d7dbc64ffb7f2e3c115b633a30879c24145a9ae3"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2209,
