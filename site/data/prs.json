@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T14:52:49.871Z",
+  "generatedAt": "2026-12-04T18:49:36.528Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3178,
+      "title": "Merge stable/6.0 into main",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3178",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-04T18:04:16Z",
+      "additions": 1679,
+      "deletions": 1085,
+      "changedFiles": 20,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This is routine branch housekeeping: it brings the 6.0 beta.8 release history (release notes, changelog entries, refreshed device compatibility test reports for a Sky-Watcher mount and two ZWO cameras, and the updated supported-drivers list) into the main development line. Most of the bug fixes from the beta branch were already on main in their own form, so main's versions were kept, and only some extra tests came across. Two Sky-Watcher test cases were left out because one crashed the test run on main's code, which is tracked separately in #3180. Nothing changes for users, and main's own version number stays the same.",
+      "category": "chore",
+      "summaryHash": "4cf89fd772f5428697da0e3f0cd18cdcabfd783e"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3194,
