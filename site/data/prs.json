@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T03:03:14.196Z",
+  "generatedAt": "2026-12-04T04:02:18.099Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,126 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3172,
+      "title": "Verify Altair catalog registration and run weekly mutation tests",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3172",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-04T03:58:32Z",
+      "additions": 64,
+      "deletions": 1,
+      "changedFiles": 5,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds a test that checks the Altair camera shows up as available in the built-in device list only when Altair support is included in the build, and adds Altair to the weekly mutation testing run (an automated check of how well the tests catch broken code). Because Altair relies on the ToupTek camera driver, the weekly run also switches ToupTek on for Altair. The run only checks Altair's own code, and four known gaps are recorded as accepted. The app itself does not change; only tests, the weekly check and the developer docs are updated.",
+      "category": "tests",
+      "summaryHash": "b9a5a2ffda27b37d6e1eedbd928407def8af82d8"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2215,
+      "title": "Meridian flip: Resume after a failed flip brings the mount back and takes no frames on a parked mount (#1589)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2215",
+      "author": "joeytroy",
+      "base": "stable/1.0",
+      "mergedAt": "2026-12-04T03:52:47Z",
+      "additions": 2952,
+      "deletions": 18,
+      "changedFiles": 24,
+      "labels": [],
+      "summary": "When a meridian flip (the mount swinging to the other side of the sky as the target crosses overhead) fails, pressing Resume now unparks the mount if needed, points it back at the target and checks its aim before taking any more pictures. If that is unsafe (bad weather, target too close to the overhead point, target below the horizon, mount disconnected or parked again since the failure), the run stays paused and tells the user why. Before this, Resume could take a whole night of pictures from the parked position and still report the run as successful. The change also keeps a Pause that is pressed during the move, makes Stop Mount end the move straight away, and adds a large set of tests and doc updates. It is one step in a series of stacked fixes for the same issue.",
+      "category": "fix",
+      "summaryHash": "c07e7525d9bfc8ac653a0ae036dddbc0506ce509"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2208,
+      "title": "build: Bump gradle-wrapper from 9.9.2 to 9.9.3 in /client/openastroara_client/android in the gradle group",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2208",
+      "author": "app/dependabot",
+      "base": "master",
+      "mergedAt": "2026-12-04T03:51:06Z",
+      "additions": 1,
+      "deletions": 1,
+      "changedFiles": 1,
+      "labels": [
+        "dependencies",
+        "java"
+      ],
+      "summary": "Updates Gradle, the tool that builds the Android version of the app, from version 9.9.2 to 9.9.3. This is routine upkeep with no change to how the app behaves.",
+      "category": "chore",
+      "summaryHash": "cfa50ef6c7ed2ce93d6946ac5a48f44a4e5a8d0b"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2207,
+      "title": "ci: Bump the github-actions group with 3 updates",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2207",
+      "author": "app/dependabot",
+      "base": "master",
+      "mergedAt": "2026-12-04T03:51:06Z",
+      "additions": 4,
+      "deletions": 4,
+      "changedFiles": 2,
+      "labels": [
+        "dependencies",
+        "github_actions"
+      ],
+      "summary": "Updates three tools used in the project's automated checks: the AI code-review step and the GitHub security scanner. This is routine upkeep and does not affect the app. One of the updates now skips pull requests from outside forks by default.",
+      "category": "ci",
+      "summaryHash": "6e835416e93e3afd58ff290a2b5b7807148bded8"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2214,
+      "title": "Meridian flip: a mount that reports no pier side is flipped once per target (#1589)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2214",
+      "author": "joeytroy",
+      "base": "stable/1.0",
+      "mergedAt": "2026-12-04T03:38:45Z",
+      "additions": 333,
+      "deletions": 9,
+      "changedFiles": 10,
+      "labels": [],
+      "summary": "Fixes a problem with mounts that cannot report which side of the pier they are on. With default settings, the app repeated the whole meridian flip routine before every picture for several minutes after the flip, because it was not using its own record that it had already flipped. Now such a mount flips once per target with no setting to change, and each new target still gets its own flip. The trade-off, stated openly and covered by a test: if the flip move fails to actually change the mount's side, the app cannot tell and will not try again. The user guide and in-app help are updated to match.",
+      "category": "fix",
+      "summaryHash": "b279ad52251d4cdce056b34bfc8782d9fd9948cd"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2213,
+      "title": "Meridian flip: the whole flip now runs in the test suite (#1589)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2213",
+      "author": "joeytroy",
+      "base": "stable/1.0",
+      "mergedAt": "2026-12-04T03:24:23Z",
+      "additions": 4437,
+      "deletions": 2,
+      "changedFiles": 14,
+      "labels": [],
+      "summary": "Adds a large set of tests that run a full observing plan through a meridian flip from start to finish, using a simulated telescope mount and a simulated guiding program. Until now each part of the flip was only tested on its own. No app behaviour changes. These tests found several flip bugs, which are fixed in separate follow-up pull requests.",
+      "category": "tests",
+      "summaryHash": "2315819fbfdf3866848d8e49cc3dbc71ed7deb76"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2211,
+      "title": "Meridian flip: \"Use telescope side of pier\" switch and one flip per target (#1589)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2211",
+      "author": "joeytroy",
+      "base": "stable/1.0",
+      "mergedAt": "2026-12-04T03:11:32Z",
+      "additions": 2062,
+      "deletions": 158,
+      "changedFiles": 49,
+      "labels": [],
+      "summary": "Adds a new on/off setting, \"Use telescope side of pier,\" for owners of telescope mounts that misreport which side of the mount the scope is on, a problem that could cause Ara to skip the mid-night meridian flip entirely. With the switch off, Ara flips based on time alone and asks the user to check the flip by eye; it stays on by default, so existing setups behave as before. Newly created imaging runs now flip only once per target, even when shooting several filters, and a rounding bug that could make the flip repeat before every frame at certain sky positions is fixed. The change also includes an unmentioned update to the automated code-review tool, and runs created before this version need to be rebuilt to get the single-flip behavior.",
+      "category": "feature",
+      "summaryHash": "60d4080ec86c16fae6c50e3de503b7dd327196e2"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3169,
