@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T06:00:37.505Z",
+  "generatedAt": "2026-12-04T06:59:40.858Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,42 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3174,
+      "title": "test(bisque): cover the Park poll catch on a lost link without a race",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3174",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-04T06:50:55Z",
+      "additions": 33,
+      "deletions": 0,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds a new automated test for the Bisque (TheSkyX) telescope driver, checking that when the connection to the mount drops while the telescope is parking, the parking routine stops cleanly instead of continuing to wait. An older test only reached this situation by lucky timing, which made the project's strict test-coverage check fail now and then. This is a tests-only change and does not change how the driver behaves.",
+      "category": "tests",
+      "summaryHash": "dc3541d5b1a71614644c5794a9dde348388070f6"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3175,
+      "title": "test(celestron): unit-test the dew heater's transport-error rename",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3175",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-04T06:36:13Z",
+      "additions": 40,
+      "deletions": 0,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds a direct test for how the Celestron dew heater driver rewords connection error messages, so users see \"Celestron dew heater\" instead of being misled by a mention of a \"Celestron CGX\" mount. To make this testable, the rewording code was moved so tests can reach it, but its logic is unchanged and the driver behaves the same. Before this, only a timing-dependent stress test exercised that code, which made the project's coverage check fail at random.",
+      "category": "tests",
+      "summaryHash": "a89c7e381442ac24ca0667eb66a54a7a409840eb"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2210,
