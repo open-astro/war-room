@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T06:59:40.858Z",
+  "generatedAt": "2026-12-04T08:57:58.624Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3176,
+      "title": "Release 6.0.0-beta.8",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3176",
+      "author": "diegopereiran",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-04T08:48:28Z",
+      "additions": 351,
+      "deletions": 4,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This prepares the 6.0.0 beta 8 release so testers can get a new build with the fixes made since beta 7. Those fixes are mostly for telescope mounts (iOptron, Sky-Watcher, OnStep and Celestron), including two safety fixes for how mounts move, plus a fix for WeeWX weather stations. The change itself only updates the version number, dates and a line-count badge, and adds plain-language release notes. No program code changed.",
+      "category": "chore",
+      "summaryHash": "9b1c89392bcff9dbdfdb8bba84929f413479947b"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3174,
