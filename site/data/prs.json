@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T19:48:45.080Z",
+  "generatedAt": "2026-12-04T22:46:35.462Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,78 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3199,
+      "title": "Use ManagementCall for management metadata and device reads (#2486)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3199",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-04T22:36:07Z",
+      "additions": 38,
+      "deletions": 151,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Internal cleanup with no intended change for users. The server's read-only information requests, such as listing configured or failed devices, supported API versions and build details, now build their replies with one shared helper instead of each doing it separately. This removes a lot of repeated code. The code shown matches the description, and existing tests cover the replies.",
+      "category": "refactor",
+      "summaryHash": "1803eed6f9e585960ffbae7dd72c8b61069943da"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3198,
+      "title": "Share Command and Raw parsing across DeviceCall routes (#2486)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3198",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-04T22:34:41Z",
+      "additions": 47,
+      "deletions": 90,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Internal cleanup with no intended change for users. Three raw-command requests that pass instructions straight to a device each had an identical copy of the code that reads and checks their inputs. That code now lives in one shared place. Input formats, size limits and error messages stay the same.",
+      "category": "refactor",
+      "summaryHash": "d2ecc09f56eb1e39b3647cb036cefbabf0f56711"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3197,
+      "title": "Reuse ManagementCall for server description (#2486)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3197",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-04T22:34:41Z",
+      "additions": 113,
+      "deletions": 143,
+      "changedFiles": 6,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Internal cleanup of how the server reads and saves its general settings, such as location, profile name and clock syncing. These requests now use the same shared helper as other management requests to build replies and look up settings. When a client sends a bad value, the error message still names the setting exactly as the client spelled it, and new tests check this. The validation rules and error responses are meant to stay the same.",
+      "category": "refactor",
+      "summaryHash": "15ac9bbe0525e4257df41e305acf8500e412bf0f"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3196,
+      "title": "Use ManagementCall for device configuration changes (#2486)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3196",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-04T22:34:41Z",
+      "additions": 28,
+      "deletions": 107,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Internal cleanup with no intended change for users. The requests for adding, removing and updating configured devices now build their success and error replies with the same shared helper the logging requests already use, which removes repeated code. The existing error messages, the device limit message and the 'Bad Request' response for refused hardware setups all stay the same.",
+      "category": "refactor",
+      "summaryHash": "5bf63b85bb7a834eb733ad70ca8cc282c60f467f"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3179,
