@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T22:46:35.462Z",
+  "generatedAt": "2026-12-04T23:45:25.692Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3206,
+      "title": "GPhoto bulb: LastExposureDuration leaves out the shutter-open command time",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3206",
+      "author": "diegopereiran",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-04T23:13:07Z",
+      "additions": 43,
+      "deletions": 2,
+      "changedFiles": 3,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "When a DSLR camera connected through the GPhoto driver takes a long \"bulb\" exposure, the reported exposure length is now more accurate. Before, it also counted the brief delay of sending the \"open shutter\" command to the camera, so a 2-second shot on a Canon EOS 70D was reported as about 2.09 seconds and failed the standard compatibility checker. Now timing starts once the camera confirms the shutter is open, which also applies to shots that use mirror lock-up. The code matches the description, and a new test covers both Nikon and Canon cameras; it has not yet been re-checked on the real camera.",
+      "category": "fix",
+      "summaryHash": "e52375884f87770e3bed8861709298f9fc371e9b"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3199,
