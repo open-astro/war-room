@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T04:41:03.285Z",
+  "generatedAt": "2026-12-05T05:40:14.547Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3222,
+      "title": "Fix three test flakes: GPhoto sensor cache, OnStep 29 s steps, ZWO AbortSlew Slewing read (#3219, #3220, #3221)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3222",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-05T05:00:20Z",
+      "additions": 20,
+      "deletions": 12,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Internal test-only change that fixes three automated tests that sometimes failed at random when the build machines were busy. The tests cover the GPhoto camera, OnStep mount, and ZWO mount drivers, and they now wait for the result they check instead of relying on timing. The drivers themselves are unchanged and no checks were loosened, so the shared build should stop going red, and changes should stop being dropped from the merge line, for reasons unrelated to real problems.",
+      "category": "tests",
+      "summaryHash": "045358488406dd27c2be4998427c1500484eb365"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3217,
