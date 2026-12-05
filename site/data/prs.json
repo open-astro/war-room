@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T03:42:03.487Z",
+  "generatedAt": "2026-12-05T04:41:03.285Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3217,
+      "title": "Shard the weekly Mull run for Bisque and RemoteAlpaca",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3217",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-05T04:23:32Z",
+      "additions": 253,
+      "deletions": 33,
+      "changedFiles": 5,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Two device drivers, Bisque and RemoteAlpaca, are now included in the weekly automated quality check that tests how well the existing tests catch deliberately introduced bugs. Until now they were left out because each one took longer than the six-hour limit for a single automated job. The work for each driver is now split into several smaller pieces (four for Bisque, five for RemoteAlpaca), and a final step combines the results and fails the run if any piece fails or finds a new problem. This is internal tooling only and does not affect the server itself; the split timings are estimates that will first be confirmed on the next weekly run.",
+      "category": "ci",
+      "summaryHash": "52b7a27e687f48ae0ec566801b624509fa15cc06"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3209,
