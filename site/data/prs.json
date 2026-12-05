@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T05:40:14.547Z",
+  "generatedAt": "2026-12-05T09:36:49.849Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3225,
+      "title": "SynScan: keep the commanded tracking mode and the line free while the handset settles; clean 6.0 reports",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3225",
+      "author": "diegopereiran",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-05T09:21:42Z",
+      "additions": 958,
+      "deletions": 424,
+      "changedFiles": 7,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": null,
+      "category": null,
+      "summaryHash": null
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3222,
