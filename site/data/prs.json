@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T20:27:33.557Z",
+  "generatedAt": "2026-12-05T21:27:25.351Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,96 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3255,
+      "title": "ci(mutation): add OnStep, Celestron, Sky-Watcher and ZWO shard rows to the weekly Mull run",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3255",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-05T21:25:30Z",
+      "additions": 359,
+      "deletions": 5,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds the OnStep, Celestron, Sky-Watcher and ZWO drivers to the weekly automated mutation-testing run, a check that deliberately breaks code to see whether the tests notice. Each driver is split into many smaller jobs (45 in total) so each fits within the time limit. Someone starting a run by hand can now pick which drivers to include. These four drivers have no approved reference results yet, so the run only saves their reports for later review and does not pass or fail them against anything. The per-job time limits are estimates and are expected to be adjusted after the first real run.",
+      "category": "ci",
+      "summaryHash": "ec68b7fe8071388f87524ed1faf791cb4d148dfa"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3256,
+      "title": "Hold the SFW link watchdog at 30 s while a move is in flight (#2145)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3256",
+      "author": "joeytroy",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-05T21:14:36Z",
+      "additions": 266,
+      "deletions": 167,
+      "changedFiles": 9,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes a false error on WandererAstro SFW filter wheels: the first filter change after connecting could fail with a \"communications compromised\" error even though the wheel was working fine. Testing on real hardware showed the wheel sends nothing at all while it moves, and the first move after connecting can take up to about 19 seconds. The old rule treated 10 seconds of silence as a dead connection. The driver now waits up to 30 seconds while a move is under way, and still flags a lost connection after 10 seconds when the wheel is idle. The PR also updates the tests, documentation and the compatibility test report from the real wheel.",
+      "category": "fix",
+      "summaryHash": "2785d14427b959c224138c4196d98de92af8e351"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3248,
+      "title": "ci(mutation): fix the weekly Mull build for RemoteAlpaca and gphoto (#3240)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3248",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-05T20:45:38Z",
+      "additions": 5,
+      "deletions": 2,
+      "changedFiles": 3,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Internal fix that gets the weekly automated mutation-testing run building again for the RemoteAlpaca and gphoto drivers. It removes an unused piece of test code that one compiler rejected and installs a missing system library the gphoto build needed. Nothing changes for users, and the fix will only be fully confirmed on the next weekly run.",
+      "category": "ci",
+      "summaryHash": "34b5346fa96b36a259e30245a0461eb0c987e829"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3233,
+      "title": "Fix Celestron NexStar state and handset GoTos",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3233",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-05T20:44:18Z",
+      "additions": 640,
+      "deletions": 76,
+      "changedFiles": 7,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes several problems with Celestron mounts controlled through the NexStar hand controller. The driver now reports altitude within the normal range, makes the first GoTo on a CGX more accurate, and retries a status check during connect that could briefly fail. On CGX and CGX-L mounts at northern sites, it now lets the hand controller carry out ordinary GoTos to the other side of the mount, which were refused before, and checks that the mount ended up on the expected side. One behavior change may affect apps: mounts that cannot pulse guide now answer \"not supported\" when asked whether they are pulse guiding, instead of \"no\", so apps should first check whether the mount supports it. A bare CGX passed the full standard compatibility test with no errors.",
+      "category": "fix",
+      "summaryHash": "ea3b5979b0f0180ff718f91037a0e825847241d6"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3243,
+      "title": "Stabilize SynScan coverage when AbortSlew supersedes a Park stop",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3243",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-05T20:37:01Z",
+      "additions": 24,
+      "deletions": 4,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Test-only change for the SynScan telescope driver. It adds a test for a rare timing case where a user's stop command takes over while the mount is still recovering from a failed park, and checks that no stale error is reported afterward. This makes a code-coverage check that kept failing at random pass reliably. The driver itself does not change.",
+      "category": "tests",
+      "summaryHash": "797e19753d55ff457fd05cffcefe46cb90949a79"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3249,
