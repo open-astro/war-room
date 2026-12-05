@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T01:43:37.030Z",
+  "generatedAt": "2026-12-05T03:42:03.487Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,60 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3209,
+      "title": "SynScan AbortSlew: verify the stop on the slew slot and return",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3209",
+      "author": "diegopereiran",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-05T03:22:39Z",
+      "additions": 307,
+      "deletions": 89,
+      "changedFiles": 10,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Telling a Sky-Watcher mount to stop moving through its SynScan hand controller now gets a quick reply. Before, the server waited 2 to 3 seconds to confirm the mount had really stopped, which failed the 1-second limit in the official compatibility tester. The stop is still confirmed just as carefully, but the check now runs in the background, and the mount reports itself as still moving until it passes. This matches how the other mount drivers already work.",
+      "category": "fix",
+      "summaryHash": "24da0233688c63e8d89d4ea89aa8ebecb7f64fd2"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3216,
+      "title": "Rename the Deep Sky Dad lit-panel test to match the driver",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3216",
+      "author": "df1nrr",
+      "base": "main",
+      "mergedAt": "2026-12-05T03:13:22Z",
+      "additions": 5,
+      "deletions": 1,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Internal test cleanup only. One test for the Deep Sky Dad flat panel was renamed so its name matches how the driver works now. The test itself and the driver are unchanged.",
+      "category": "tests",
+      "summaryHash": "62c2f9360e1cf6e5e9f145fa6e20864d80c1a6ca"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3212,
+      "title": "feat(openweather): OpenWeather observing conditions, and Secret fields kept in config/secrets.json",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3212",
+      "author": "df1nrr",
+      "base": "main",
+      "mergedAt": "2026-12-05T03:08:27Z",
+      "additions": 3704,
+      "deletions": 19,
+      "changedFiles": 54,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds a new weather source based on the free OpenWeather online service. Sites without their own weather station can now get temperature, humidity, dew point, pressure, wind, cloud cover and rain for their location. The OpenWeather account key, and any future passwords or keys, are now kept in a separate locked-down file that is never shown back through the web page, the logs or the regular settings file. In the setup form the key only shows as set or not set. Sky brightness, sky quality, sky temperature and star size are not available from this source.",
+      "category": "feature",
+      "summaryHash": "90fef9741e9a2a54491b2c5b680c7139a78c7a27"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3210,
