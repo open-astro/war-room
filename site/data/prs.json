@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T19:28:17.701Z",
+  "generatedAt": "2026-12-05T20:27:33.557Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -11,6 +11,54 @@
   "prs": [
     {
       "repo": "open-astro/AlpacaBridge",
+      "number": 3249,
+      "title": "Validate the WandererRotator Mini V2 at 6.0.0-beta.8",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3249",
+      "author": "joeytroy",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-05T20:17:57Z",
+      "additions": 167,
+      "deletions": 161,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "The WandererAstro Mini V2 rotator was re-tested on real hardware against the 6.0 beta 8 build with the latest version of the standard compatibility checker. It passed with no problems, and two 6.0 fixes were confirmed: the reported angle never shows exactly 360 degrees, and changing the connection settings mid-session no longer freezes disconnecting. The supported-hardware notes now also record two known behaviours. In 6.0, unplugging the USB cable still leaves the rotator showing as connected until the user disconnects and reconnects (the fix exists only in the newer development line). After a long session, the rotator's internal angle can reset to zero when it reconnects. This is documentation and test evidence only, with no code changes, and it also fixes the wording of the ZWO rotator's changelog entry so that entry makes sense on its own.",
+      "category": "docs",
+      "summaryHash": "50002367b08002123a35548c37277b86918efd3a"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3246,
+      "title": "Validate the ZWO CAA rotator at 6.0.0-beta.8",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3246",
+      "author": "joeytroy",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-05T20:02:58Z",
+      "additions": 163,
+      "deletions": 151,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "The ZWO CAA rotator was re-tested on real hardware against the 6.0 beta 8 build with the latest version of the standard compatibility checker. It passed cleanly, replacing a much older test report. The added notes confirm it behaves correctly when not connected, and that unplugging the USB cable is noticed right away and one reconnect brings the rotator back at the same angle. This is documentation and test evidence only, and it also fixes a small timing figure in the Player One filter wheel notes.",
+      "category": "docs",
+      "summaryHash": "2c9138177a77145a5722bc7b40e569dfbe17d8ce"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3245,
+      "title": "Validate the Player One Phoenix PW8 at 6.0.0-beta.8",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3245",
+      "author": "joeytroy",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-05T19:49:11Z",
+      "additions": 146,
+      "deletions": 143,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "The Player One Phoenix PW8 filter wheel was re-tested on real hardware against the 6.0 beta 8 build with the latest version of the standard compatibility checker. It passed cleanly, replacing an older test report. A hands-on check confirmed that asking for the wheel's position stays quick while it is turning, with answers in at most 64 milliseconds. This is documentation and test evidence only. One small detail: the notes give the move times as starting at 2 seconds instead of the 2.1 seconds in the description, which a later PR corrected.",
+      "category": "docs",
+      "summaryHash": "ff1b6420a7d3f330f07b3f5e78a7ac66b794f72e"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
       "number": 3239,
       "title": "Raise the QHY Q-Focuser no-probe floor to -60 C",
       "url": "https://github.com/open-astro/AlpacaBridge/pull/3239",
@@ -20,7 +68,9 @@
       "additions": 54,
       "deletions": 13,
       "changedFiles": 9,
-      "labels": [],
+      "labels": [
+        "safe-to-review"
+      ],
       "summary": "Fixes the QHY Q-Focuser so that, when no temperature probe is plugged in, it reliably says \"no probe\" instead of sometimes reporting a fake reading around -98 C. The device sends a placeholder value that wanders between about -87 C and -111 C, and the old cutoff of -100 C let some of these through as real temperatures, which made the standard compatibility test fail; the cutoff is now -60 C, colder than any observing site should get. The core one-line change wasn't visible in the trimmed code, but the visible notes, comments and test descriptions all match it. The PR also records a separate, still-unfixed slowness when stopping the focuser right after connecting, which it does not address.",
       "category": "fix",
       "summaryHash": "860be675f6b6f164ecd0866c682829f9b3eefd9a"
