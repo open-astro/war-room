@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T09:36:49.849Z",
+  "generatedAt": "2026-12-05T10:37:34.582Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,42 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3227,
+      "title": "fix(synscan): judge the GOTO landing RA miss on the sky (#3203)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3227",
+      "author": "diegopereiran",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-05T10:29:00Z",
+      "additions": 93,
+      "deletions": 10,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Sky-Watcher mounts controlled through the SynScan hand controller can now complete a GOTO to or near the celestial pole instead of failing with a huge, false 'missed the target' error. Near the pole, small differences in one coordinate looked like enormous misses, so the landing check now measures how far off the mount actually is on the sky. The main driver code change was trimmed from what we were shown, so we could only check the documentation and changelog, which match the description. It has been tested only in simulation, not re-run on a real mount, and the author notes that other mount brands' drivers may share the same pole problem but were not changed.",
+      "category": "fix",
+      "summaryHash": "b66660c620d58462e3c586650f2b8898a990d4bf"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3226,
+      "title": "fix(remotealpaca): refuse an upstream date outside 1678 to 2261 (#3215)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3226",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-05T10:27:10Z",
+      "additions": 75,
+      "deletions": 6,
+      "changedFiles": 6,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "When AlpacaBridge relays a camera or telescope from another Alpaca server, it now rejects dates from that server that fall outside the years 1678 to 2261 and reports a clear error. Before, such dates (for example a placeholder like the year 1600) silently came out as a wrong but believable date, such as 2184. The code confirms the same year check was added in both places that read these dates, with new tests covering the edge years.",
+      "category": "fix",
+      "summaryHash": "fd94905e4e67edf01ba25ac7a6c91a6e2968a0e5"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3225,
@@ -23,9 +59,9 @@
       "labels": [
         "safe-to-review"
       ],
-      "summary": null,
-      "category": null,
-      "summaryHash": null
+      "summary": "For Sky-Watcher mounts using the newer SynScan V4 hand controller, the driver now ignores the controller's misleading tracking on/off reports for a few seconds after the mount moves or stops, so tracking stays in the mode it was told to be in. It also waits briefly after a stop before polling the controller, so the next command is not delayed while the controller is busy. These fixes let the mount pass the standard compatibility test (ConformU) cleanly. The PR also adds the passing test reports for this mount and for a Canon EOS 70D camera, closing the 6.0 validation work, though most of the actual code changes were trimmed from what we were shown, so only the documentation could be checked against the description.",
+      "category": "fix",
+      "summaryHash": "b555c8d98ad9f04c921e12127e5bf33674bd943c"
     },
     {
       "repo": "open-astro/AlpacaBridge",
