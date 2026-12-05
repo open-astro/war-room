@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T00:44:30.427Z",
+  "generatedAt": "2026-12-05T01:43:37.030Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,42 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3210,
+      "title": "Fix Deep Sky Dad calibrator state to follow the panel",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3210",
+      "author": "df1nrr",
+      "base": "main",
+      "mergedAt": "2026-12-05T01:25:48Z",
+      "additions": 213,
+      "deletions": 148,
+      "changedFiles": 5,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The Deep Sky Dad flat panel driver now reports whether the panel's light is on and how bright it is based on what the panel itself says, checked every half second. Before, it just remembered the last command it sent, so if someone switched the light with the maker's app or the panel lost power, the software kept showing the old state until you reconnected. One deliberate exception remains: after asking for the light at zero brightness, it keeps reporting 'ready' while the panel stays dark. The change was confirmed on real hardware and comes with new tests.",
+      "category": "fix",
+      "summaryHash": "de924719c2d034e0b162d9264814e3bd370b1200"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3213,
+      "title": "Document shared telescope motion guards by driver (ISSUE#2702)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3213",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-05T01:14:07Z",
+      "additions": 19,
+      "deletions": 1,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Documentation only: the internal guidelines for telescope drivers now include a per-driver list of which shared safety checks each mount driver and the remote telescope relay uses. These checks cover things like confirming a stop, enforcing time limits on moves, and halting motion after a reconnect. This gives reviewers a reference to check future changes against, though the list will need to be kept up to date as the drivers change.",
+      "category": "docs",
+      "summaryHash": "9095f76f59e253c40917bdb3a061a362c6794e0a"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3211,
