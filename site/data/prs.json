@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T23:45:25.692Z",
+  "generatedAt": "2026-12-05T00:44:30.427Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,42 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3211,
+      "title": "test(mutation): refresh the Bisque and RemoteAlpaca Mull baselines (#3166)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3211",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-05T00:38:39Z",
+      "additions": 47,
+      "deletions": 8,
+      "changedFiles": 3,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Internal testing work with no change to how the software behaves. The weekly automated test-quality check was flagging some weak spots in two telescope and camera drivers. The author re-checked each one by hand: they added one new test to close a real gap, recorded the rest as known false alarms or harmless cases, and removed one outdated entry. Next week's check for these two drivers should come back clean.",
+      "category": "tests",
+      "summaryHash": "650e565b9aaf6742e60ff0e59e8bc3b4af70bf20"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3205,
+      "title": "Refresh the rig ConformU reports on 6.0.0-beta.8 (EQM-35 direct, ZWO, Canon)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3205",
+      "author": "diegopereiran",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-05T00:27:44Z",
+      "additions": 1646,
+      "deletions": 1642,
+      "changedFiles": 8,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The published compatibility test reports for several devices now come from the current 6.0 beta.8 release instead of older builds. These devices are the Sky-Watcher EQM-35 Pro mount (direct USB connection), three ZWO cameras and focusers, and two Canon cameras, and all of them passed cleanly. The report for the same mount on a SynScan hand controller was not replaced, because the new run was too slow when stopping the mount. That stop issue is filed as a bug, along with a few other problems found during testing. Only reports and documentation changed, with no code changes.",
+      "category": "docs",
+      "summaryHash": "a4f3f4897376d3d3f5a8673faba817557e4140cc"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3206,
