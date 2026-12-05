@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T18:29:07.498Z",
+  "generatedAt": "2026-12-05T19:28:17.701Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3239,
+      "title": "Raise the QHY Q-Focuser no-probe floor to -60 C",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3239",
+      "author": "joeytroy",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-05T18:50:29Z",
+      "additions": 54,
+      "deletions": 13,
+      "changedFiles": 9,
+      "labels": [],
+      "summary": "Fixes the QHY Q-Focuser so that, when no temperature probe is plugged in, it reliably says \"no probe\" instead of sometimes reporting a fake reading around -98 C. The device sends a placeholder value that wanders between about -87 C and -111 C, and the old cutoff of -100 C let some of these through as real temperatures, which made the standard compatibility test fail; the cutoff is now -60 C, colder than any observing site should get. The core one-line change wasn't visible in the trimmed code, but the visible notes, comments and test descriptions all match it. The PR also records a separate, still-unfixed slowness when stopping the focuser right after connecting, which it does not address.",
+      "category": "fix",
+      "summaryHash": "860be675f6b6f164ecd0866c682829f9b3eefd9a"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3235,
