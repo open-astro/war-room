@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T21:27:25.351Z",
+  "generatedAt": "2026-12-05T22:27:29.726Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,60 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3258,
+      "title": "Record the Player One Uranus-C PRO 6.0 hardware checks (#2138)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3258",
+      "author": "joeytroy",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-05T22:20:02Z",
+      "additions": 3,
+      "deletions": 0,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Records the results of hands-on testing of the Player One Uranus-C PRO camera against the upcoming 6.0 release. Four checks passed on real hardware: starting a second exposure mid-shot is safely refused, cancelling a shot never reports a failed download, and the cooler turns back on at its set temperature after a reconnect. Test images also showed no stripes. The camera-maker's stripe fix applies to a mode this software does not offer, so that fix could not actually be exercised. This is documentation only, with no code changes, and two other Player One cameras still await testing.",
+      "category": "docs",
+      "summaryHash": "594fc266535a86cb8c0742e0dae74ccaf747af2e"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3200,
+      "title": "Use ManagementCall for service control routes (#2486)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3200",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-05T22:19:09Z",
+      "additions": 63,
+      "deletions": 138,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Internal cleanup of how the server builds replies for its system-control requests, such as shutdown, setting the clock and rejecting unsupported request types. Several places each built these replies by hand; they now share one common piece of code. It also keeps the existing rule for which request ID wins when a client sends two. Nothing should change for users. The release note also mentions Wi-Fi and software-update requests, which the description does not cover and the visible part of the change does not show.",
+      "category": "refactor",
+      "summaryHash": "8ac2613a89d4622e8d0ebd1acaf2bf5b067d5ab0"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3257,
+      "title": "Validate the standalone QHYCFW3 on ConformU 4.6.0-rc.1 for 6.0 (#2136)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3257",
+      "author": "joeytroy",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-05T21:29:00Z",
+      "additions": 140,
+      "deletions": 137,
+      "changedFiles": 3,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Records that the standalone QHY CFW3 filter wheel passes the official ASCOM compatibility test with no errors on the upcoming 6.0 release, replacing an older test report. Hands-on checks also confirmed two recent fixes. Disconnecting during a filter move is handled cleanly, and pulling the USB cable mid-move is detected at once, with a single reconnect recovering the wheel. One planned check, a move that times out while the cable is still connected, could not be reproduced on the real wheel and relies on an existing simulated test instead. This is documentation only, with no code changes, and it completes the 6.0 test plan for this wheel.",
+      "category": "docs",
+      "summaryHash": "00376fcf7b116b836931bae80c7d38a546034c27"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3255,
