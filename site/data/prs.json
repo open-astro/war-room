@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T22:27:29.726Z",
+  "generatedAt": "2026-12-05T23:17:01.604Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,78 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3238,
+      "title": "Cover WandererAstro mutation-testing gaps (#3146)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3238",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-05T23:00:30Z",
+      "additions": 3667,
+      "deletions": 93,
+      "changedFiles": 12,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds many new tests for the WandererAstro power box, cover/flat panel, filter wheel and rotator drivers, and adds WandererAstro to the weekly mutation testing run. Mutation testing deliberately introduces small bugs to check whether the tests catch them. The new tests check things like ignoring old leftover serial data on connect, reconnect behavior, and edge-case values. The weekly job was also updated so a driver can be split into chunks by file and can use a different test program. No driver behavior changed, and the description notes that a full mutation run on the latest code was still pending at merge.",
+      "category": "tests",
+      "summaryHash": "b43dbb5df31905f96c202bcf45de79e9f1900b06"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3260,
+      "title": "Validate WeeWX ObservingConditions on ConformU 4.6.0-rc.1 for 6.0 (#2144)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3260",
+      "author": "joeytroy",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-05T22:38:59Z",
+      "additions": 160,
+      "deletions": 134,
+      "changedFiles": 3,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Records a fresh compatibility test of the WeeWX weather-station driver for the 6.0 release. The test used the newer ASCOM ConformU 4.6.0-rc.1 against a live public weather station on real hardware and passed with no errors, replacing an older report. It also corrects the driver notes, which wrongly said missing sensors return 'not a number'. They actually report 'not implemented' or 'no value yet'. There are no code changes, and the run used the beta.8 build, not a release candidate.",
+      "category": "docs",
+      "summaryHash": "b1b7df76f48ed1ce0211572a0018931da0db1987"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3237,
+      "title": "Cover QHY mutation-testing gaps (#3148)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3237",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-05T22:37:44Z",
+      "additions": 984,
+      "deletions": 87,
+      "changedFiles": 19,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds tests for the QHY camera, filter wheel and focuser drivers and adds QHY to the weekly mutation testing run, which plants small bugs to check whether the tests catch them. The new tests cover shutdown order, disconnecting while a connect is in progress, settings carried over between sessions, and filter wheel position edge cases. One small code change lets tests point the QHY focuser auto-detect at a fake set of serial devices. Real installs keep the existing default, so users should see no difference. The description notes that some QHY test groups still needed a full run and review at merge.",
+      "category": "tests",
+      "summaryHash": "72d550756c9729d96820df8662534394f8208fbc"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3236,
+      "title": "Cover Gemini mutation-testing gaps (#3147)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3236",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-05T22:36:22Z",
+      "additions": 3433,
+      "deletions": 93,
+      "changedFiles": 12,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds tests for the Gemini power hub, flat panel and focuser drivers and adds Gemini to the weekly mutation testing run, split into seven parts. Mutation testing plants small bugs to check whether the tests catch them. The new tests check serial connection handling, timeouts, handshake retries, reconnect state and device selection. No driver code changed. The description calls this an early-review draft and says full mutation verification on the latest code was still pending, even though it was merged.",
+      "category": "tests",
+      "summaryHash": "482b377dcd5b55d6e5bdea47d9fbbe2fc4c37c0c"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3258,
