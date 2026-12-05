@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T10:37:34.582Z",
+  "generatedAt": "2026-12-05T18:29:07.498Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3235,
+      "title": "Validate the ToupTek cameras, thermal switch, AFW and AAF and the Altair camera at 6.0.0-beta.8",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3235",
+      "author": "joeytroy",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-05T18:00:59Z",
+      "additions": 1372,
+      "deletions": 1377,
+      "changedFiles": 10,
+      "labels": [],
+      "summary": "Re-tested the ToupTek cameras, ToupTek thermal (fan/cooler) switch, ToupTek filter wheel, ToupTek focuser and an Altair camera against the 6.0 beta using the latest version of the standard compatibility checker, and all of them passed cleanly. The older test reports were replaced and the supported-devices notes were updated, closing out five 6.0 test-plan issues. This is purely a records and documentation update with no change to how the drivers behave. The notes now record two things users may hit: the filter wheel can hang if you move it right after reconnecting, which is not fixed here and is left for a future ToupTek software update, and a full end-to-end focuser move takes about 77 seconds, longer than the 60-second timeout.",
+      "category": "tests",
+      "summaryHash": "3c5beb653e87beb2c319265501c3c0eae2f7c2b3"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3227,
