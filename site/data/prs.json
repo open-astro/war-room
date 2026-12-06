@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T16:12:10.960Z",
+  "generatedAt": "2026-12-06T17:11:13.848Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3279,
+      "title": "Validate the Gemini Power & Data Hubs Advanced 3 for 6.0 (ConformU 4.6.0-rc.1)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3279",
+      "author": "joeytroy",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-06T16:55:47Z",
+      "additions": 1203,
+      "deletions": 1199,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "This records a fresh round of compatibility testing for the Gemini Power & Data Hubs Advanced 3 power and USB hub ahead of the 6.0 release. The hub passed the latest standard compatibility checker cleanly, and it was also tested while disconnected, for leaving its power ports untouched when connecting, and for an unplugged USB cable. When the cable was pulled, the hub still reported itself as connected until someone disconnected and reconnected it. That behavior is expected for 6.0 and is already handled differently on the main development line. There are no code changes: the old test report was replaced and the supported-hardware list and changelog were updated.",
+      "category": "docs",
+      "summaryHash": "8d069d6cbbed775a368254730cabebab791afe6e"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3278,
