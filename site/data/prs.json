@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T10:16:29.482Z",
+  "generatedAt": "2026-12-06T14:13:47.422Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3276,
+      "title": "Stamp every link loss once on the task clock in 26 more drivers (decision 0009 rule 3)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3276",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-06T13:53:29Z",
+      "additions": 1868,
+      "deletions": 74,
+      "changedFiles": 99,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "26 more device drivers now record the moment they lose contact with their hardware: telescopes, focusers, filter wheels, rotators, switches, flat panels, weather sources and the remote-device proxy, from makers such as WandererAstro, Gemini, Celestron, iOptron, OnStep and others. The time is recorded once per loss and cleared the next time the device is connected. This brings every driver that can lose its connection in line with the project's agreed rule, following an earlier change that covered three camera brands. Nothing uses the recorded time yet; it is groundwork so a planned feature can later tell how long a device was offline. The change also fixes some timing races, found in review, that could have left an outdated record behind, and adds tests and documentation updates.",
+      "category": "feature",
+      "summaryHash": "8be4194ec81b4f59e3329c05ffd44b09da4e6b0c"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3272,
