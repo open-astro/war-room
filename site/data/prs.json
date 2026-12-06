@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T21:30:36.240Z",
+  "generatedAt": "2026-12-06T22:11:39.270Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3287,
+      "title": "ci(mull): triage three weekly survivors, prune four stale baseline entries",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3287",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-06T21:54:39Z",
+      "additions": 27,
+      "deletions": 32,
+      "changedFiles": 5,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This is an internal change to the weekly automated quality check, which deliberately introduces small bugs into the code and confirms the tests catch them. Three recent cases the tests missed were checked by hand and added to the list of known, accepted exceptions. Four outdated entries that the tests now catch were removed. The goal is to stop this weekly check from failing on these cases, and the code changes match the description, though a few drivers whose runs did not finish could still turn up new cases next week.",
+      "category": "ci",
+      "summaryHash": "75dd765b897a3863a53253e155f8ce1500bde336"
+    },
     {
       "repo": "open-astro/openastro-guider",
       "number": 324,
