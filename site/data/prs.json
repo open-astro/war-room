@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T23:17:01.604Z",
+  "generatedAt": "2026-12-06T00:25:28.464Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,76 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3263,
+      "title": "Hold the stop check's resend for a waiting motion command; HAE29C 6.0 validation",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3263",
+      "author": "joeytroy",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-06T00:23:41Z",
+      "additions": 1274,
+      "deletions": 1016,
+      "changedFiles": 12,
+      "labels": [],
+      "summary": "Fixes two problems in how the server confirms that a telescope mount has really stopped after a stop request, found while testing the iOptron HAE29C mount for the 6.0 release. Over USB, a follow-up command like 'go home' was delayed because the stop check kept re-sending stop commands while it waited. Over Wi-Fi, a mount that had actually stopped was wrongly reported as 'still moving' because its slow replies did not give the check enough time. The check now holds back extra stop commands while a new movement command is waiting, and gives a stopped mount up to one more second to confirm. The HAE29C now passes the standard compliance test and the motion-safety checks over both USB and Wi-Fi. The extra second also applies to the SynScan, Celestron and ZWO mounts, which share the same check.",
+      "category": "fix",
+      "summaryHash": "537079b7496f2bbfdb80759908377e756936aabd"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3262,
+      "title": "fix(zwo): mark ZWOCAASDKWrapper::enumerate_rotators override (refs #3255)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3262",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-06T00:14:01Z",
+      "additions": 4,
+      "deletions": 1,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Internal build fix: a one-word change in the ZWO driver code so that it compiles under a stricter compiler used by the weekly automated code-quality job. It does not change how anything behaves for users. The final step of that job on ZWO has not been confirmed yet. The next weekly run will check it.",
+      "category": "ci",
+      "summaryHash": "7729e6e457e2d48652c308fc5d749c48ecf6a580"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3261,
+      "title": "ci(mutation): fix the OnStep, Celestron, Sky-Watcher and ZWO Mull rows (refs #3255)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3261",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-05T23:34:47Z",
+      "additions": 85,
+      "deletions": 50,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Internal fix to the weekly automated code-quality job. It had failed for the OnStep, Celestron, Sky-Watcher and ZWO drivers when they were first added. The job now installs a newer system library that ZWO needs and gives the slow test runs much more time. It also includes a small change in a Celestron test so that it compiles with the stricter compiler. Nothing changes for users. The ZWO time limit is an estimate, and the runs may still not fit in the job's six-hour limit.",
+      "category": "ci",
+      "summaryHash": "3edf85023a434bac70dc5c0d583414a16cca4dea"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3250,
+      "title": "[6.0] Backport Celestron NexStar conformance fixes",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3250",
+      "author": "pauleyj",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-05T23:33:31Z",
+      "additions": 902,
+      "deletions": 160,
+      "changedFiles": 10,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Brings the Celestron NexStar telescope fixes from the main version into the stable 6.0 release, and the CGX mount now passes the standard compliance test on real hardware with no errors. Fixes include more accurate position and status reports, better starting pointing corrections for CGX and CGX-L mounts, and blocking a request to turn tracking back on while the mount is parking. Some behavior is stricter, and the PR lists these as breaking changes. Go-to moves that would swing the telescope to the other side of the mount are now refused on models like the AVX, CGEM and CGE Pro, and a Park that would do this is refused on every NexStar model. Only CGX and CGX-L at northern sites still allow such moves, handled by the hand controller.",
+      "category": "fix",
+      "summaryHash": "857191a75de3ea67a8bf874acf984995f6a64e26"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3238,
