@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T03:22:18.714Z",
+  "generatedAt": "2026-12-06T04:01:45.107Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3267,
+      "title": "Validate the iOptron iMate PowerBox for 6.0 (ConformU 4.6.0-rc.1)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3267",
+      "author": "joeytroy",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-06T03:31:08Z",
+      "additions": 268,
+      "deletions": 264,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "The iOptron iMate power box, which switches the DC power ports on iOptron's small telescope computer, has been re-tested for the upcoming 6.0 release using the latest version of the official ASCOM compatibility checker, and it passed with no errors or warnings. The tester also confirmed on real hardware that a port someone turned off stays off after reconnecting or restarting, that the ports correctly report they are unavailable while disconnected, that settings saved by the previous 5.0 version carry over, and that an invalid saved setting is flagged as a failed device without affecting other equipment. This is a testing and documentation update only, with no code changes, and it ticks off one more device on the 6.0 checklist.",
+      "category": "tests",
+      "summaryHash": "8e597a4803c961d7a9996e36679b1400aedab65f"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3268,
