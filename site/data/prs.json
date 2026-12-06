@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T18:10:35.380Z",
+  "generatedAt": "2026-12-06T21:08:11.642Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,60 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3285,
+      "title": "ci: split ten slow weekly Mull rows into 23 shards",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3285",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-06T21:07:25Z",
+      "additions": 145,
+      "deletions": 15,
+      "changedFiles": 3,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Internal testing change only. The weekly automated job that checks how well the tests catch bugs had ten driver checks cut off at the six-hour time limit before they finished, so they produced no results. This splits those ten checks into 23 smaller pieces sized to finish in about four hours each, so the weekly check can complete and pass. The split sizes are estimates from one earlier run and will be confirmed on the next weekly run.",
+      "category": "ci",
+      "summaryHash": "62fa809e7e11da8ac223e5484d958882f1db3d82"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3273,
+      "title": "Merge stable/6.0 into main for the 6.0.0-beta.8 merge-down",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3273",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-06T21:07:08Z",
+      "additions": 8122,
+      "deletions": 6259,
+      "changedFiles": 90,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Brings the fixes and hardware test results from the 6.0 beta branch back into the main development line, so main does not fall behind and future merges stay small. Users of the next main-line release get the beta fixes, including more reliable stopping and tracking checks on SynScan mounts, a resend hold for iOptron mounts while a new motion command is waiting, a 30-second safety timeout on WandererAstro filter wheels, a clearer message when no temperature probe is plugged into the QHY Q-Focuser, and more accurate exposure times for long Canon exposures. The code also lets a slow mount over Wi-Fi count as stopped instead of being flagged by mistake, and it adds a large batch of new device test reports. Some beta-only Celestron changes were left out on purpose because main already has its own versions, and the automated build was adjusted so the merged tests could link on ARM machines.",
+      "category": "chore",
+      "summaryHash": "809227d4b0c116d78c73fff060bf023bcebb4ed2"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3282,
+      "title": "Describe catalog form saves and record existing payloads (ISSUE#3177 - 1)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3282",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-06T20:46:06Z",
+      "additions": 919,
+      "deletions": 315,
+      "changedFiles": 10,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Groundwork for a safer device settings form in the web interface, with no change yet to what users see or save. It records exactly what the current form sends when a device is saved, and adds a new catalog-driven way of building that data, along with tests showing the two match for every supported device type. The aim, in a follow-up change, is to switch the form to the new method without losing or corrupting saved settings. The form page also gets small hidden labels describing how each field should be saved, but the live save button still uses the old code.",
+      "category": "tests",
+      "summaryHash": "ef399d250778b6d2413c4db8f379ab9374c05d7e"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3280,
