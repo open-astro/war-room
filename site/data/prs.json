@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T02:23:13.287Z",
+  "generatedAt": "2026-12-06T03:22:18.714Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3268,
+      "title": "ci(mutation): run the weekly Mull workflow on main only, one run at a time",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3268",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-06T03:18:03Z",
+      "additions": 10,
+      "deletions": 4,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This changes how the weekly automated code-quality check for the telescope drivers is run, with no change to the product itself. The check now runs only on the main version of the code, only one copy can run at a time, and a newer run replaces an older one instead of waiting behind it. Before, runs started from test branches, which took hours and mostly failed, could hold up the main run for many hours. One trade-off is that starting a new run cancels the one already in progress, which then produces no report, and contributors can no longer use test branches to try out this check.",
+      "category": "ci",
+      "summaryHash": "eb9fd30cf29cc82ee5feb2fe441322e346b1445d"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3266,
