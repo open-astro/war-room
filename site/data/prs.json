@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T07:18:52.629Z",
+  "generatedAt": "2026-12-06T09:17:14.566Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,27 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3271,
+      "title": "Stamp the link loss in six SDK drivers (decision 0009 rule 3)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3271",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-06T08:22:11Z",
+      "additions": 325,
+      "deletions": 10,
+      "changedFiles": 19,
+      "labels": [
+        "enhancement",
+        "safe-to-review",
+        "P4",
+        "M"
+      ],
+      "summary": "Six more device drivers now record the moment they lose their connection to the hardware: the ZWO focuser, filter wheel, rotator and dew heater, the SVBONY camera, and the QHY built-in filter wheel. The time is noted once when the connection drops and cleared the next time someone reconnects, matching what the ZWO camera driver already did and bringing these drivers in line with the project's agreed rule for handling lost connections. Nothing uses this timestamp yet, so users will see no difference today; it lays groundwork for a later feature. The project's tracking document now marks the four ZWO drivers as fully following the rule, while the SVBONY camera and QHY wheel stay partially compliant for other, unrelated reasons.",
+      "category": "feature",
+      "summaryHash": "6c64b7a8ca3beadf853b04e9fb2606da2d2afc86"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3270,
