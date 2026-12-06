@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T14:13:47.422Z",
+  "generatedAt": "2026-12-06T16:12:10.960Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3278,
+      "title": "Validate the WandererBox Pro V3 for 6.0 (ConformU 4.6.0-rc.1)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3278",
+      "author": "joeytroy",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-06T15:52:42Z",
+      "additions": 1226,
+      "deletions": 1222,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "The WandererBox Pro V3 power box has been re-checked against the newer ASCOM compatibility test for the upcoming 6.0 release, and it passed with no errors or warnings. The team also confirmed that connecting doesn't flip any power ports back on and that the box gives proper 'not connected' answers while offline. One known 6.0 limitation was recorded: if the USB cable is pulled, the box still reports itself as connected and needs a manual disconnect and reconnect to recover. Only the test report, the supported-hardware notes and the changelog were updated; no driver code changed.",
+      "category": "docs",
+      "summaryHash": "23e97c15b41a954bbdfd4a291f1eafca2e7dc3d1"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3276,
