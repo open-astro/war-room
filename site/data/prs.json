@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T01:24:09.561Z",
+  "generatedAt": "2026-12-06T02:23:13.287Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,40 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3266,
+      "title": "ci(mull): drop the OnStep, Celestron, Sky-Watcher and ZWO weekly rows",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3266",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-06T02:05:36Z",
+      "additions": 16,
+      "deletions": 366,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The weekly automated mutation-testing run (a deep check of how well the tests catch bugs) no longer tries to test the OnStep, Celestron, Sky-Watcher and ZWO drivers. Their test suites take 13 to 20 minutes per pass, and this check reruns them hundreds of times, so each job would need about 19 hours against a 6-hour limit and could never produce a result. The weekly run now has 38 jobs instead of 83, and those four drivers simply have no such baseline for now. This is internal build tooling and docs only, with no change to the drivers themselves.",
+      "category": "ci",
+      "summaryHash": "3ae1923ca96357e01b3ffe6428a10e31d830f93e"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3265,
+      "title": "Validate the ToupTek StellaVita power ports for 6.0 (ConformU 4.6.0-rc.1)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3265",
+      "author": "joeytroy",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-06T01:43:34Z",
+      "additions": 339,
+      "deletions": 335,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "The ToupTek StellaVita's four built-in 12 V power ports were re-tested on real hardware against the latest ASCOM compliance checker for the 6.0 release, and passed with no errors or warnings. The run also confirmed that a port a user switched off stays off after disconnecting, reconnecting, or restarting the service, and that the device correctly reports \"not connected\" when asked for port status while disconnected. Only the saved test report, the supported-drivers notes and the changelog were updated, with no code changes.",
+      "category": "docs",
+      "summaryHash": "ce1ee869d5e54bb7b5ccbbf56a93d26b5ea11027"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3264,
