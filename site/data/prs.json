@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T17:11:13.848Z",
+  "generatedAt": "2026-12-06T18:10:35.380Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,40 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3280,
+      "title": "Fuzz the HTTP request parser with libFuzzer",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3280",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-06T18:07:09Z",
+      "additions": 200,
+      "deletions": 11,
+      "changedFiles": 15,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds automated stress-testing for the part of AlpacaBridge that reads incoming web requests from astronomy apps. It feeds the request reader huge numbers of random and malformed requests to catch crashes or memory errors that hand-written tests would miss. Every PR now replays three saved sample requests, and a nightly job runs five minutes of new random inputs and saves any input that causes a failure. The production code changes are small: a shared helper is moved so the tester can use the request reader on its own, and the code that handles device calls is also touched, which the description does not explain beyond that move.",
+      "category": "tests",
+      "summaryHash": "14b176a753dd83eb687922701363fac9f5d6acef"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3281,
+      "title": "Run the review bot on fork PRs from authors with write access",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3281",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-06T17:16:10Z",
+      "additions": 82,
+      "deletions": 34,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "The automated review bot now reviews pull requests from forks without a maintainer labeling them by hand, as long as the author has write access to the project. Fork pull requests from anyone else still need the \"safe-to-review\" label, and if the access check fails, the label rule applies. This removes a manual step for trusted collaborators who work from their own copies of the repository. The change only affects the team's review tooling and its documentation.",
+      "category": "ci",
+      "summaryHash": "4ea910aafa4e4b7a1f6d0585c6cf4e4fdd3341f8"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3279,
