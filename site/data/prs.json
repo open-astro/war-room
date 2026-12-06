@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T09:17:14.566Z",
+  "generatedAt": "2026-12-06T10:16:29.482Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3272,
+      "title": "ci(mutation): cap Mull's memory with a cgroup, not ulimit -d",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3272",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-06T09:29:02Z",
+      "additions": 10,
+      "deletions": 6,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This changes only the weekly automated test-quality check, not the software itself. The previous fix for runaway tests used a memory limit that measured the wrong thing, which blocked one driver's tests from even starting and broke its part of the weekly run. The check now runs inside a shared 12 GB limit that counts only memory actually in use, so a test that eats memory without end is stopped while normal tests run as before. The diff matches the description; the new setup was tested on a different machine and will only be confirmed on the real build server after the next weekly run.",
+      "category": "ci",
+      "summaryHash": "c4633d12e627b5bf278d3e862f18c725c793b5b8"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3271,
