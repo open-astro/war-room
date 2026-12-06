@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T21:08:11.642Z",
+  "generatedAt": "2026-12-06T21:30:36.240Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-guider",
+      "number": 324,
+      "title": "Log guide algorithm changes made over JSON-RPC while guiding (#323)",
+      "url": "https://github.com/open-astro/openastro-guider/pull/324",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-06T21:21:41Z",
+      "additions": 562,
+      "deletions": 73,
+      "changedFiles": 13,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "When someone changes how the guider corrects tracking (switching the correction method or adjusting its settings) while guiding is running, that change is now written to the guide log and announced as a notification, as the original PHD2 software used to do. Without this record, the team's tool for replaying a past night's guiding could not reproduce anything after such a change; it now follows these changes, and it marks stretches guided by methods it cannot simulate as not replayable instead of counting them as errors. The visible code changes match the description, and the Ara app needs no update because it ignores this kind of notification.",
+      "category": "fix",
+      "summaryHash": "b37d3d887edab8c090814b2ab949070f16be6826"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3285,
