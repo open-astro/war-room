@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T00:25:28.464Z",
+  "generatedAt": "2026-12-06T01:24:09.561Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3264,
+      "title": "Validate the Gemini Motorized Flat Panel V3 for 6.0 (ConformU 4.6.0-rc.1)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3264",
+      "author": "joeytroy",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-06T00:49:57Z",
+      "additions": 125,
+      "deletions": 122,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "The Gemini Motorized Flat Panel V3 was re-tested on real hardware for the 6.0 release using the newest version of the standard compatibility checker, and it passed cleanly with no errors or warnings. The extra hardware checks also passed: opening the cover and turning on the light back to back now both complete correctly, and disconnecting and reconnecting behaves as expected. One notable observation is that the cover now takes about 18 to 22 seconds to open or close, up from about 10 seconds in August, which is still within the 30-second limit. This is a documentation and test-record update only, with no code changes, and it closes the 6.0 test plan item for the Gemini flat panels.",
+      "category": "docs",
+      "summaryHash": "55f147f78b77caa1b74ebc65b7480c2722283721"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3263,
