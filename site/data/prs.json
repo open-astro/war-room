@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T06:19:51.242Z",
+  "generatedAt": "2026-12-06T07:18:52.629Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3270,
+      "title": "ci(mutation): cap each Mull mutant at 3 GB so a runaway one cannot take the runner down",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3270",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-06T06:35:18Z",
+      "additions": 8,
+      "deletions": 0,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Internal testing-infrastructure change: the weekly automated job that deliberately plants small bugs in the code to check the tests catch them now limits each of those test runs to 3 GB of memory. One planted bug in the gphoto camera driver used memory without limit (over 20 GB), which overwhelmed the 16 GB build machine, so after two hours the job lost contact and produced no report. With the cap, that kind of runaway test now fails within seconds and counts as caught, so one bad case can no longer wipe out a driver's whole weekly report. The code matches the description: one added line in the job plus a changelog note, and no product code changed.",
+      "category": "ci",
+      "summaryHash": "7951007d977bfdacad82845ad48fc9e843bd793b"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3269,
