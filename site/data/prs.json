@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T04:01:45.107Z",
+  "generatedAt": "2026-12-06T06:19:51.242Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3269,
+      "title": "OnStepX reference 181e26da, Player One SDK 3.11.0, SynScan and Celestron test waits, Remote Alpaca comment",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3269",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-06T05:47:58Z",
+      "additions": 263,
+      "deletions": 102,
+      "changedFiles": 26,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This bundles five small fixes. OnStep mounts now handle a 'go to' or 'find home' request made while the mount is still parking more sensibly: the error message now says 'parked or parking', and the bridge reports the request as not allowed right now instead of saying the mount is parked, so client software won't try to unpark it and cancel the park. The Player One camera library is updated to version 3.11.0, which adds support for the Neptune 676C/676M SQR cameras and speeds up camera data transfer on Linux, and the bundled OnStep command reference now points to its new location upstream. The rest is internal: two timing-sensitive tests (SynScan parking and Celestron network discovery) were made less flaky, and a code comment in the Remote Alpaca driver was corrected. The diff shown matches the description, though most of the driver and test code changes were trimmed and could not be checked directly.",
+      "category": "fix",
+      "summaryHash": "5b528df32754aa178cf4ded2dc6a04512dde8f52"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3267,
