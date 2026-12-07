@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T22:05:09.606Z",
+  "generatedAt": "2026-12-07T23:04:18.364Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3324,
+      "title": "fix(primalucelab): an ECCO reading out of its range is no reading",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3324",
+      "author": "df1nrr",
+      "base": "main",
+      "mergedAt": "2026-12-07T22:22:59Z",
+      "additions": 102,
+      "deletions": 10,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The PrimaLuceLab ECCO2 weather sensor driver now rejects readings that no real sensor could produce, so electrical noise on the line can no longer show up as values like a temperature of -9999 degrees. Temperatures must fall between -50 and +85 °C, humidity between 0 and 105 %, and air pressure between 300 and 1100 hPa; anything outside is treated as \"no reading\" while the rest of the sensor's data still comes through. Humidity slightly over 100 %, which these sensors report near dew conditions, is shown as 100 % so the dew point stays available. The code matches the description, and the change adds tests and documentation for the new limits.",
+      "category": "fix",
+      "summaryHash": "64301b13047d2a442809651eab9446a5fe87c9ed"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3322,
