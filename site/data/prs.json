@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T02:17:44.867Z",
+  "generatedAt": "2026-12-07T02:54:11.854Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3275,
+      "title": "Kill the SynScan Mull survivors that are real test gaps, and add the SynScan baseline",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3275",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-07T02:24:53Z",
+      "additions": 9019,
+      "deletions": 190,
+      "changedFiles": 22,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This adds about 200 new automated tests for the driver that controls Sky-Watcher SynScan telescope mounts, covering parking, guiding, slewing, connection retries and clock syncing. An automated check had found hundreds of spots where the code could be broken without any test noticing, and these new tests now catch most of the real ones, so future mistakes there are less likely to slip through. It also records the remaining known-harmless cases as a reference list for future checks, and lengthens a shared test timeout from a few seconds to 20 seconds so tests are less flaky on busy machines. The telescope software itself is unchanged.",
+      "category": "tests",
+      "summaryHash": "9d87c9aecb359daee871bd3f3a61740eefda599c"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3296,
