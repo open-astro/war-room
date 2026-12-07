@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T21:06:04.851Z",
+  "generatedAt": "2026-12-07T22:05:09.606Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3322,
+      "title": "test: make the OnStep record_loss() already-lost branch deterministic",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3322",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-07T21:28:04Z",
+      "additions": 34,
+      "deletions": 0,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "Internal test-only change with no effect on how the software behaves. It adds one test for the OnStep telescope connection that checks a rule: when a lost connection is reported twice, the first report's reason and time are kept. Before this, the code path for that second report was only reached by lucky timing, so an automatic check that every line of code gets tested would fail at random and knock unrelated changes out of the merge queue. The new test reaches that path on every run, which should make that check reliable again.",
+      "category": "tests",
+      "summaryHash": "c38139ba9a0e445dd13c84e21b1714c8bfc25a30"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3321,
