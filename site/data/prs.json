@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T18:06:21.613Z",
+  "generatedAt": "2026-12-07T19:08:56.843Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3312,
+      "title": "fix(primalucelab): ECCO handshake retry waits out the read spacing, cap St digits",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3312",
+      "author": "df1nrr",
+      "base": "main",
+      "mergedAt": "2026-12-07T18:46:30Z",
+      "additions": 68,
+      "deletions": 14,
+      "changedFiles": 8,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Makes the connection to the PrimaLuceLab ECCO2 weather sensor more reliable in two small ways. When the first connection attempt gets no answer, the retry now waits a full 1.5 seconds instead of about 1 second, because this sensor reports a temperature about 1.2 °C too low when it is asked again too soon. The driver also now ignores an unreasonably long probe-status value (likely line noise) instead of misreading it and marking every probe as working. The code matches the description; it adds tests and doc updates but was not tried on real hardware.",
+      "category": "fix",
+      "summaryHash": "e8dfe64708c39744a8184a587a1766b3ec0b963d"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3311,
@@ -23,9 +41,9 @@
       "labels": [
         "safe-to-review"
       ],
-      "summary": null,
-      "category": null,
-      "summaryHash": null
+      "summary": "Internal testing change only. Two slow jobs in the weekly automated quality check for WandererAstro devices were being stopped at the 6-hour time limit, so each is now split into two halves of about 3 hours. This should let the weekly run finish cleanly again; nothing changes for users.",
+      "category": "ci",
+      "summaryHash": "b0865f5b61f95fb676c1f800b88de3d8910b31ae"
     },
     {
       "repo": "open-astro/AlpacaBridge",
