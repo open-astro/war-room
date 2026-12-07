@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T12:11:38.552Z",
+  "generatedAt": "2026-12-07T13:11:11.543Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3310,
+      "title": "Make five queue-blocking flaky tests deterministic",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3310",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-07T12:46:35Z",
+      "additions": 136,
+      "deletions": 5,
+      "changedFiles": 7,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Five automated checks that sometimes failed at random, kicking unrelated changes out of the merge line, now give the same result every time. Four of the fixes only touch the tests, which now wait for background work to settle instead of racing a real clock. One fix to the WandererAstro Box driver is small but real: when the connection to the device drops, it now records the time of the drop before it reports the disconnect, so the recorded time is always correct. For the QHY focuser check, the cause was never found or reproduced, so the test now just retries a few times and gives a clearer error message. This lowers the chance of that failure but may not remove it.",
+      "category": "tests",
+      "summaryHash": "c457c5c78c8286bbf24675036bfe647cb362ea45"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3309,
