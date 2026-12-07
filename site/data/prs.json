@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T11:11:09.707Z",
+  "generatedAt": "2026-12-07T12:11:38.552Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3309,
+      "title": "ci(review): add df1nrr to allowed_non_write_users",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3309",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-07T11:24:21Z",
+      "additions": 4,
+      "deletions": 1,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This is an internal change to the project's automated code-review setup and does not affect users. The automatic AI reviewer was failing on every pull request from contributor df1nrr, because that account lacked the needed access and was not on the list of approved outside contributors. Adding df1nrr to that list means their labelled pull requests (such as #3303 and #3277) can be reviewed again. Their pull requests still need the \"safe-to-review\" label first, same as before.",
+      "category": "ci",
+      "summaryHash": "e115808d6fb109c68c8b240481ef01ed6c0c7e42"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3307,
