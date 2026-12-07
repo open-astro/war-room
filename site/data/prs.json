@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T02:54:11.854Z",
+  "generatedAt": "2026-12-07T05:15:08.603Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,74 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3300,
+      "title": "Cover HTTP listener recovery after an accept error",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3300",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-07T05:02:26Z",
+      "additions": 33,
+      "deletions": 0,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "Test-only change. It adds an automated check that the web server recovers when its connection listener breaks: the server rebuilds the listener on the same port and answers new requests. This path had no test coverage, and the gap had blocked another pull request from merging.",
+      "category": "tests",
+      "summaryHash": "43c7b37ecf59117aea374ca91de83707a608fafb"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3299,
+      "title": "Stabilize the WeeWX poll failure stress test",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3299",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-07T04:59:47Z",
+      "additions": 24,
+      "deletions": 23,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "Test-only change that fixes an unreliable test for the WeeWX weather feed. The test used to guess timing with real-time delays, so the background check sometimes grabbed a simulated failure meant for a manual refresh. It now uses a simulated clock to control the order of events. It also checks something new: after a failure, the next background reading actually shows an updated temperature.",
+      "category": "tests",
+      "summaryHash": "a8364e4857d123633dd42f6ba659184e88a57e3e"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3295,
+      "title": "Close verified QHY mutation coverage gaps",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3295",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-07T04:59:47Z",
+      "additions": 4749,
+      "deletions": 88,
+      "changedFiles": 15,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds a large set of tests for QHY cameras, filter wheels and focusers. They cover disconnects, cancelled exposures, cached readings, connection handshakes and shutdown. The weekly quality run, which deliberately plants small bugs to check the tests catch them, now has extra safety checks turned on for six of its QHY groups, and the record of known acceptable results is updated. No driver behavior changes, even though the changelog entry is filed under \"Changed\".",
+      "category": "tests",
+      "summaryHash": "288943c08bba3ddf1afbbe2c1b7394b427dcbc1c"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3277,
+      "title": "Add PrimaLuceLab ESATTO / SESTO SENSO 3 focuser and ARCO rotator driver",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3277",
+      "author": "df1nrr",
+      "base": "main",
+      "mergedAt": "2026-12-07T04:53:04Z",
+      "additions": 6352,
+      "deletions": 7,
+      "changedFiles": 58,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds support for PrimaLuceLab ESATTO and SESTO SENSO 3 focusers and the ARCO rotator, which can now be controlled from any Alpaca client. The ARCO plugs into the focuser and has no USB connection of its own, so both devices share one connection and can be connected in either order. The setup page gains a PrimaLuceLab section, and the drivers passed the standard compliance checks on five real units. The change also includes a build tweak, needed after adding these tests, that keeps the test program on ARM computers small enough to build.",
+      "category": "feature",
+      "summaryHash": "0e9f716f5d002048e443320c35d055193a4fbd00"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3275,
