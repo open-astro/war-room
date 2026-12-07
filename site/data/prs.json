@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T19:08:56.843Z",
+  "generatedAt": "2026-12-07T21:06:04.851Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,90 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3321,
+      "title": "docs: point the Mutation Testing Elements link at its repository",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3321",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-07T20:57:30Z",
+      "additions": 4,
+      "deletions": 1,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "Fixed a broken link in the developer guide that pointed to a page about the mutation-testing report format, which now returns \"page not found.\" The link now points to the project's own code repository, so the weekly automated check for dead links passes again. Documentation only.",
+      "category": "docs",
+      "summaryHash": "da83bb442c9c9ad24a6eeae0d6d82ef12d317438"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3319,
+      "title": "test(synscan): make the closing-Disconnect end-of-GOTO measurement case deterministic",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3319",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-07T20:54:35Z",
+      "additions": 28,
+      "deletions": 6,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "Made one automated test for the SynScan telescope driver reliable. It checks what happens when the telescope is disconnected right as it finishes moving to a target. The test used to rely on a fixed half-second of real time, so on a busy build machine it sometimes failed by chance, and one such failure wrongly blocked an unrelated change from merging. The test now steps through each stage in order instead of waiting on the clock, and no driver code changed.",
+      "category": "tests",
+      "summaryHash": "ab5a8b299ad5dc4922b420bf1e2c9bc561362c85"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3317,
+      "title": "fix(primalucelab): an over-long ECCO reading is no reading",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3317",
+      "author": "df1nrr",
+      "base": "main",
+      "mergedAt": "2026-12-07T20:33:16Z",
+      "additions": 39,
+      "deletions": 9,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The PrimaLuceLab ECCO2 weather sensor driver now ignores readings that are too long to be real. Before this, electrical noise on the line could turn into an absurd value, such as a temperature of over a million degrees, and software could log it or act on it. Any reading longer than six digits is now reported as unavailable, the same way the driver already handles a missing reading. The widest real reading, air pressure, uses five digits, so normal values are unaffected. A new test covers this.",
+      "category": "fix",
+      "summaryHash": "0c0b401d060edff1050a799a082e7f3b0e2e0cac"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3316,
+      "title": "ci(nightly): link the ASan + UBSan tests with gold",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3316",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-07T20:33:16Z",
+      "additions": 6,
+      "deletions": 1,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixed the nightly build, which had failed twice today because one of its large test programs got too big for the default tool that assembles it on ARM machines. That step now uses a different assembling tool (called a linker), which another build step has already used for the same reason, so these memory-safety and error checks can run again. This is an internal change to the automated build only. The fix has not yet run on the real build machines and will be confirmed by the next nightly run.",
+      "category": "ci",
+      "summaryHash": "e0496bfd323aa24ad5301c9b1aa656baa8feda92"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3315,
+      "title": "docs(primalucelab): record INDI's exec calibration; move the INDI baselines",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3315",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-07T20:29:13Z",
+      "additions": 10,
+      "deletions": 3,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "Updated the reference notes for the PrimaLuceLab focuser drivers to match recent changes in INDI, another open source astronomy project these drivers were built from. INDI added a second way to start a focuser calibration, which AlpacaBridge never uses, so the drivers themselves do not change. The change also marks the newer INDI version as reviewed, which clears the automated warning that the upstream code had changed.",
+      "category": "docs",
+      "summaryHash": "801c45549808e5a7a17862ebc0f15882ff4f48af"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3312,
