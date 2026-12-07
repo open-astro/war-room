@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T05:15:08.603Z",
+  "generatedAt": "2026-12-07T06:14:11.874Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3292,
+      "title": "Close remaining iOptron mutation coverage gaps",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3292",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-07T05:58:54Z",
+      "additions": 6150,
+      "deletions": 118,
+      "changedFiles": 23,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This adds a large batch of new automated tests for the iOptron equipment drivers (the mount, power box, focusers, filter wheel, rotator, and iGuider guide camera), aimed at catching subtle bugs that earlier tests could miss. It also adds two new sections to the weekly automated quality check that deliberately introduces small errors into the code to confirm the tests notice them. The changes we can see are to tests, test helpers, and that weekly check rather than to the drivers themselves, so users should see no change in behavior.",
+      "category": "tests",
+      "summaryHash": "f0fcaabed925f12b0152f1d123bbb6bcb9c356be"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3300,
