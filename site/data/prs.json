@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T06:14:11.874Z",
+  "generatedAt": "2026-12-07T07:13:50.609Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3301,
+      "title": "ci: give each Mull test run its own memory scope, split two QHY rows",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3301",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-07T06:38:28Z",
+      "additions": 50,
+      "deletions": 13,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This is an internal change to the weekly automated job that checks how well the tests catch deliberately introduced bugs. It doesn't affect the product. Last week the job failed: one faulty test version ate memory without limit, and the safety cap took down the whole checking tool with it, losing the camera driver's results. Two QHY batches also ran out of time. Now each individual test run gets its own memory cap, so a runaway one is stopped on its own without losing the rest, and the two slow QHY batches are each split in half so they should finish in time. The code matches the description, though the new setup was only tested on a separate machine and will first be proven on the real build server at the next weekly run.",
+      "category": "ci",
+      "summaryHash": "87a82d9d059e9eed82cc4566f4c7ae60dd6d526a"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3292,
