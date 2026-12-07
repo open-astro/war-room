@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T22:11:39.270Z",
+  "generatedAt": "2026-12-07T01:18:38.946Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,96 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3286,
+      "title": "Name the loss-stamp locks in the OnStep and iOptron lock maps",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3286",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-07T00:46:07Z",
+      "additions": 18,
+      "deletions": 11,
+      "changedFiles": 8,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Documentation and code-comment cleanup only, with no change to how any device behaves. It updates the internal notes for the OnStep and iOptron drivers so they correctly describe the safeguards added in a recent change that records when a device's connection was lost, and fixes a few comments that described those safeguards inaccurately.",
+      "category": "docs",
+      "summaryHash": "45f20febcd8f59c2cbcc182237d6b91d66221601"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3294,
+      "title": "Celestron NexStar: verify the stop a reconnect sends before reporting the mount stopped",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3294",
+      "author": "diegopereiran",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-07T00:42:23Z",
+      "additions": 133,
+      "deletions": 9,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "For Celestron NexStar mounts, reconnecting after a lost connection during a move no longer claims the mount has stopped before checking that it actually did. Before, if the mount accepted the stop command but kept moving, the software reported it as stopped. Now it keeps reporting the mount as moving while it confirms the mount is at rest, resends the stop up to three times in total, and warns that the mount may still be moving if it never settles. This was tested only against a simulated mount, not real hardware.",
+      "category": "fix",
+      "summaryHash": "3503a33c5ca3cee441d10a79c7f244ba97e01dc4"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3290,
+      "title": "test(synscan): count only write commands in the refused-writes test",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3290",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-07T00:36:34Z",
+      "additions": 59,
+      "deletions": 16,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Test-only change that fixes three SynScan mount tests that failed at random on the automated build machines. One test now counts only the commands it cares about instead of all traffic to the mount, and two others no longer depend on precise timing. The tests still catch the problems they were written to catch.",
+      "category": "tests",
+      "summaryHash": "6dd2bee53c7020223b256033b3dff59b8719d15a"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3288,
+      "title": "Cover the ZWO EFW SetPosition disconnect-race branch deterministically",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3288",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-07T00:36:34Z",
+      "additions": 36,
+      "deletions": 0,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Test-only change that stops a random failure in the automated checks that run before code is merged. One rare situation in the ZWO filter wheel driver, where the device is disconnected in the middle of a move request, was only reached by lucky timing. A small testing hook now lets a new test trigger it reliably. The hook does nothing in normal use.",
+      "category": "tests",
+      "summaryHash": "40c9d3b64f548dba0db14f4137be68611599b064"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3283,
+      "title": "Save device configurations through the catalog form mappings (ISSUE#3177 - 2)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3283",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-07T00:32:57Z",
+      "additions": 199,
+      "deletions": 562,
+      "changedFiles": 13,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The web form for adding or editing a device now builds the saved settings from the shared device catalog, instead of repeating hand-written rules for every vendor. This removes a large amount of duplicated code and lowers the risk of an edit quietly dropping a setting. Editing is also safer: if the form can't find the device's catalog entry, it now shows an error before deleting the saved device rather than after. The authors checked that the saved settings match the old form's output across many inputs, and the form looks the same as before.",
+      "category": "refactor",
+      "summaryHash": "e0149c7a3714da41f7688a6ce457ad623c7b6c8f"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3287,
