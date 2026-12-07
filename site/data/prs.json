@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T17:07:14.256Z",
+  "generatedAt": "2026-12-07T18:06:21.613Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3311,
+      "title": "ci: split WandererAstro rotator-wire and box-wire Mull rows into two shards",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3311",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-07T17:20:18Z",
+      "additions": 27,
+      "deletions": 2,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": null,
+      "category": null,
+      "summaryHash": null
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3303,
