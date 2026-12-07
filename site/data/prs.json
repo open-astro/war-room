@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T13:11:11.543Z",
+  "generatedAt": "2026-12-07T17:07:14.256Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3303,
+      "title": "Add the PrimaLuceLab ECCO2 ObservingConditions driver",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3303",
+      "author": "df1nrr",
+      "base": "main",
+      "mergedAt": "2026-12-07T16:20:54Z",
+      "additions": 3054,
+      "deletions": 26,
+      "changedFiles": 35,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "AlpacaBridge can now read the PrimaLuceLab ECCO2 weather sensor box. Telescope software can see the air temperature, humidity, air pressure and dew point, plus the readings from up to three temperature probes on the telescope tube. The new support only reads the sensors and never sends the module's calibrate or light commands. It also spaces its readings at least 1.5 seconds apart, because the module reports a falsely low temperature when asked too often. The settings page gains an option to set up the module, and the change comes with tests, a write-up of how the module communicates, and a compatibility test report from real hardware.",
+      "category": "feature",
+      "summaryHash": "d4735f80e2d980797392d179dff823e67a3e1a6f"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3310,
