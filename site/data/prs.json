@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T01:18:38.946Z",
+  "generatedAt": "2026-12-07T02:17:44.867Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,60 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3296,
+      "title": "ci(nightly): give the ASan + UBSan job 150 minutes",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3296",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-07T02:15:29Z",
+      "additions": 6,
+      "deletions": 1,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The nightly test run that checks for hidden memory and logic errors now gets 150 minutes instead of 90. The test suite had grown large enough that the run was being cut off before it finished. The most recent one was stopped with about 850 of roughly 9,000 tests still to go, so those tests reported no results. Nothing in the product itself changes.",
+      "category": "ci",
+      "summaryHash": "376f6db61983817ded5453fdfc0aaf00c982b06a"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3291,
+      "title": "Close remaining WandererAstro mutation coverage gaps",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3291",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-07T01:34:06Z",
+      "additions": 818,
+      "deletions": 24,
+      "changedFiles": 12,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This adds tests for the WandererAstro devices: the filter wheel, rotator, cover/calibrator panel and power box. The new tests cover cases the existing ones could miss, such as slow or garbled replies, devices that drop off the connection, and timing edge cases, all using simulated devices instead of real hardware. The weekly deep-testing run now also uses extra safety checks to catch bad memory reads for these devices. It also moves a small shared test helper into a common place. No product behavior changes.",
+      "category": "tests",
+      "summaryHash": "2456344126626647691b3e5d69e8021eb11ac86e"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3289,
+      "title": "Close remaining Gemini mutation coverage gaps",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3289",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-07T01:34:06Z",
+      "additions": 1891,
+      "deletions": 43,
+      "changedFiles": 9,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This adds tests for the Gemini flat panels, focusers and power hubs, filling gaps the existing tests could miss. The new tests cover finding devices when many are plugged in or one is unplugged partway through, leftover or extra replies, startup delays, and clean connect and disconnect. As in the WandererAstro change, the weekly deep-testing run now uses extra safety checks to catch bad memory reads for the Gemini power hub and flat panel, and a small test helper is shared. No product behavior changes.",
+      "category": "tests",
+      "summaryHash": "6860e4841f3faf6ea68e90716251d335c3eb9577"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3286,
