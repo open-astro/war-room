@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T07:13:50.609Z",
+  "generatedAt": "2026-12-07T11:11:09.707Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3307,
+      "title": "WandererAstro: stop probe and Connect reads at their deadline; shard the nightly ASan job",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3307",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-07T10:42:42Z",
+      "additions": 125,
+      "deletions": 17,
+      "changedFiles": 11,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Connecting to WandererAstro devices (the Box power hub, cover, filter wheel and rotator), or scanning ports for them, now always gives up on time when a device keeps sending data but never identifies itself. Before, such a line could keep the connection attempt stuck indefinitely, which caused a nightly test to hang and fail. The fix is backed by new tests for each device type. Separately, the nightly memory-safety test run is now split across three machines so it finishes in well under half the time, at the cost of using three build machines instead of one.",
+      "category": "fix",
+      "summaryHash": "e6493373222a54c5720404f51228ef03ff6fc3a2"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3301,
