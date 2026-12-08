@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T01:06:43.571Z",
+  "generatedAt": "2026-12-08T02:09:37.768Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3336,
+      "title": "Drop the PrimaLuceLab ALTO cover target once the move has finished",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3336",
+      "author": "df1nrr",
+      "base": "main",
+      "mergedAt": "2026-12-08T02:03:51Z",
+      "additions": 49,
+      "deletions": 6,
+      "changedFiles": 3,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes a false error report for the PrimaLuceLab ALTO telescope cover. Before, after the cover finished opening or closing, the server kept remembering where it had last told the cover to go. If the cover was later moved some other way, such as from PrimaLuceLab's own software or by hand, more than two minutes after the last command, the server wrongly reported an error instead of showing the cover as moving. Now the server forgets that goal as soon as its regular status check sees the cover has stopped at the right end, and a new test covers this case; it has not yet been tried on real hardware.",
+      "category": "fix",
+      "summaryHash": "861fd568c0f4e10917d104312d1f45ccd91a539a"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3335,
