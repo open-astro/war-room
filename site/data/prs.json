@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T02:09:37.768Z",
+  "generatedAt": "2026-12-08T03:08:52.070Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,40 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3339,
+      "title": "test(synscan): make the AbortSlew and MoveAxis bound tests wait for the driver's bodies",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3339",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-08T02:39:35Z",
+      "additions": 17,
+      "deletions": 1,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "Test-only fix for two SynScan telescope driver tests that failed at random on the shared build system and were blocking other changes from merging. The tests checked the driver's state before its background work had finished. They now wait for that work to complete first. No driver behavior and no test checks were changed.",
+      "category": "tests",
+      "summaryHash": "6357affe612292542e30a2c292b2312eca092721"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3337,
+      "title": "test(primalucelab): ECCO re-scan case frees no pts number another test can get",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3337",
+      "author": "df1nrr",
+      "base": "main",
+      "mergedAt": "2026-12-08T02:36:18Z",
+      "additions": 15,
+      "deletions": 2,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Test-only fix for a PrimaLuceLab ECCO2 test that failed at random when many tests ran at once. When the test unplugged its simulated device, another test could grab the same freed connection slot, so the driver ended up talking to the wrong test's device and both tests failed. The test now keeps every simulated device alive until it ends and simulates the unplug differently, so the slot is never freed early. No driver code or test checks changed, and the authors note that similar tests for other devices have the same weakness and will be handled separately.",
+      "category": "tests",
+      "summaryHash": "078b1baff7dec5b406798eea4d31f62cc3c530e2"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3336,
