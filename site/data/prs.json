@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T21:53:24.719Z",
+  "generatedAt": "2026-12-08T22:52:30.516Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3352,
+      "title": "Mount drivers: verify the stop a reconnect sends (OnStep, Bisque, Sky-Watcher, iOptron, ZWO AM)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3352",
+      "author": "diegopereiran",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-08T22:41:20Z",
+      "additions": 366,
+      "deletions": 23,
+      "changedFiles": 19,
+      "labels": [],
+      "summary": null,
+      "category": null,
+      "summaryHash": null
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3351,
