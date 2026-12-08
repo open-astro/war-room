@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T12:01:37.669Z",
+  "generatedAt": "2026-12-08T16:57:27.481Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3340,
+      "title": "feat(primalucelab): GIOTTO flat field panel CoverCalibrator driver",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3340",
+      "author": "df1nrr",
+      "base": "main",
+      "mergedAt": "2026-12-08T16:23:36Z",
+      "additions": 2675,
+      "deletions": 45,
+      "changedFiles": 40,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "AlpacaBridge can now control the PrimaLuceLab GIOTTO flat field panel, the light box used to take calibration \"flat\" images. Before this, someone with PrimaLuceLab's ALTO telescope cover could open it through AlpacaBridge but needed separate software to light the panel. Now the whole PrimaLuceLab setup can run from one server. In the web setup page, the existing ALTO section gains a choice between the ALTO cover and the GIOTTO panel, and older saved setups keep working as ALTO. The change also adds tests, compatibility check results from three GIOTTO models, and documentation.",
+      "category": "feature",
+      "summaryHash": "cfc0e39abcb5d4564bb0d54ec3c7bc7e0ceed281"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3347,
