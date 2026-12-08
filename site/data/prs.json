@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T08:05:06.992Z",
+  "generatedAt": "2026-12-08T12:01:37.669Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,26 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3347,
+      "title": "ci: bump anthropics/claude-code-action from 1.0.290 to 1.0.295 in the github-actions group",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3347",
+      "author": "app/dependabot",
+      "base": "main",
+      "mergedAt": "2026-12-08T12:00:24Z",
+      "additions": 1,
+      "deletions": 1,
+      "changedFiles": 1,
+      "labels": [
+        "dependencies",
+        "github_actions",
+        "safe-to-review"
+      ],
+      "summary": "Routine automated update to the tool that runs AI-assisted code reviews on new pull requests, moving it to a slightly newer version (1.0.290 to 1.0.295). The newer releases only pick up newer versions of the underlying Claude tooling, with no listed behavior changes. This is purely internal and does not affect the project or its users.",
+      "category": "ci",
+      "summaryHash": "5193efc1761d0c51e4531b374144f374d2e1e080"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3346,
