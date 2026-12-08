@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T22:52:30.516Z",
+  "generatedAt": "2026-12-08T23:55:46.687Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3356,
+      "title": "test(mull): kill two flaky run 48009800159 survivors, restore three baseline entries",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3356",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-08T23:14:39Z",
+      "additions": 92,
+      "deletions": 0,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "Internal testing work only, with no change to how the drivers behave. The weekly automated check that deliberately breaks the code to see if tests notice had failed on five cases that pass or fail by chance from run to run. This adds two new tests that reliably catch two of them, and records the other three as accepted exceptions so the next full run can pass.",
+      "category": "tests",
+      "summaryHash": "97b507338a45d1af620bf2c5cceb6137334c2f1c"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3354,
+      "title": "Fix QHY Q-Focuser Halt waiting behind the poll (1.24 s, #3244)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3354",
+      "author": "joeytroy",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-08T23:04:02Z",
+      "additions": 323,
+      "deletions": 19,
+      "changedFiles": 7,
+      "labels": [],
+      "summary": "Stopping a QHY Q-Focuser right after connecting took about 1.24 seconds, over the 1-second limit in the standard compatibility test. That matters because a slow stop on a moving focuser is a safety concern. Stop and move commands now jump ahead of the background position and temperature checks, and the driver recovers faster from a garbled message the focuser sends after each temperature reading. In simulated tests the stop now takes about 0.6 seconds. The fix has not yet been rechecked on the real telescope setup, and the related issue stays open until it is.",
+      "category": "fix",
+      "summaryHash": "ca5808bf50f15a5261c51eb0f9b540c7abc533f7"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3352,
@@ -21,9 +53,9 @@
       "deletions": 23,
       "changedFiles": 19,
       "labels": [],
-      "summary": null,
-      "category": null,
-      "summaryHash": null
+      "summary": "When the connection to a mount drops mid-move, the next reconnect sends a stop command. For OnStep, Bisque, Sky-Watcher, iOptron and ZWO AM mounts, the driver now checks that the mount actually stopped. If it did not, the driver sends the stop again and reports an error if the mount still keeps moving. Before, a mount that ignored that stop could appear to be at rest. One visible side effect: a Bisque reconnect now fails if the mount keeps moving after three stop attempts, and this was tested only in simulation, not on real hardware.",
+      "category": "fix",
+      "summaryHash": "3100e49eadc8c772d419d0efab2f53f9ff9ad1a4"
     },
     {
       "repo": "open-astro/AlpacaBridge",
