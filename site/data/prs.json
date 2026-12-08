@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T23:04:18.364Z",
+  "generatedAt": "2026-12-08T00:03:28.021Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,58 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3333,
+      "title": "docs: settle nine Adoption rows whose issue is closed",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3333",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-08T00:02:36Z",
+      "additions": 12,
+      "deletions": 9,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "Updates the project's tracking pages that record which device drivers follow each agreed design rule. Nine entries pointed to issues that had already been closed, so each was rechecked against the actual driver code. Four are now marked fully done: the QHY camera, the OpenWeather weather feed, the ToupTek camera, and the Celestron telescope. The Celestron entry had wrongly claimed a gap that the code does not have. The other five (gphoto and QHY cameras, and iOptron, ZWO and SynScan telescopes) still fall short of a rule, so each now points to a new open issue; no driver code changed.",
+      "category": "docs",
+      "summaryHash": "09d6855e99458df04fed6ae55bc9133efa622775"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3325,
+      "title": "Add PrimaLuceLab ALTO cover motor CoverCalibrator driver",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3325",
+      "author": "df1nrr",
+      "base": "main",
+      "mergedAt": "2026-12-07T23:53:59Z",
+      "additions": 3236,
+      "deletions": 550,
+      "changedFiles": 42,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds support for the PrimaLuceLab ALTO motorized telescope cover, so users can open, close and stop the cover from AlpacaBridge without running a second control program. It is set up from a new section in the web settings page and reports an error if a move stops early or takes longer than two minutes. To make this possible, the communication code that the PrimaLuceLab focuser already used was moved into a shared piece that both devices now use, and the focuser's behavior is meant to stay the same. The change also adds automated tests, documentation, and passing official compatibility test reports from real ALTO units.",
+      "category": "feature",
+      "summaryHash": "8b9d3491a5c11ae72cde6c15a4c8009c7e0bdcbd"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2221,
+      "title": "ci(review): let the fork review job run on fork PRs again",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2221",
+      "author": "diegopereiran",
+      "base": "master",
+      "mergedAt": "2026-12-07T23:32:42Z",
+      "additions": 7,
+      "deletions": 0,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes the automated code review bot so it works again on pull requests from outside contributors. A recent automatic update to the bot changed its default so that it skipped these pull requests, which made their reviews fail. This turns that setting back on, while the existing review label and approved-contributor list still control who gets reviewed. It is an internal change to the project's automation only.",
+      "category": "ci",
+      "summaryHash": "ce3f9783ec85f6c5410c12ec310fd3ba5d2df23a"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3324,
