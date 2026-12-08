@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T00:03:28.021Z",
+  "generatedAt": "2026-12-08T01:06:43.571Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,56 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3335,
+      "title": "fix(primalucelab): an ECCO humidity overshoot near saturation reads 100 %",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3335",
+      "author": "df1nrr",
+      "base": "main",
+      "mergedAt": "2026-12-08T00:57:04Z",
+      "additions": 33,
+      "deletions": 12,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The PrimaLuceLab ECCO2 weather module no longer goes blank on humidity and dew point when the air is nearly saturated. Its humidity sensor can read slightly above 100 % right when dew is forming, and a recent change had treated those readings as errors. Now readings up to 105 % are reported as 100 % (with the dew point equal to the air temperature), while anything higher is still discarded as noise. The fix had been meant for an earlier change but missed it, and it has not yet been tried on real hardware at saturation.",
+      "category": "fix",
+      "summaryHash": "47caac2a716a32600c8226aa277ed213e3509858"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3334,
+      "title": "test(mull): kill or triage the Astroasis, QHY and remotealpaca survivors",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3334",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-08T00:17:15Z",
+      "additions": 89,
+      "deletions": 70,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "Internal testing work only, with no change to how the drivers behave. The weekly automated check that deliberately breaks code to see if tests notice had been failing for the Astroasis, QHY and remotealpaca drivers. This adds two Astroasis tests, turns on stricter build checks for two QHY and remotealpaca test batches, records one case as harmless on the ARM boards the project runs on, and removes seven outdated entries from its list of known exceptions, so the weekly check should pass again.",
+      "category": "tests",
+      "summaryHash": "38d01593da0df4d885cc6494f1f5dfa828dece31"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3327,
+      "title": "test(mull): kill ToupTek and WandererAstro survivors, prune stale baseline entries",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3327",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-08T00:12:19Z",
+      "additions": 270,
+      "deletions": 135,
+      "changedFiles": 7,
+      "labels": [],
+      "summary": "Internal testing work only, with no change to how the drivers behave. It adds tests so the weekly check that deliberately breaks code to see if tests notice now passes for the ToupTek and WandererAstro drivers. The new WandererAstro tests confirm the device search waits between failed reads instead of retrying in a tight loop, a gap the old tests missed. Three ToupTek cases are recorded as harmless or false alarms, and outdated entries are cleaned out of the list of known exceptions.",
+      "category": "tests",
+      "summaryHash": "055898c7626679e268d5afe7192362593e5d5ab1"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3333,
