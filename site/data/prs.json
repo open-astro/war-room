@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T03:08:52.070Z",
+  "generatedAt": "2026-12-08T08:05:06.992Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3346,
+      "title": "ci: fix the Mull run 47952468791 failures (QHY fragment test, gemini flatpanel-wire-1 split, new survivors)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3346",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-08T07:19:46Z",
+      "additions": 90,
+      "deletions": 134,
+      "changedFiles": 7,
+      "labels": [],
+      "summary": "Internal maintenance of the weekly automated test-quality check, with no change to how the software behaves for users. It fixes a timing-sensitive test for the QHY focuser that failed when the build machine was busy, splits one Gemini flat-panel check that kept running past its six-hour time limit into two smaller halves, and updates the list of known, accepted test gaps (five new ones reviewed and accepted, fourteen outdated ones removed). The goal is to get the weekly check passing again so the related tracking issue can be closed.",
+      "category": "ci",
+      "summaryHash": "8beb9d43bfac425ab68626d0756e89f37b18a435"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3339,
