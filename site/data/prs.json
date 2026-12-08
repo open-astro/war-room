@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T16:57:27.481Z",
+  "generatedAt": "2026-12-08T21:53:24.719Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3351,
+      "title": "Add Jackery Explorer 1000 v2 SafetyMonitor and Switch over Bluetooth",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3351",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-08T21:06:29Z",
+      "additions": 11310,
+      "deletions": 24,
+      "changedFiles": 73,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The bridge can now read a Jackery Explorer 1000 v2 portable power station over Bluetooth, with no internet or Jackery account needed. A telescope control program can now get a 'not safe' signal when the battery falls below 20% (it clears again at 25%), so a night's imaging can stop and park the telescope before the power runs out. A second read-only panel shows battery level, power in and out, battery temperature, and hours left to empty or full. The bridge only ever asks the power station for its status and cannot turn outputs on or off. The feature is off by default unless all brands are switched on. The description says it passed the standard compatibility checks on real hardware, but the new instructions file added in this change still says those hardware checks have not been done yet.",
+      "category": "feature",
+      "summaryHash": "214b24f225df608c6d76ea3e4ff0f7669d532ea9"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3340,
