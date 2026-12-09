@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T03:53:04.971Z",
+  "generatedAt": "2026-12-09T04:52:20.721Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,58 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3364,
+      "title": "SynScan: replace the southern-hemisphere SideOfPier TODO with the rig reading",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3364",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-09T04:51:18Z",
+      "additions": 5,
+      "deletions": 1,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "No behavior change: this replaces an old reminder note in the SynScan telescope driver that suggested the mount might report which side of the pier it is on incorrectly in the southern hemisphere. A test at a southern-hemisphere site showed the existing logic is already correct, so the note now cites that reading instead. A changelog entry was added as well.",
+      "category": "docs",
+      "summaryHash": "8b36aa2cde60a73d8ce1bd1445d737a21d5eb176"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3363,
+      "title": "PrimaLuceLab GIOTTO protocol notes: intro names every size",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3363",
+      "author": "df1nrr",
+      "base": "main",
+      "mergedAt": "2026-12-09T04:26:57Z",
+      "additions": 5,
+      "deletions": 2,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Documentation-only update to the notes on how the software talks to PrimaLuceLab GIOTTO flat field panels. The opening paragraph used to mention observations from just the first unit tested, and now says that test results are recorded for every panel size (120, 150, 220, 255 and 320).",
+      "category": "docs",
+      "summaryHash": "ae272fb239f3035d310ea4d209428e5c9137693c"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3362,
+      "title": "Bisque: a MoveAxis cap stop leaves a newer jog on the other axis alone (#3350)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3362",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-09T03:55:23Z",
+      "additions": 69,
+      "deletions": 14,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes a safety bug in the TheSkyX (Bisque) telescope driver around manual jog moves, which are automatically stopped after a time limit. When one axis hit its limit, the stop command halts both axes, and the driver then marked both as stopped. But if someone started a new jog on the other axis just after that stop went out, the telescope kept moving while the software believed it had stopped and would never cut it off. The driver now only marks the other axis as stopped if no newer jog started on it, so that jog stays tracked and is still stopped at its own time limit. This was checked with automated tests only, not on real hardware.",
+      "category": "fix",
+      "summaryHash": "d0022da2f7d5cf775fcd5083a81c8db1424a576e"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3360,
