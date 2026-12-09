@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T22:37:44.164Z",
+  "generatedAt": "2026-12-09T23:36:52.852Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3387,
+      "title": "SynScan telescope: land a GOTO and Park on the handset's status, not the 8 s hold window (#3330)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3387",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-09T22:57:24Z",
+      "additions": 257,
+      "deletions": 33,
+      "changedFiles": 6,
+      "labels": [],
+      "summary": "For SynScan telescope mounts, a GOTO move or a Park now finishes as soon as the hand controller reports the mount has stopped, instead of always waiting out a fixed 8-second window. Before, a slew the mount completed in about 1.5 seconds still showed as moving for 8 seconds, and small guiding corrections sent during that time were refused. As a safety measure, a 'stopped' reading that arrives before the hand controller has ever confirmed the move still doesn't count until 8 seconds have passed (2 seconds for a follow-up correction move), and a lost or garbled reply no longer counts as a confirmation. That safeguard stays in place until a test on real hardware shows how quickly the controller reports a move; the change also adds tests and marks SynScan as fully following the team's agreed rule for this.",
+      "category": "fix",
+      "summaryHash": "d9ac1f371ebdefa1c6bb6b8c941936d1e9b68a29"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3384,
