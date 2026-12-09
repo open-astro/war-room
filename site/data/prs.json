@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T21:38:49.740Z",
+  "generatedAt": "2026-12-09T22:37:44.164Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,40 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3384,
+      "title": "Add an SVBONY SV241 Pro power-box Switch driver",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3384",
+      "author": "df1nrr",
+      "base": "main",
+      "mergedAt": "2026-12-09T22:34:07Z",
+      "additions": 5098,
+      "deletions": 13,
+      "changedFiles": 45,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "AlpacaBridge can now control the SVBONY SV241 Pro power box directly from the Pi, so users no longer need SVBONY's Windows software running alongside. Users can switch the box's power outputs on and off, set its adjustable output voltage and its dew heater levels, and read its input voltage, power, temperature, humidity and dew point; a new section in the web settings page lets them pick the box. A key point is that connecting or reconnecting no longer restarts the box (a restart would reset every output and could switch the user's equipment off). Every change is checked against what the box reports back. The change also includes tests against a simulated box, a compatibility test report, and protocol documentation.",
+      "category": "feature",
+      "summaryHash": "aa4791fab8df5490f4266eee3534f916378267a7"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3383,
+      "title": "SynScan and Celestron NexStar: Park with no SetPark goes to a default home position",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3383",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-09T22:04:35Z",
+      "additions": 404,
+      "deletions": 13,
+      "changedFiles": 10,
+      "labels": [],
+      "summary": "For SynScan and Celestron NexStar hand-controller mounts, Park now goes to a sensible home position when the user has never set a park position. Before, the mount parked wherever it happened to be the first time Park was used and kept returning there until the server restarted. The new home is level and pointing at azimuth 0 on an Alt-Az mount, or pointing at the visible celestial pole with the counterweights down on an equatorial mount, matching the Sky-Watcher direct driver. A park position the user sets still takes priority, and if the mount's location is unknown it falls back to parking where it is and logs a warning.",
+      "category": "fix",
+      "summaryHash": "3ef3b4a23842589e7d436002fc4bdfd1305fb5cc"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3374,
