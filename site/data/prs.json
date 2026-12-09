@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T05:51:31.010Z",
+  "generatedAt": "2026-12-09T07:49:35.063Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3368,
+      "title": "PrimaLuceLab GIOTTO protocol notes: first rig section names its size",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3368",
+      "author": "df1nrr",
+      "base": "main",
+      "mergedAt": "2026-12-09T07:41:48Z",
+      "additions": 4,
+      "deletions": 1,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "A small documentation fix to the notes on the PrimaLuceLab GIOTTO flat field panel. One test-session section did not say which panel size was tested, while every other section did. Its heading now says it was the GIOTTO 150, which was confirmed by the serial number the same unit reported the next day. A changelog entry was also added, and nothing else changed.",
+      "category": "docs",
+      "summaryHash": "021155d5736d830d89308634e93f34343df32324"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3366,
