@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T04:52:20.721Z",
+  "generatedAt": "2026-12-09T05:51:31.010Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3366,
+      "title": "Step the SynScan AbortSlew stop check only while it is parked (#3357)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3366",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-09T05:03:05Z",
+      "additions": 64,
+      "deletions": 27,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "This fixes a group of automated tests for the SynScan telescope driver that sometimes failed at random when the test machine was busy, including a failure seen on another pull request's checks. The tests were moving a simulated clock forward before the part being checked had actually started, so they now wait for that part to be ready before each step. Only tests changed; the telescope software itself is untouched, and the tests still check the same things.",
+      "category": "tests",
+      "summaryHash": "5b9494de9b835bbf7bd31509cbadaeab7d6b9191"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3365,
+      "title": "Merge stable/6.0 into main",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3365",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-09T04:55:22Z",
+      "additions": 2942,
+      "deletions": 2450,
+      "changedFiles": 28,
+      "labels": [],
+      "summary": "This brings recent fixes from the 6.0 stable line into the main development line, most importantly a mount safety fix. Previously, after a lost connection, reconnecting sent the mount a stop command but never checked that it actually stopped, so a mount that kept moving could be reported as stopped. Now six mount drivers (ZWO, iOptron, OnStep, Bisque, Sky-Watcher and Celestron) confirm the stop, send it again if needed, and keep reporting the mount as moving until it is confirmed. Because main's code differs from the stable line, the fix had to be rewritten here; for Bisque this means an ignored stop now shows up as a movement error instead of failing the connection. The merge also brings in updated compatibility test reports for two power hubs and a refreshed supported-drivers list.",
+      "category": "fix",
+      "summaryHash": "ec2a2e6ff9d8a1deed54945b70ae46a52e84932b"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3364,
