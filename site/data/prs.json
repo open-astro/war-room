@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T10:47:09.103Z",
+  "generatedAt": "2026-12-09T20:39:07.783Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3381,
+      "title": "Celestron NexStar: take SiderealTime from the UTCDate source",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3381",
+      "author": "diegopereiran",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-09T20:16:49Z",
+      "additions": 37,
+      "deletions": 3,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "For Celestron NexStar telescopes, the star-based time the server reports (sidereal time), and its decisions about which side of the mount the telescope will end up on, now use the same clock as the mount's reported date and time. Previously they used the computer's own clock, so if someone set the mount's time differently, the numbers could disagree by about an hour in testing. This matches what the telescope standard requires and what the hand controller itself uses, and the code matches the description. It adds one automated test but has not been tried on real hardware.",
+      "category": "fix",
+      "summaryHash": "ba0276a3f2114efa7dbdfecc95b61cc4c22cd14d"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3372,
