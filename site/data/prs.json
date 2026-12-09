@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T20:39:07.783Z",
+  "generatedAt": "2026-12-09T21:38:49.740Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3374,
+      "title": "iOptron telescope: land a GOTO and Park on the mount's status, not on the 5 s hold window",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3374",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-09T21:38:25Z",
+      "additions": 127,
+      "deletions": 16,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "With iOptron mounts, a GOTO, Park or Find Home now counts as finished as soon as the mount reports it has stopped moving, instead of always waiting out a fixed 5-second safety window. A short move no longer shows as still slewing for several extra seconds, and a guiding nudge sent right after the move is no longer rejected. One safeguard stays: if the mount says it is stopped before it has ever reported moving, the driver still waits out the window, and that last piece is waiting on a test with a real mount. The main code change was not shown in full, but the visible notes and new tests match the description.",
+      "category": "fix",
+      "summaryHash": "53ca24c0f2e01fd458520d2e331114af0cb872d3"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3376,
+      "title": "iGuider camera: run the exposure in a util::CaptureSession (#2720)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3376",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-09T20:54:43Z",
+      "additions": 146,
+      "deletions": 136,
+      "changedFiles": 6,
+      "labels": [],
+      "summary": "The iOptron iGuider guide camera now takes exposures using the same shared exposure-handling code as the project's other cameras, instead of its own separate copy. Users should see the same behavior as before, though one error message for an exposure that times out may read slightly differently. The point is to keep the cameras consistent and easier to maintain. It passed the existing automated tests but has not yet been tried on a real iGuider camera.",
+      "category": "refactor",
+      "summaryHash": "9e582f581ee425cd0c1053006b4e9789435a25b1"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3381,
