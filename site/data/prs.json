@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T07:49:35.063Z",
+  "generatedAt": "2026-12-09T10:47:09.103Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,56 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3372,
+      "title": "Report branch coverage and ratchet missed branches per file",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3372",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-09T09:55:21Z",
+      "additions": 182,
+      "deletions": 29,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "The automated checks that run on every change now also measure how many decision points in the code are tested, not just how many lines, so it shows up when a change stops testing a decision such as an error or timeout path. The count leaves out automatically generated error-handling paths that would otherwise blur the numbers, and the coverage summary now shows these figures next to the line figures. For now, files whose untested decision points grew are only listed as warnings and do not block a change, because the numbers still vary slightly between runs of the same code.",
+      "category": "ci",
+      "summaryHash": "b549d98fead7ec96767635964caecb01ede0df8b"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3370,
+      "title": "PrimaLuceLab GIOTTO: run the fake ConformU row",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3370",
+      "author": "df1nrr",
+      "base": "main",
+      "mergedAt": "2026-12-09T09:55:21Z",
+      "additions": 112,
+      "deletions": 3,
+      "changedFiles": 5,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The PrimaLuceLab GIOTTO flat panel is now included in the automated standard compliance test that runs against simulated devices, with its passing results recorded. Any future change to the PrimaLuceLab driver or its simulated device will rerun this test automatically, catching problems between hardware test sessions. The other PrimaLuceLab devices are not yet part of this automated test. There is no change to the software users run.",
+      "category": "ci",
+      "summaryHash": "2b47780a88590c25619bc12683a817644ace2b21"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3369,
+      "title": "Test fakes: make PtyPair::sever() safe against the fake's reader thread",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3369",
+      "author": "diegopereiran",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-09T09:49:24Z",
+      "additions": 94,
+      "deletions": 5,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "Fixes a timing problem in the testing tools that simulate unplugging a device's cable. The simulated unplug could clash with the simulated device still sending data, and a late reply could end up in an unrelated file. The unplug now safely redirects the connection to nowhere instead of closing it outright, and a new stress test guards against the problem coming back. This affects test code only, not the driver software users run.",
+      "category": "tests",
+      "summaryHash": "06647b10a1bd777a28e2eddbe9ffe94c37c99b47"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3368,
