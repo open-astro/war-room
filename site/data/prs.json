@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T23:55:46.687Z",
+  "generatedAt": "2026-12-09T00:53:41.372Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3353,
+      "title": "Add the weekly SynScan Mull rows, with faster fakes and a clean baseline (#3274)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3353",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-09T00:42:46Z",
+      "additions": 1147,
+      "deletions": 697,
+      "changedFiles": 19,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The weekly automated check that measures how well the tests protect the SynScan telescope driver (from the mount maker Sky-Watcher's hand controllers) now covers SynScan too, split into ten jobs. Before this, the SynScan tests ran too slowly for that check to fit in its time limit. Simulated hand controllers in the tests now answer clock and location questions right away instead of letting each connection wait out a timeout, which makes the SynScan tests about 2.4 times faster. The PR also adds new SynScan tests that catch weaknesses the check found, fixes a few tests that failed at random when many copies ran at once, and records the remaining known gaps with a reason for each. The driver itself is unchanged, so this is internal testing work with no effect on users.",
+      "category": "tests",
+      "summaryHash": "e89907bc916a3dfa3d18d66f1d4d1374cc86b8d5"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3356,
