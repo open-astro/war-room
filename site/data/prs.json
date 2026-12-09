@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T00:59:37.237Z",
+  "generatedAt": "2026-12-09T01:58:50.183Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3361,
+      "title": "Validate QHY Q-Focuser on ConformU 4.6.0-rc.1 after the Halt fix (#3244)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3361",
+      "author": "joeytroy",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-09T01:55:04Z",
+      "additions": 90,
+      "deletions": 97,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "The QHY Q-Focuser was retested on real hardware with the official release of the ASCOM compliance checker (ConformU), after an earlier fix that made its stop command fast. It now passes with no errors or timing problems: stopping takes about 0.008 seconds instead of 1.24 seconds, well under the 1-second limit. This PR only swaps in the new test report and updates the docs and changelog; no driver code changes. The official release skips two checks the older pre-release build ran (a full range sweep and stopping during a move), so the notes keep those earlier passing results.",
+      "category": "docs",
+      "summaryHash": "957ad26d1e8c1bd958911ab76e84ed993a85a491"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3358,
@@ -23,9 +39,9 @@
       "labels": [
         "safe-to-review"
       ],
-      "summary": null,
-      "category": null,
-      "summaryHash": null
+      "summary": "Two small reliability fixes for the PrimaLuceLab GIOTTO flat-field light panel. If the panel's first reply about whether it is fading the light got lost on the line, the driver used to wrongly decide the panel never reports fades, until the next reconnect. Now it simply asks again on the next check. Also, a turn-on or turn-off command that was in progress when someone disconnected can no longer write stale state afterward. Neither problem had been seen on real hardware, and the disconnect fix has no automated test, but the lost-reply fix does.",
+      "category": "fix",
+      "summaryHash": "6cc27838d77336c31fe5b8524e629522b7690411"
     },
     {
       "repo": "open-astro/AlpacaBridge",
