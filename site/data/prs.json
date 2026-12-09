@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T02:54:04.170Z",
+  "generatedAt": "2026-12-09T03:53:04.971Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3360,
+      "title": "PrimaLuceLab GIOTTO: give up on a LIGHT_STATUS that never answers after three frames",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3360",
+      "author": "df1nrr",
+      "base": "main",
+      "mergedAt": "2026-12-09T02:58:34Z",
+      "additions": 66,
+      "deletions": 12,
+      "changedFiles": 6,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "For the PrimaLuceLab GIOTTO flat-field light panel, the server now stops asking a unit for its \"is the light still fading\" status if the unit fails to answer three times in a row right after connecting. Before this, a panel that never answered that question was asked again every half second, costing about 1.4 seconds of waiting each time and potentially delaying commands to turn the light on or off. A single lost reply is still forgiven and asked again; a panel that gives up this way simply won't report fades until the next reconnect. The code matches the description; it was tested with a simulated panel only, since all real panels on hand do answer the question.",
+      "category": "fix",
+      "summaryHash": "685de525f5a1beafdf0c83946812e7b6b3116477"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3359,
