@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T01:58:50.183Z",
+  "generatedAt": "2026-12-09T02:54:04.170Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,60 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3359,
+      "title": "PrimaLuceLab GIOTTO: ConformU runs for the 220 and 320",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3359",
+      "author": "df1nrr",
+      "base": "main",
+      "mergedAt": "2026-12-09T02:19:07Z",
+      "additions": 233,
+      "deletions": 5,
+      "changedFiles": 6,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The GIOTTO 220 and GIOTTO 320 flat field panels from PrimaLuceLab have now passed the official ASCOM conformance checks on real hardware, with no errors or warnings. That means all five GIOTTO sizes are confirmed to work, not just assumed to. The supported-devices list and the device-count on the project's front page (now 113) were updated to match. No program code changed; this adds the test reports and updates the documentation.",
+      "category": "docs",
+      "summaryHash": "9255cbfa373a38c6359a1d286f70842233b21e4c"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3343,
+      "title": "Telescope drivers: NexStar, iOptron, SynScan, Sky-Watcher and ZWO on the shared MoveAxis cap (ISSUE#3304 - 2)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3343",
+      "author": "pauleyj",
+      "base": "refactor/issue-3304-move-axis-cap",
+      "mergedAt": "2026-12-09T02:14:28Z",
+      "additions": 665,
+      "deletions": 594,
+      "changedFiles": 23,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Five more telescope mount drivers (Celestron NexStar, iOptron, SynScan, Sky-Watcher and ZWO) now use the shared safety timer that automatically stops a manual axis movement if it runs too long. Previously each driver had its own copy. The shared timer also gained a way to stop a move early, so iOptron's existing check that halts the mount before it dips below its altitude limit fits in. Users mainly see one consistent wording for these stop messages across all mounts. This completes the cleanup begun in the companion change and was checked with simulated mounts only.",
+      "category": "refactor",
+      "summaryHash": "6ae8aab31c38cb4967700337ded282eb8eb80c61"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3342,
+      "title": "Telescope drivers: shared MoveAxis cap module, Bisque and OnStep (ISSUE#3304 - 1)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3342",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-09T02:14:28Z",
+      "additions": 593,
+      "deletions": 345,
+      "changedFiles": 13,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This adds one shared safety timer that stops a telescope's manual axis movement if it runs past its time limit, and moves the Bisque and OnStep mount drivers onto it. Until now seven telescope drivers each had their own copy of this logic, so every fix had to be made seven times and the copies drifted apart. Behavior is meant to stay the same, but the messages for a failed stop or a timer that could not start now use one wording across both drivers. It is the first of two parts, and it was checked with simulated mounts only, not real hardware.",
+      "category": "refactor",
+      "summaryHash": "bc16c24eac04e8338127505ec7cff78c6d841ab2"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3361,
