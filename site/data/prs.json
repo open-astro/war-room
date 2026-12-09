@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T00:53:41.372Z",
+  "generatedAt": "2026-12-09T00:59:37.237Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3358,
+      "title": "PrimaLuceLab GIOTTO: keep the fade report through a lost reply; no state write after Disconnect",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3358",
+      "author": "df1nrr",
+      "base": "main",
+      "mergedAt": "2026-12-09T00:58:00Z",
+      "additions": 68,
+      "deletions": 8,
+      "changedFiles": 9,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": null,
+      "category": null,
+      "summaryHash": null
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3353,
