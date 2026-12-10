@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T20:05:31.611Z",
+  "generatedAt": "2026-12-10T20:19:43.617Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -16,6 +16,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3514,
+      "title": "ToupTek AFW filter wheel: report a move that never lands",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3514",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-10T20:05:13Z",
+      "additions": 197,
+      "deletions": 2,
+      "changedFiles": 6,
+      "labels": [],
+      "summary": "The ToupTek filter wheel can sometimes accept a move right after being reconnected and then never actually finish it, leaving imaging software waiting forever with no error. Now, if a move hasn't finished after 15 seconds, the driver reports a clear error telling the user to disconnect and reconnect the wheel, then move it again (the slowest normal move seen in testing took about 5 seconds). This doesn't prevent the underlying hang or recover the wheel automatically, so the related issue stays open, and the change was checked with simulated tests only, not on real hardware. The main driver code change wasn't visible in the trimmed diff; the visible parts (simulated wheel, tests, and notes) match the description.",
+      "category": "fix",
+      "summaryHash": "4a7161136a99c8c4b6d60cc94ad468678ec0ba60"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3519,
