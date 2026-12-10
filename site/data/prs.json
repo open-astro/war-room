@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T13:25:11.922Z",
+  "generatedAt": "2026-12-10T15:23:34.506Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3501,
+      "title": "test(skywatcher): reach the settle deadline exit on every run",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3501",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-10T14:24:20Z",
+      "additions": 20,
+      "deletions": 0,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "This is a test-only change for the SkyWatcher mount driver. It makes sure one specific safety exit in the code that clears leftover data from the serial connection gets exercised on every test run, instead of only when timing happened to line up. Before this, the team's coverage check sometimes failed at random, even on unrelated changes. The test now deliberately waits a bit longer than the 200 ms clearing window, which adds about a quarter second to the tests and does not change how the driver behaves.",
+      "category": "tests",
+      "summaryHash": "8134410d78a7488ba12453015093ba5a0ceb8a80"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3498,
