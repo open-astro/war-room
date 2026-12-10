@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T15:23:34.506Z",
+  "generatedAt": "2026-12-10T19:44:02.500Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3511,
+      "title": "QHY camera and integrated wheel: a pulled camera is a lost link (decision 0009, #3254)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3511",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-10T19:39:04Z",
+      "additions": 825,
+      "deletions": 156,
+      "changedFiles": 16,
+      "labels": [],
+      "summary": "When a QHY camera is unplugged, AlpacaBridge now reports it as disconnected instead of acting as if it were still there, and connecting again restores it cleanly. The camera's built-in filter wheel gets the same treatment, but only notices a pulled cable the next time it is asked to move, because it is not checked while sitting idle. This matters because a simple cable pull often returns only a generic error, so the server now double-checks whether the camera still appears in the list of attached devices. The change is tested only in simulation and has not yet been tried with a real cable pull.",
+      "category": "fix",
+      "summaryHash": "70175819d398f31dc37f224d8ce7a87915a72cba"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3500,
+      "title": "Release 6.0.1",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3500",
+      "author": "diegopereiran",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-10T19:37:27Z",
+      "additions": 36,
+      "deletions": 21,
+      "changedFiles": 11,
+      "labels": [],
+      "summary": "This publishes version 6.0.1, a small bug-fix release for people on 6.0 that bundles six fixes already made. Cooled cameras no longer show the sensor temperature as the outside temperature, an unplugged Wanderer rotator or filter wheel now shows as disconnected, a stuck Wanderer cover reports an error instead of moving forever, ZWO mounts keep tracking after both axes are nudged, and two ToupTek and Altair camera errors are now reported properly. The change itself only updates version numbers, dates and release notes, with no code changes. One item users should know about: some ZWO, SVBONY, ToupTek and Altair cameras no longer offer a heat-sink temperature reading at all.",
+      "category": "chore",
+      "summaryHash": "e48d1a339221e700115551d2e68456d1cc4edd4f"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3501,
