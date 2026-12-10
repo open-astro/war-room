@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T10:27:57.085Z",
+  "generatedAt": "2026-12-10T11:26:49.839Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3436,
+      "title": "test(wandererastro): stream the Wanderer box overflow run only after the probe's flush",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3436",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-10T10:32:17Z",
+      "additions": 53,
+      "deletions": 5,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": null,
+      "category": null,
+      "summaryHash": null
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3442,
