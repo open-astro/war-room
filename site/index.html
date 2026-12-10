@@ -30,6 +30,7 @@
     --series-13: #8c8c14;
     --series-14: #a3195b;
     --series-15: #127a6e;
+    --series-16: #7b3fc4;
     --grid: #e6e5e0;
     --shadow: 0 1px 2px rgba(0,0,0,.05);
   }
@@ -41,7 +42,7 @@
       --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #c98500;
       --series-5: #d55181; --series-6: #008300; --series-7: #9085e9; --series-8: #e66767;
       --series-9: #26b5d1; --series-10: #b07a48; --series-11: #d160d1; --series-12: #8aa0b8;
-      --series-13: #b0b030; --series-14: #e0508f; --series-15: #35a899;
+      --series-13: #b0b030; --series-14: #e0508f; --series-15: #35a899; --series-16: #b88cf0;
       --grid: #2b2b29; --shadow: none;
     }
   }
@@ -52,7 +53,7 @@
     --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #c98500;
     --series-5: #d55181; --series-6: #008300; --series-7: #9085e9; --series-8: #e66767;
       --series-9: #26b5d1; --series-10: #b07a48; --series-11: #d160d1; --series-12: #8aa0b8;
-      --series-13: #b0b030; --series-14: #e0508f; --series-15: #35a899;
+      --series-13: #b0b030; --series-14: #e0508f; --series-15: #35a899; --series-16: #b88cf0;
     --grid: #2b2b29; --shadow: none;
   }
 
@@ -231,6 +232,7 @@
     "open-astro/openastro-orangepi6plus": 13,
     "open-astro/openastro-raspberrypi": 14,
     "open-astro/rk-flashtool": 15,
+    "open-astro/openastro-imate": 16,
   };
   const repoColor = (r) => (REPO_SERIES[r] ? `var(--series-${REPO_SERIES[r]})` : "var(--text-3)");
   const shortRepo = (r) => r.split("/")[1];
@@ -242,6 +244,7 @@
 
   // Repo chips: one row for software, one for devices (board images and the flash tool). Anything not listed as a device goes under software.
   const DEVICES = new Set([
+    "open-astro/openastro-imate",
     "open-astro/openastro-orangepi4pro",
     "open-astro/openastro-orangepi6plus",
     "open-astro/openastro-raspberrypi",
