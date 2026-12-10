@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T21:22:26.086Z",
+  "generatedAt": "2026-12-10T22:17:59.462Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,70 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3504,
+      "title": "ToupTek and Altair cameras: a pulled camera is a lost link (#3254)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3504",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-10T22:11:32Z",
+      "additions": 367,
+      "deletions": 39,
+      "changedFiles": 11,
+      "labels": [],
+      "summary": "ToupTek and Altair cameras now notice when they are unplugged or lose their USB connection, instead of claiming to be connected until something fails. The software reports the camera as disconnected, says why, stops any exposure that was running, and lets the user reconnect cleanly. This brings these cameras in line with the project's shared rule for lost connections. The notes in the change say it has only been checked with simulated cameras, not with a real cable pull.",
+      "category": "fix",
+      "summaryHash": "3607372e8d3f6c6afa0a56b92f763c44022ef860"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3520,
+      "title": "Compile test_routing at -O1 in Release so the nightly fits its bound",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3520",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-10T21:59:11Z",
+      "additions": 12,
+      "deletions": 2,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "Internal build fix: the nightly build was being cancelled for running too long, so no nightly installer was published. The slowdown came from building one very large test file. That file is now built with lighter optimization, while the actual software it tests and the published package are unchanged. The speedup was measured on a different type of machine than the one the nightly uses, so whether the nightly now finishes in time will only be known after the next run.",
+      "category": "ci",
+      "summaryHash": "3cebf2a41f5f340b45f44567075aa621d4dfdc9c"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3513,
+      "title": "iOptron mount: a GOTO deadline follows a slewing speed lowered on the hand controller",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3513",
+      "author": "joeytroy",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-10T21:50:34Z",
+      "additions": 190,
+      "deletions": 20,
+      "changedFiles": 6,
+      "labels": [],
+      "summary": "iOptron mounts no longer cut a slew short when the user lowers the slewing speed on the hand controller while connected. Before, the software checked the speed only when it first connected, so a slower slew could hit its time limit and be stopped before reaching the target. Now the speed is checked again before every slew and the time limit is adjusted to match, with the existing 5-minute cap still applying if the speed cannot be read. This was tested against a simulated mount only, not real hardware.",
+      "category": "fix",
+      "summaryHash": "e561079b659346642a6f713e4f8c504a3d04c674"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3505,
+      "title": "SDK drivers: ZWO camera, SVBONY camera, QHY integrated filter wheel and ZWO dew heater switch on util::LostLinkLatch (part 2 of #3308)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3505",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-10T21:28:27Z",
+      "additions": 179,
+      "deletions": 506,
+      "changedFiles": 13,
+      "labels": [],
+      "summary": "Mostly an internal cleanup: four drivers (ZWO camera, SVBONY camera, QHY built-in filter wheel and ZWO dew heater) now use one shared, already-tested piece of code to track a lost connection, instead of each tracking it separately. One change users can see: when the QHY built-in filter wheel loses its connection, its error message now says why, instead of a generic \"not connected\". Ten duplicate tests were removed because the shared code's own tests now cover them.",
+      "category": "refactor",
+      "summaryHash": "fe96024eeed2558ddc78668111dcf9278d79aba4"
+    },
     {
       "repo": "open-astro/rk-flashtool",
       "number": 10,
