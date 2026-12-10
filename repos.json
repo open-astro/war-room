@@ -4,7 +4,14 @@
     "open-astro/astap",
     "open-astro/openastro-ara",
     "open-astro/openastro-guider",
+    "open-astro/openastro-orangepi4pro",
+    "open-astro/openastro-orangepi6plus",
     "open-astro/openastro-phd2",
-    "open-astro/phdlogview"
+    "open-astro/openastro-raspberrypi",
+    "open-astro/openastro-touptek-stellavita",
+    "open-astro/openastro-zwo-asiar-plus-cm4",
+    "open-astro/openastro-zwo-asiar-pro",
+    "open-astro/phdlogview",
+    "open-astro/rk-flashtool"
   ]
 }

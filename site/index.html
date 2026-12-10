@@ -23,6 +23,13 @@
     --series-6: #008300;
     --series-7: #4a3aa7;
     --series-8: #e34948;
+    --series-9: #0b9fbd;
+    --series-10: #8f5a2a;
+    --series-11: #b832b8;
+    --series-12: #5d7590;
+    --series-13: #8c8c14;
+    --series-14: #a3195b;
+    --series-15: #127a6e;
     --grid: #e6e5e0;
     --shadow: 0 1px 2px rgba(0,0,0,.05);
   }
@@ -33,6 +40,8 @@
       --text: #ffffff; --text-2: #c3c2b7; --text-3: #8f8e87; --accent: #3987e5;
       --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #c98500;
       --series-5: #d55181; --series-6: #008300; --series-7: #9085e9; --series-8: #e66767;
+      --series-9: #26b5d1; --series-10: #b07a48; --series-11: #d160d1; --series-12: #8aa0b8;
+      --series-13: #b0b030; --series-14: #e0508f; --series-15: #35a899;
       --grid: #2b2b29; --shadow: none;
     }
   }
@@ -42,6 +51,8 @@
     --text: #ffffff; --text-2: #c3c2b7; --text-3: #8f8e87; --accent: #3987e5;
     --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #c98500;
     --series-5: #d55181; --series-6: #008300; --series-7: #9085e9; --series-8: #e66767;
+      --series-9: #26b5d1; --series-10: #b07a48; --series-11: #d160d1; --series-12: #8aa0b8;
+      --series-13: #b0b030; --series-14: #e0508f; --series-15: #35a899;
     --grid: #2b2b29; --shadow: none;
   }
 
@@ -67,8 +78,9 @@
 
   .filters { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
   .filters .row { display: flex; gap: 8px; align-items: center; }
-  .filters .repos { flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: thin; }
+  .filters .repos { flex-wrap: wrap; gap: 6px; }
   .filters .repos .chip { flex: none; white-space: nowrap; }
+  .filters .card { margin-bottom: 0; }
   .filters .controls { flex-wrap: wrap; }
   .filters select, .filters input[type=search] {
     border: 1px solid var(--border); background: var(--surface); color: var(--text);
@@ -141,7 +153,14 @@
   </header>
 
   <div class="filters">
-    <div class="row repos" id="repoChips"></div>
+    <div class="card">
+      <h2>Software</h2>
+      <div class="row repos" id="softwareChips"></div>
+    </div>
+    <div class="card">
+      <h2>Devices</h2>
+      <div class="row repos" id="deviceChips"></div>
+    </div>
     <div class="row controls">
       <select id="range">
         <option value="7">Last 7 days</option>
@@ -205,6 +224,13 @@
     "open-astro/openastro-phd2": 4,
     "open-astro/phdlogview": 5,
     "open-astro/astap": 7,
+    "open-astro/openastro-touptek-stellavita": 9,
+    "open-astro/openastro-orangepi4pro": 10,
+    "open-astro/openastro-zwo-asiar-plus-cm4": 11,
+    "open-astro/openastro-zwo-asiar-pro": 12,
+    "open-astro/openastro-orangepi6plus": 13,
+    "open-astro/openastro-raspberrypi": 14,
+    "open-astro/rk-flashtool": 15,
   };
   const repoColor = (r) => (REPO_SERIES[r] ? `var(--series-${REPO_SERIES[r]})` : "var(--text-3)");
   const shortRepo = (r) => r.split("/")[1];
@@ -214,9 +240,18 @@
     ? `Updated ${new Date(data.generatedAt).toLocaleString()} · ${data.prs.length.toLocaleString()} merged PRs`
     : "";
 
-  // Repo chips
-  const chips = $("#repoChips");
+  // Repo chips: one row for software, one for devices (board images and the flash tool). Anything not listed as a device goes under software.
+  const DEVICES = new Set([
+    "open-astro/openastro-orangepi4pro",
+    "open-astro/openastro-orangepi6plus",
+    "open-astro/openastro-raspberrypi",
+    "open-astro/openastro-touptek-stellavita",
+    "open-astro/openastro-zwo-asiar-plus-cm4",
+    "open-astro/openastro-zwo-asiar-pro",
+    "open-astro/rk-flashtool",
+  ]);
   for (const r of repos) {
+    const chips = $(DEVICES.has(r) ? "#deviceChips" : "#softwareChips");
     const b = document.createElement("button");
     b.className = "chip"; b.style.setProperty("--c", repoColor(r));
     b.setAttribute("aria-pressed", "true");
