@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T03:33:36.105Z",
+  "generatedAt": "2026-12-10T04:10:33.910Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3422,
+      "title": "Order the iOptron stale-worker case's reject and accept writes",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3422",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-10T03:40:02Z",
+      "additions": 17,
+      "deletions": 3,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "Fixes an automated test for iOptron telescope mounts that failed now and then, including three times in automated checks on the same day on the main line and the 6.0 release line. The problem was in the test itself, not the telescope driver: two steps in the test could happen in the wrong order, so a newer slew command was wrongly refused. The test now forces those steps to happen in the right order, and it still catches the bug it was written to catch. This is a test-only change with no effect on how the software behaves for users, and the code matches what the description says.",
+      "category": "tests",
+      "summaryHash": "689bd7970d4a6c1af441750359907f533a78466b"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3408,
