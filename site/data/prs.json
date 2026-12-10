@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T07:30:11.193Z",
+  "generatedAt": "2026-12-10T08:29:24.749Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3434,
+      "title": "test: run the Player One wheel handle check and the Wanderer probe overflow every run",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3434",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-10T08:07:45Z",
+      "additions": 49,
+      "deletions": 3,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "Internal test-only change that makes the project's code-coverage check less flaky. Two rarely reached spots, one in the Player One filter wheel and one in the Wanderer box connection logic, were previously only exercised when test timing happened to line up, which could fail unrelated pull requests. New tests now reach them reliably, though the author notes the Wanderer case still misses occasionally. The only change outside tests is a hook that does nothing in normal use, so users should see no difference.",
+      "category": "tests",
+      "summaryHash": "eecbbf3c50f2b2b5e447153976a20c5e276a6cad"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3432,
