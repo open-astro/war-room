@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T04:10:33.910Z",
+  "generatedAt": "2026-12-10T04:32:41.828Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3421,
+      "title": "Refuse a ToupTek set point the TEC's int cannot hold (#3379)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3421",
+      "author": "diegopereiran",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-10T04:28:07Z",
+      "additions": 38,
+      "deletions": 1,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "ToupTek cameras (and Altair cameras, which share the same code) now reject a cooling target temperature that is absurdly large or not a real number, instead of quietly turning it into some other target. Before this fix, a wildly out-of-range value could wrap around to a target of 0.4 °C or become 0 °C, and the camera would accept it without complaint. Now a bad value is refused with a clear error and the cooler keeps its previous target, even if the camera is not connected. The code matches the description, and a test was added to cover it.",
+      "category": "fix",
+      "summaryHash": "a5385e276376ea99c7b53d0cec995239b9c5923d"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3423,
+      "title": "Recommend a USB Bluetooth adapter for the Jackery in the field",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3423",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-10T04:12:17Z",
+      "additions": 10,
+      "deletions": 1,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "Documentation only: the setup notes for the Jackery power station now recommend a plug-in USB Bluetooth adapter when using the StellaVita outdoors. In a field test, the StellaVita's built-in Bluetooth, which also runs its Wi-Fi hotspot, could not hear a Jackery one foot away, while a laptop right next to it could. The docs also advise checking with a second device, such as a laptop or a phone app, before concluding the power station is not broadcasting. The USB adapter fix has not been tried in the field yet.",
+      "category": "docs",
+      "summaryHash": "d86509f46de2bdfed4e29209789762b6f1d10d25"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3422,
