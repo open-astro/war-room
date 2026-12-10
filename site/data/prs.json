@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T05:31:53.380Z",
+  "generatedAt": "2026-12-10T07:30:11.193Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3432,
+      "title": "docs(changelog): drop four fragment bullets already released in 6.0.0",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3432",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-10T06:51:53Z",
+      "additions": 0,
+      "deletions": 7,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "Removes four entries from the notes being collected for the upcoming 7.0.0 release, because those changes already shipped and were announced in 6.0.0. Without this, the 7.0.0 release notes would have listed them a second time. Two of the removed entries were about ZWO and QHY cameras handling zero-length exposures, and two were about test fixes. No code or behavior changes.",
+      "category": "docs",
+      "summaryHash": "183f33ef5b0cb8afc177eba9022c84a0e8720fbd"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3427,
+      "title": "Celestron NexStar: aim the default park target at the mount's sidereal time",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3427",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-10T06:50:45Z",
+      "additions": 27,
+      "deletions": 3,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "Fixes Celestron NexStar telescope mounts parking in the wrong place when no custom park position has been set and the mount's clock differs from the computer's clock. The default park position was worked out using the computer's clock, while the rest of the driver uses the time the astronomy software gives the mount. If those clocks disagreed by a few hours, the telescope could slew far from the intended park spot. It now uses the same time source everywhere, and a new test covers a mount whose clock is 3 hours ahead.",
+      "category": "fix",
+      "summaryHash": "d7d5f50233cb9b49798a18ec90bf53d12806daf1"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3407,
