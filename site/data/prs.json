@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T08:29:24.749Z",
+  "generatedAt": "2026-12-10T09:28:35.036Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,70 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3441,
+      "title": "Fix ZWO MoveAxis restoring Tracking off after a poll between two jogs (port to stable/6.0)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3441",
+      "author": "diegopereiran",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-10T09:16:26Z",
+      "additions": 50,
+      "deletions": 2,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "Fixes a problem with ZWO telescope mounts in the 6.0.1 maintenance release, where manually nudging the telescope in both directions at once could leave the mount's star-tracking switched off once both nudges stopped. Tracking now returns to the state it was in before the nudges, including when a nudge is cut off by the 60-second safety limit. This copies a fix already made on the main development line, minus one part that does not apply to this older version.",
+      "category": "fix",
+      "summaryHash": "ae21b1561fa2c014711553cdb1596859cb8c90fd"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3435,
+      "title": "fix(wandererastro): time out a cover move that never arrives (#3380)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3435",
+      "author": "diegopereiran",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-10T09:01:59Z",
+      "additions": 170,
+      "deletions": 9,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "For WandererAstro telescope covers, an open or close command that never finishes (for example because the cover is jammed or has no power) now shows as an error after two minutes, instead of reporting \"moving\" forever. The error stays until the next open, close, stop, or reconnect, even if the cover later reaches its position. This lets observing software notice a stuck cover instead of waiting endlessly.",
+      "category": "fix",
+      "summaryHash": "5afac40154c193d9d53e5329aa774071f55c6440"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3429,
+      "title": "test: make four flaky CI tests deterministic",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3429",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-10T08:35:49Z",
+      "additions": 127,
+      "deletions": 9,
+      "changedFiles": 7,
+      "labels": [],
+      "summary": "Makes four automated tests that sometimes failed at random now pass reliably, which unblocks the merge queue and stops them hiding real problems. One of them turned out to catch a real bug, which is also fixed here: on ZWO telescope mounts, manually nudging both directions at once could leave star-tracking switched off afterward. The other three were fixed by correcting timing assumptions in the tests themselves.",
+      "category": "fix",
+      "summaryHash": "460d6ab14dfe9ef969dd054bfedfb256471d2d95"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3437,
+      "title": "fix(touptek): raise the SDK error from CoolerPower instead of 0.0",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3437",
+      "author": "diegopereiran",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-10T08:33:47Z",
+      "additions": 36,
+      "deletions": 20,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "On ToupTek and Altair cameras, asking how hard the cooler is working now returns a proper error when the camera fails to report it, instead of quietly answering zero. Before, observing software could not tell a failed reading apart from a cooler that was simply off. This matches how the camera temperature reading already behaved.",
+      "category": "fix",
+      "summaryHash": "2409f2a3ec9130827666aa92f8b6c894ef3ced33"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3434,
