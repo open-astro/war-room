@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T02:34:26.986Z",
+  "generatedAt": "2026-12-10T03:33:36.105Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3408,
+      "title": "Build Jackery test bytes without the inserts GCC 13 misreads",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3408",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-10T02:53:54Z",
+      "additions": 41,
+      "deletions": 16,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "This fixes the nightly build, which had been failing so no nightly install package was published. A newer compiler, set to its strictest optimized mode, wrongly flagged some test code for the Jackery power station driver as unsafe. The test code was rewritten to produce exactly the same data in a way the compiler accepts. Only test code changed, not the driver itself, so nothing changes for users beyond the nightly package being published again.",
+      "category": "tests",
+      "summaryHash": "9e9800b38f01d02ae1a56fea9e84d824853de2b7"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3406,
+      "title": "Skip a cached connected Jackery without service data",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3406",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-10T02:42:09Z",
+      "additions": 30,
+      "deletions": 1,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "Corrects a misleading error message when connecting to a Jackery power station over Bluetooth. If the unit was already held connected by the computer and only partial stored information was available, the driver used to tell the user to check the unit's wireless icon, which was the wrong fix. Now it skips that partial information and shows the plain \"not found\" message instead. New tests cover this case, but it has not been tried on real hardware.",
+      "category": "fix",
+      "summaryHash": "abf45f639339c69f95de8f378379857b5cdec7cc"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3393,
