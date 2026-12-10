@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T09:28:35.036Z",
+  "generatedAt": "2026-12-10T10:27:57.085Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3442,
+      "title": "WandererRotator and SFW: a pulled USB cable drops Connected at once (backport to 6.0)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3442",
+      "author": "diegopereiran",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-10T09:54:00Z",
+      "additions": 863,
+      "deletions": 50,
+      "changedFiles": 14,
+      "labels": [],
+      "summary": "On the 6.0 release line, the WandererAstro rotator and SFW filter wheel now report themselves as disconnected right away when their USB cable is pulled, instead of still claiming to be connected until the user disconnects. After a pulled cable, commands fail with a clear \"not connected\" message, the reason for the loss is kept for the user to see, and simply pressing Connect again reopens the device. The filter wheel also counts a communication fault lasting 30 seconds as a lost connection. This brings an existing fix from the main line into the 6.0 line, but the WandererAstro cover and box still have the old problem, and the change has not yet been checked with real hardware.",
+      "category": "fix",
+      "summaryHash": "ccdd1b45706a267391db5186ba99f73bad21c1cf"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3440,
+      "title": "Raise PropertyNotImplemented for HeatSinkTemperature on ZWO, SVBONY and ToupTek cameras",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3440",
+      "author": "diegopereiran",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-10T09:30:09Z",
+      "additions": 75,
+      "deletions": 9,
+      "changedFiles": 8,
+      "labels": [],
+      "summary": "ZWO, SVBONY and ToupTek (including Altair-branded) cameras no longer report the camera sensor's temperature as the surrounding air (heat sink) temperature. Before, a camera cooled to -10 C would wrongly report -10 C as the room temperature. Since these cameras have no way to measure that reading, they now answer that it is not available, matching how QHY cameras already behave. This is a visible change for any software that read that number; the sensor temperature is still available through its own reading.",
+      "category": "fix",
+      "summaryHash": "f58de8c2a2d5486a8bdb4b34df7c584a40157458"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3441,
