@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T22:17:59.462Z",
+  "generatedAt": "2026-12-10T23:17:31.073Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,38 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3523,
+      "title": "test: WandererAstro hangup-mid-probe scan tests cut the link only after the probe has read",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3523",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-10T23:11:13Z",
+      "additions": 57,
+      "deletions": 35,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "Test-only fix for an automated test that failed at random. A few checks of how the WandererAstro cover and filter wheel auto-detect handles a device that drops its connection mid-check sometimes cut the fake connection before the software had even opened it. Those checks now wait until the software has actually started reading, so they pass reliably while still checking the same things. No change to how the software itself behaves.",
+      "category": "tests",
+      "summaryHash": "f3c516b7111126bb2d6ea18743eb3924904c8288"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3521,
+      "title": "test(celestron): fix the jog-cap and SkyPortal beacon CI flakes",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3521",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-10T22:38:34Z",
+      "additions": 41,
+      "deletions": 12,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "Test-only fix for two Celestron tests that failed at random on unrelated changes and blocked merges. One test checked that a manual telescope move stops both axes when it hits its time limit, but it sometimes raced ahead before the safety timer had started. It now waits for that timer, and it adds a deliberate delay so the race would show up every time if it came back. The other test group sometimes lost its network port to a test running alongside it; each test now keeps its port reserved for its whole run. No change to the telescope driver itself.",
+      "category": "tests",
+      "summaryHash": "ef369ab615720d4d51c8a23e0269a2f46fdb9124"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3504,
