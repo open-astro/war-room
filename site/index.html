@@ -78,9 +78,9 @@
 
   .filters { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
   .filters .row { display: flex; gap: 8px; align-items: center; }
-  .filters .repos { flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: thin; }
+  .filters .repos { flex-wrap: wrap; gap: 6px; }
   .filters .repos .chip { flex: none; white-space: nowrap; }
-  .filters .rowlabel { flex: none; width: 64px; font-size: 12px; color: var(--text-3); text-transform: uppercase; letter-spacing: .04em; }
+  .filters .card { margin-bottom: 0; }
   .filters .controls { flex-wrap: wrap; }
   .filters select, .filters input[type=search] {
     border: 1px solid var(--border); background: var(--surface); color: var(--text);
@@ -153,8 +153,14 @@
   </header>
 
   <div class="filters">
-    <div class="row repos" id="softwareChips"><span class="rowlabel">Software</span></div>
-    <div class="row repos" id="deviceChips"><span class="rowlabel">Devices</span></div>
+    <div class="card">
+      <h2>Software</h2>
+      <div class="row repos" id="softwareChips"></div>
+    </div>
+    <div class="card">
+      <h2>Devices</h2>
+      <div class="row repos" id="deviceChips"></div>
+    </div>
     <div class="row controls">
       <select id="range">
         <option value="7">Last 7 days</option>
@@ -234,7 +240,7 @@
     ? `Updated ${new Date(data.generatedAt).toLocaleString()} · ${data.prs.length.toLocaleString()} merged PRs`
     : "";
 
-  // Repo chips: one row for software, one for device images. Anything not listed as a device goes under software.
+  // Repo chips: one row for software, one for devices (board images and the flash tool). Anything not listed as a device goes under software.
   const DEVICES = new Set([
     "open-astro/openastro-orangepi4pro",
     "open-astro/openastro-orangepi6plus",
@@ -242,6 +248,7 @@
     "open-astro/openastro-touptek-stellavita",
     "open-astro/openastro-zwo-asiar-plus-cm4",
     "open-astro/openastro-zwo-asiar-pro",
+    "open-astro/rk-flashtool",
   ]);
   for (const r of repos) {
     const chips = $(DEVICES.has(r) ? "#deviceChips" : "#softwareChips");
