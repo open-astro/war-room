@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T04:32:41.828Z",
+  "generatedAt": "2026-12-10T05:31:53.380Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3407,
+      "title": "Merge stable/6.0 into main after the 6.0.0 promotion",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3407",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-10T04:48:14Z",
+      "additions": 2041,
+      "deletions": 147,
+      "changedFiles": 21,
+      "labels": [],
+      "summary": "The main development line now carries the 6.0.0 release, including its version number, release notes, and the last two fixes made on the release branch. Celestron mounts now report sidereal time (and decide which side of the mount to point from) using the telescope's own clock when it is known, instead of the computer's clock. The QHY Q-Focuser now lets commands like Halt jump ahead of routine status checks, so a stop that used to take over a second now takes a few milliseconds. Several test helpers were also adjusted to keep existing tests passing after these fixes were brought over, which lets the older 5.0 release line be retired.",
+      "category": "chore",
+      "summaryHash": "e8e16e78b97de6007398375894a63232da34522c"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3421,
