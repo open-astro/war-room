@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T11:26:49.839Z",
+  "generatedAt": "2026-12-10T12:28:03.515Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,70 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3499,
+      "title": "changelog: ship the #3375 HeatSinkTemperature change as a 6.0.1 fix",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3499",
+      "author": "diegopereiran",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-10T12:25:54Z",
+      "additions": 1,
+      "deletions": 5,
+      "changedFiles": 1,
+      "labels": [],
+      "summary": "Release-notes change only, with no code changed. The heat sink temperature change for ZWO, SVBONY and ToupTek (and Altair) cameras is now listed as a bug fix instead of a breaking change. That lets the upcoming patch release be numbered 6.0.1 instead of jumping to 7.0.0. The notes still tell users that apps reading that value will now be told it isn't available, and should read the camera's sensor temperature instead.",
+      "category": "docs",
+      "summaryHash": "31136c1e9fca5cccc3aa9f983829fc4a7bae3ad0"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3446,
+      "title": "Release 7.0.0-beta.1",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3446",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-10T12:06:49Z",
+      "additions": 161,
+      "deletions": 3,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "Prepares the first beta of AlpacaBridge 7.0 for people who opt in through the Beta update channel. It sets the version number to 7.0.0 beta 1, updates a couple of dates, and adds plain-language release notes; no program code changes. The notes cover major new hardware support (PrimaLuceLab, more OnStep devices, Celestron CGX over WiFi, Deep Sky Dad, Jackery, OpenWeather and others). They also warn about many safety-driven behaviour changes, mostly mounts now refusing risky commands, that may affect scripts or unusual setups.",
+      "category": "chore",
+      "summaryHash": "8108a36141148048d1ac78cf28ab9bb77c75825b"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3445,
+      "title": "test(touptek): reach the AFW refused-loss branch on every run",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3445",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-10T11:39:00Z",
+      "additions": 51,
+      "deletions": 9,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "Internal test fix with no change in behaviour for users. An automated test for the ToupTek filter wheel relied on a timed pause, so on some runs it skipped a step and the build's coverage check failed at random. The test now coordinates the steps directly, so it covers that step every time. A small test-only hook was added to the driver that does nothing in normal use.",
+      "category": "tests",
+      "summaryHash": "e4f5bcdf12693e49dc9772ce85e25f297267c4fc"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3444,
+      "title": "Merge stable/6.0 into main (6.0.1 fixes)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3444",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-10T11:31:55Z",
+      "additions": 318,
+      "deletions": 56,
+      "changedFiles": 13,
+      "labels": [],
+      "summary": "Brings the 6.0.1 bug fixes into the main line of development so the upcoming 7.0 beta includes them. ZWO, SVBONY and ToupTek cameras stop reporting the sensor temperature as the heat sink temperature. ToupTek and Altair cameras now report an error instead of showing 0% when the cooler power reading fails, and ToupTek cameras reject absurd cooling targets instead of quietly setting a wrong one. A WandererAstro cover that never finishes moving now shows an error after 2 minutes instead of 'moving' forever. Two other fixes from the stable branch were deliberately left out because the main line already has its own versions of them.",
+      "category": "fix",
+      "summaryHash": "a58bcf52c9758146881079494e1cf8af9f1b958b"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3436,
@@ -21,9 +85,9 @@
       "deletions": 5,
       "changedFiles": 2,
       "labels": [],
-      "summary": null,
-      "category": null,
-      "summaryHash": null
+      "summary": "Internal test fix with no change for users. A test for how WandererAstro power box detection handles a long stream of junk data passed or skipped the key step depending on timing, which made the build's coverage check fail now and then. The fake device now waits until the detector is ready before sending data, so the test exercises the same path every time.",
+      "category": "tests",
+      "summaryHash": "6eea744c11ae6bb89bd0b765ac622c5b01efaac8"
     },
     {
       "repo": "open-astro/AlpacaBridge",
