@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T12:28:03.515Z",
+  "generatedAt": "2026-12-10T13:25:11.922Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3498,
+      "title": "Merge stable/7.0 into main",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3498",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-10T12:36:56Z",
+      "additions": 159,
+      "deletions": 1,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "This brings the release notes for the 7.0.0 beta 1 test release onto the main development line, so they no longer live only on the 7.0 release branch. Nothing about how AlpacaBridge works has changed. The only other edit is a new 'last updated' date on the supported hardware list. The main line still reports itself as version 6.0.0, so everyday development builds won't present themselves as the beta.",
+      "category": "docs",
+      "summaryHash": "cfae3a86679e00763a1af914c3252ea78bc3d52a"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3499,
