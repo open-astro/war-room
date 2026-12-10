@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T00:36:08.255Z",
+  "generatedAt": "2026-12-10T01:35:16.489Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -9,6 +9,54 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3391,
+      "title": "Player One camera: a pulled camera is a lost link (part 1 of #3254)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3391",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-10T01:31:19Z",
+      "additions": 285,
+      "deletions": 32,
+      "changedFiles": 8,
+      "labels": [],
+      "summary": "When a Player One camera's USB cable is pulled, the server now correctly reports the camera as disconnected instead of pretending it is still connected and showing a nonsense temperature of -300 °C. Any exposure in progress is failed, the reason for the loss is remembered, and the next Connect reopens the camera. This is the first camera brand fixed under a wider effort; QHY, ToupTek, Altair and GPhoto cameras and the QHY filter wheel still need the same treatment. It has only been tested with simulated hardware so far, not with a real cable pull.",
+      "category": "fix",
+      "summaryHash": "0e39186cc5ada0b5d57088be670cb6aa868b826a"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3389,
+      "title": "fix(qhy): AbortExposure no longer waits for the readout (#3332)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3389",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-10T00:43:13Z",
+      "additions": 223,
+      "deletions": 21,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "On QHY cameras, pressing Abort during an exposure now returns right away and throws away the frame, instead of making the user wait for the camera to finish reading out the image, which can take around a minute in slow modes. The trade-off is that if the camera is still busy reading out, starting a new exposure or changing settings like gain or binning right after an abort will wait up to 2 seconds and then be refused, so the client has to retry. Disconnecting still waits for the readout to finish. The behaviour has not yet been measured on a real QHY camera.",
+      "category": "fix",
+      "summaryHash": "d0877eebb95e620fb58f387c0a7cb85ecb9e844d"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3395,
+      "title": "test(altair): kill the Mull skipped-gap survivors",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3395",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-10T00:41:17Z",
+      "additions": 34,
+      "deletions": 19,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "Internal testing improvement for Altair cameras: a new test confirms that the server opens the camera number chosen in the settings, using a simulated camera instead of real hardware. A small code change makes that test possible, with no change in how the server behaves. Two gaps flagged by an automated test-quality checker are removed from its list of known gaps.",
+      "category": "tests",
+      "summaryHash": "21da1108d676dec0d1c7d57781ec3862420521ec"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3394,
