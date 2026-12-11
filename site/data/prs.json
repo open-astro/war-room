@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T05:12:04.955Z",
+  "generatedAt": "2026-12-11T06:11:17.792Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3529,
+      "title": "ToupTek AFW filter wheel: report a move that never lands (stable/7.0)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3529",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-11T05:12:56Z",
+      "additions": 197,
+      "deletions": 2,
+      "changedFiles": 6,
+      "labels": [],
+      "summary": "Brings an existing fix for ToupTek filter wheels to the 7.0 release line. Sometimes the wheel quietly ignores a move sent right after reconnecting, and before this change the software would just keep reporting \"still moving\" forever. Now, if a move hasn't finished after 15 seconds, the user gets a clear error telling them to disconnect and reconnect the wheel, then try again. This makes the problem visible but does not stop the wheel from dropping moves, and it was not tested on real hardware or rebuilt locally for this branch (the automated build checks cover it).",
+      "category": "fix",
+      "summaryHash": "32dbfee26e3f42f6f7612969b7cf3686f056619c"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3535,
