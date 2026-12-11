@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T00:16:40.270Z",
+  "generatedAt": "2026-12-11T01:15:33.417Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3524,
+      "title": "CaptureSession: AbortExposure during a bulb hold no longer reports the camera as lost",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3524",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-11T00:40:16Z",
+      "additions": 143,
+      "deletions": 1,
+      "changedFiles": 6,
+      "labels": [],
+      "summary": "Stopping a long manual (bulb) exposure on a Canon or Nikon camera could wrongly make the server report the camera as disconnected. This happened when the shutter close at the end of the stop failed, so a client would suddenly see a lost camera in the middle of an imaging session. The shared exposure code now treats the exposure as stopped from the moment the abort begins, so errors caused by the stop itself are no longer mistaken for a real failure. The same code is used by the other supported camera brands, but for them the old bug only affected a log message; the PR also undoes an earlier wrong attempt at a fix and adds tests that reliably reproduce the problem.",
+      "category": "fix",
+      "summaryHash": "41164fe98ce91e00fd0ee6358c530f31b340721c"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3502,
