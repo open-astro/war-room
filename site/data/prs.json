@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T12:06:12.383Z",
+  "generatedAt": "2026-12-11T19:00:28.367Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3544,
+      "title": "Make the OnStep test binary twice as fast for the weekly Mull run (#3274)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3544",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-11T18:33:21Z",
+      "additions": 644,
+      "deletions": 134,
+      "changedFiles": 21,
+      "labels": [],
+      "summary": "This is internal test work that makes the automated tests for the OnStep telescope driver run about twice as fast. That lets the weekly 'mutation testing' check, which runs the whole test suite thousands of times with small deliberate bugs planted to see if the tests catch them, finally fit within its time budget for OnStep. It also adds a safety timer so tests that would otherwise hang for over an hour stop early, adds one new test case, and makes two unreliable tests dependable. The only change to the real driver is a test-only setting that is never used in normal operation, so telescope users should see no difference.",
+      "category": "tests",
+      "summaryHash": "3b3b4a4f99f9fcd5eeaffd261b3954d1f4844b85"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3543,
