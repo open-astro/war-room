@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T03:13:48.572Z",
+  "generatedAt": "2026-12-11T04:13:00.364Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3533,
+      "title": "QHY camera: close the dead handle after a pulled exposure, and report a lost link from readout-mode, binning and cooler calls",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3533",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-11T03:46:04Z",
+      "additions": 448,
+      "deletions": 23,
+      "changedFiles": 8,
+      "labels": [],
+      "summary": "If a QHY camera is unplugged, the server now notices more reliably and tells connected apps right away that the camera is gone, along with the reason. Before, changing the readout mode, changing the binning, or adjusting the cooler could miss the unplug, and a failed binning change even reported success while leaving the setting unchanged; it now reports an error instead. The change also releases the dead camera connection as soon as an interrupted exposure finishes, rather than holding it until the next connect or disconnect. The updated notes say this has only been checked against a simulated camera, not an actual cable pull, and most of the code changes were not visible for review.",
+      "category": "fix",
+      "summaryHash": "bccd30a7389b785a54f730202b4eeba9387332d2"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3534,
