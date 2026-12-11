@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T04:13:00.364Z",
+  "generatedAt": "2026-12-11T05:12:04.955Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3535,
+      "title": "test(http): reach park_connection()'s stopped-reactor close on every run",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3535",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-11T04:41:17Z",
+      "additions": 50,
+      "deletions": 0,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "This is an internal testing change with no effect on how the server behaves. A rare situation, where a connection arrives just as the server is shutting down, was only being tested by luck depending on timing, which caused an unrelated change to fail an automated test-coverage check. The new test sets up that situation on purpose every time and confirms the server cleanly closes such a connection and still finishes shutting down. The code matches the description: only a test and a changelog note were added.",
+      "category": "tests",
+      "summaryHash": "c18460048c2a5f65fbb2e86ca410920734b84d8a"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3533,
