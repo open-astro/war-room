@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T02:14:53.993Z",
+  "generatedAt": "2026-12-11T03:13:48.572Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3534,
+      "title": "test(touptek,playerone): reach the refused-loss branch on every run",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3534",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-11T02:58:44Z",
+      "additions": 171,
+      "deletions": 0,
+      "changedFiles": 10,
+      "labels": [],
+      "summary": "This is an internal testing change with no effect on how the software behaves for users. It adds a new test for each of three device drivers (the ToupTek focuser, the ToupTek thermal switch, and the Player One thermal switch). Each test reliably checks a rare situation: a reconnect happens partway through a failed status read, and the driver must keep the fresh connection instead of wrongly treating it as lost. Before this, that situation was only reached by chance in testing, which made an unrelated pull request fail its automated test-coverage check. The drivers gained a small hook used only by tests, which stays switched off in normal use.",
+      "category": "tests",
+      "summaryHash": "f5db6346e73815153d66ec8fa29ae013dbfe6e38"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3530,
