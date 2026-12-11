@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T23:17:31.073Z",
+  "generatedAt": "2026-12-11T00:16:40.270Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,38 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3502,
+      "title": "ToupTek focuser, ToupTek thermal switch and Player One switch: a status fault that stands for 30 s is a lost link (#3253)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3502",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-10T23:58:30Z",
+      "additions": 890,
+      "deletions": 117,
+      "changedFiles": 14,
+      "labels": [],
+      "summary": "The ToupTek focuser, the ToupTek thermal switch and the Player One thermal switch now report themselves as disconnected when they have been unreadable for 30 seconds. Before, they kept saying they were connected forever, so the astronomy software never knew it should reconnect. Now the server lets go of the device, and the next connect opens it fresh. This brings these three devices in line with the filter wheels fixed earlier. It has only been tested with simulated devices, and nobody has yet tried it by pulling a real cable. The change also adds a test hook that fixes a test which sometimes failed at random.",
+      "category": "fix",
+      "summaryHash": "d633d770f335190b16d891b033e842cd8baab09e"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3525,
+      "title": "Bisque: refresh the fake ConformU report for 7.0, ship on fakes (#3455)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3525",
+      "author": "joeytroy",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-10T23:38:08Z",
+      "additions": 438,
+      "deletions": 436,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "The saved compatibility test report for the Bisque (Paramount/TheSkyX) mount driver was replaced with a fresh run against the 7.0 beta build. It passed with no errors or warnings. This run used a simulated mount only, because no real Paramount or TheSkyX was available, so Bisque ships in 7.0 tested on simulation alone. No driver code changed.",
+      "category": "tests",
+      "summaryHash": "7fa5954ea80d48c7aee78278b359086b5585eacb"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3523,
