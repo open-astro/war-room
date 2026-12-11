@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T07:10:31.969Z",
+  "generatedAt": "2026-12-11T08:09:55.527Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3537,
+      "title": "Merge stable/7.0 into main",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3537",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-11T07:46:21Z",
+      "additions": 4672,
+      "deletions": 2219,
+      "changedFiles": 87,
+      "labels": [],
+      "summary": "This brings everything from the 7.0 beta 2 release branch back into the main line of development, so main now has all the fixes made since beta 1, mainly better handling when a camera, filter wheel or switch is unplugged or stops responding (it now shows as disconnected and reconnects cleanly), along with plain-language beta notes and many test fixes. Main keeps its own version number (6.0.1). One test file needed a hand-made fix during the merge so it waits for the right signal before checking a disconnect. The visible changes match the description, though much of the code was too large to show.",
+      "category": "chore",
+      "summaryHash": "64b2e3f5676e7382f5349c5c06050717821e5e31"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3538,
