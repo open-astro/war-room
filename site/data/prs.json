@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T01:15:33.417Z",
+  "generatedAt": "2026-12-11T02:14:53.993Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,54 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3530,
+      "title": "test(skywatcher): wait for the GOTO, not RA running, in the disconnect-stop case",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3530",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-11T02:09:37Z",
+      "additions": 7,
+      "deletions": 2,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "Test-only fix for an automated check on the Sky-Watcher telescope driver that sometimes failed for no real reason, including on unrelated changes. The test waited for the telescope's right-ascension motor to start moving, but normal star tracking already moves that motor, so the test sometimes went ahead before the actual GoTo slew had begun. It now waits for the GoTo itself, and the same fix is applied to one similar test. The driver itself is unchanged.",
+      "category": "tests",
+      "summaryHash": "d213f3c5c92ef196a85f65356604736e9c600821"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3532,
+      "title": "test(bisque): prove getters skip the wire with a held read, not a 20 ms budget",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3532",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-11T01:51:14Z",
+      "additions": 66,
+      "deletions": 48,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "Test-only fix for the Bisque (TheSkyX) telescope driver tests, which sometimes failed on busy build machines even though the driver was working correctly. The tests checked that reading telescope status never waits on the telescope connection by timing each read against a 20-millisecond limit. They now deliberately hold a pending request to the simulated telescope and confirm each status read still answers while that request is held. This proves the same rule without depending on machine speed. No driver code changed, and one test was renamed to match its new approach.",
+      "category": "tests",
+      "summaryHash": "75d7ca4349389ce98a37155e8d3b15710e9e6781"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3531,
+      "title": "test(wandererastro): cover the Box probe's hang-up break on every run",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3531",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-11T01:31:58Z",
+      "additions": 30,
+      "deletions": 2,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "Test-only change for the WandererAstro Box device: it adds a test that simulates the device's port disconnecting while the software scans for devices. It confirms the scan stops right away and lists nothing, instead of waiting out its full listening period. Before this, that part of the code was only exercised when timing happened to line up. Those misses made a code-coverage check fail now and then on unrelated changes. No production code changed.",
+      "category": "tests",
+      "summaryHash": "a6d3e178b5078b3563e07753af7cd9de7f9c6a75"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3524,
