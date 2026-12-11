@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T10:07:46.607Z",
+  "generatedAt": "2026-12-11T11:07:13.276Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3542,
+      "title": "Fuzz the network parsers and refuse two bad ZWO mount replies",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3542",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-11T10:42:30Z",
+      "additions": 630,
+      "deletions": 130,
+      "changedFiles": 63,
+      "labels": [],
+      "summary": "The server now automatically stress-tests the code that reads messages arriving over the local network, such as device discovery requests, Wi-Fi mount replies, and replies from other Alpaca servers. It does this by feeding that code large amounts of random and malformed data, both on every change and for five minutes each night, all without needing real telescope hardware. That testing found two weaknesses in how ZWO mounts are handled, and both are fixed. An unusually long clock reply from the mount is now rejected before it can crash the server, and a guide rate that is not a real number is also rejected. The diff shown confirms the testing setup; the parts that reorganize the mount code and add the two ZWO checks were cut from the excerpt, so only the description backs up those changes.",
+      "category": "fix",
+      "summaryHash": "a5e5f6cb7c5de8a3bb2d8b2047c9166e8749c27a"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3541,
