@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T11:07:13.276Z",
+  "generatedAt": "2026-12-11T12:06:12.383Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3543,
+      "title": "Build the .deb with libstdc++ assertions and glibc fortify",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3543",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-11T11:22:42Z",
+      "additions": 30,
+      "deletions": 10,
+      "changedFiles": 6,
+      "labels": [],
+      "summary": "The installable package for the telescope server is now built with extra safety checks turned on, which had been silently left out before. If a driver bug tries to read or write outside the memory it should, the service now stops with an error message and restarts itself after a few seconds, instead of quietly corrupting data; a connected client will briefly lose its connection when that happens. The automated build now fails if these checks are ever missing from the package. To avoid an 11% slowdown in image downloads that the checks caused, a redundant step in image packing was removed, and measurements on a Raspberry Pi show download speed is back to essentially unchanged.",
+      "category": "fix",
+      "summaryHash": "b9ea8339708581cab61bff03cd127520b36ba83a"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3542,
