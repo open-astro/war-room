@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T06:11:17.792Z",
+  "generatedAt": "2026-12-11T07:10:31.969Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,38 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3538,
+      "title": "Name three missing changes in the 7.0.0-beta.2 notes",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3538",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-11T06:44:11Z",
+      "additions": 6,
+      "deletions": 0,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "Adds three missing items to the 7.0.0-beta.2 release notes for testers. The notes now explain that after stopping a Canon or Nikon exposure, the next one can take up to 40 seconds to start and that this is not a hang. They also say that an unplugged Player One camera now shows as disconnected instead of reporting a bogus temperature, and that ToupTek and Player One filter wheels that stop responding for about 30 seconds show as disconnected. Documentation only, no behavior changes.",
+      "category": "docs",
+      "summaryHash": "1d4a3821525d6f3e4a18536432bf04841225c8b7"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3536,
+      "title": "Release 7.0.0-beta.2",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3536",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-11T06:26:46Z",
+      "additions": 177,
+      "deletions": 2,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "Cuts the 7.0.0-beta.2 test release so beta testers can try fixes made since beta.1 before the final 7.0.0 release. Most of those fixes are about noticing when cameras, focusers, filter wheels and switches have been unplugged or stopped responding. Others fix a ToupTek filter wheel move that never ended and an iOptron GoTo that could stop early. The change only updates the version number and adds plain-language release notes covering everything since 6.0.1; the fixes themselves were merged earlier. A follow-up review found the notes left out three items, which were added separately.",
+      "category": "chore",
+      "summaryHash": "d534f98c0437ef1ebf5ed77502aa877986930e73"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3529,
