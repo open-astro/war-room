@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T04:52:11.753Z",
+  "generatedAt": "2026-12-12T05:51:22.751Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,38 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3565,
+      "title": "Test SynScan motion takeovers, landing and wire failures",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3565",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-12T05:33:16Z",
+      "additions": 351,
+      "deletions": 205,
+      "changedFiles": 11,
+      "labels": [],
+      "summary": "Adds a batch of tests for SynScan telescope mounts. The tests use a simulated handset to check tricky timing cases: a stop or new command arriving mid-reply, parking, guiding pulses, reconnects, final position corrections after a slew, and a dropped connection. The project's weekly mutation check, which deliberately plants bugs to see if the tests notice, had found 14 changes the old tests missed, and these tests now catch them. This is not purely test work: it also makes small changes to the mount driver itself, including moving lost-connection handling into one shared place, which goes slightly beyond adding tests.",
+      "category": "tests",
+      "summaryHash": "249463c000f160d1fb576cb0590245beb09b51de"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3564,
+      "title": "Check seeded ZWO AM command sequences against the simulated mount",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3564",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-12T05:31:28Z",
+      "additions": 204,
+      "deletions": 0,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "Adds a test for ZWO AM mounts that runs randomized but repeatable sequences of commands against a simulated mount. The commands include slews, manual moves, guiding pulses, park, unpark, stop and reconnect, and the test checks that the driver always reports the same motion as the mount is actually doing. If it fails, it prints a seed number and the list of commands so anyone can replay the exact failure. The changes only touch tests; the driver itself is unchanged.",
+      "category": "tests",
+      "summaryHash": "acdc131c6d239798ca1c24f031a3eb73aa1e011c"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3562,
