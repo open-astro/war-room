@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T02:53:42.705Z",
+  "generatedAt": "2026-12-12T03:24:11.606Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3556,
+      "title": "Fail a Mull row whose workers times memory_max exceeds runner memory",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3556",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-12T03:16:05Z",
+      "additions": 154,
+      "deletions": 2,
+      "changedFiles": 6,
+      "labels": [],
+      "summary": "The weekly automated job that stress-tests each telescope driver now checks, before doing any work, whether a test configuration would ask for more memory than the test machine has. If it would, the job stops within seconds with a clear message naming the configuration and the settings to lower. Previously a bad configuration could run for hours and then crash the machine, as happened once after 4.6 hours, wasting that time and losing the report. This is an internal change to the project's automated checks, with new tests and short documentation notes; nothing changes for users.",
+      "category": "ci",
+      "summaryHash": "092168fdcace61dc013aa1a551fe6a71e8c951d4"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3558,
