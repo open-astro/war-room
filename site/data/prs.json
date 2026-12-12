@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T19:00:28.367Z",
+  "generatedAt": "2026-12-12T02:53:42.705Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,38 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3558,
+      "title": "Test SVBONY catalog factory cameraIndex, drop two Mull gaps",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3558",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-12T02:23:24Z",
+      "additions": 49,
+      "deletions": 19,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "Internal testing work for the SVBONY camera driver, with no change to how the software behaves. It adds a test showing that the camera number a user sets up is actually passed through when the camera is created. To make that test possible, the code was given a small hook so the test can use a pretend camera instead of real hardware. Two known blind spots are removed from the project's list of things its automated test checking could not yet catch.",
+      "category": "tests",
+      "summaryHash": "8aede509fce48184da48a57224203e153d2a6ba1"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3557,
+      "title": "test(weewx): kill five Mull skipped-gap survivors, correct the sixth",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3557",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-12T02:20:21Z",
+      "additions": 128,
+      "deletions": 48,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "Internal testing work for the WeeWX weather station driver, with no change to how it behaves. It adds tests for several edge cases: how weather reading times are interpreted, which sensor counts as most recently updated, and what happens when someone disconnects while a connection is still starting. These close five of six known blind spots in the project's automated test checking. The sixth stays open because investigating it showed the driver does not clear an old connection error message on disconnect the way the project's own rules say it should, a small bug noted for a later fix and not fixed here.",
+      "category": "tests",
+      "summaryHash": "e247ecf429c47f932ae8656490b7141730e502a4"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3544,
