@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T08:48:41.658Z",
+  "generatedAt": "2026-12-12T17:41:01.968Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3587,
+      "title": "Read the ASIAIR Plus compat port levels at connect",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3587",
+      "author": "joeytroy",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-12T16:58:12Z",
+      "additions": 409,
+      "deletions": 69,
+      "changedFiles": 16,
+      "labels": [],
+      "summary": "On the ASIAIR Plus running the OpenAstro image, connecting to the power switch now checks whether each of the four 12 V power ports is actually on or off and reports that, instead of always claiming every port is on. Before this fix, a port that had been switched off could show as powered after a restart, so software might think a camera, mount or heater had power when it did not. Connecting still never turns any port on or off; if the check fails, the connection still succeeds and the old assumption is kept. Devices on ZWO's original firmware behave exactly as before. The visible code changes match the description, but the core code edits were left out of the excerpt provided, so only the documentation changes could be checked directly.",
+      "category": "fix",
+      "summaryHash": "6f209d26907f9217652f3240c561b220a7c53d8b"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3574,
