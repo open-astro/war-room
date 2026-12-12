@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T07:49:26.344Z",
+  "generatedAt": "2026-12-12T08:48:41.658Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,38 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3574,
+      "title": "Fix QHY camera test hang: step the fake clock during StartExposure",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3574",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-12T08:29:22Z",
+      "additions": 30,
+      "deletions": 5,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "This is a test-only fix with no change to how the software behaves. One of the automated tests for QHY cameras could freeze for 15 minutes on a slow build machine, because a test started a new exposure at a moment when it had to wait on a simulated clock that nothing was moving forward. Four tests now start their exposures in a way that keeps that clock ticking, so a problem shows up as a normal test failure instead of a stuck build. The code matches the description.",
+      "category": "tests",
+      "summaryHash": "d2c0cc05ed74e13478f6a492a9a9572ca90e93bd"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3573,
+      "title": "Fix Player One disconnect keeping a stop-broken download as failure",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3573",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-12T08:15:14Z",
+      "additions": 76,
+      "deletions": 3,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "Fixes a Player One camera bug where disconnecting at the same instant an exposure was starting could leave a false \"image download failed\" error behind. The camera's own stop command broke that download, but the driver flagged the exposure as stopping a moment too early, before it had locked out new exposures, so a just-started one slipped through and its broken download was reported as a real error. The flag is now set in the same locked step as the stop, and a new test reproduces the exact timing. The code matches the description, and also adds a small testing hook that does nothing in normal use.",
+      "category": "fix",
+      "summaryHash": "519edf32d742caf6de876bad7d7faffafb461737"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3572,
