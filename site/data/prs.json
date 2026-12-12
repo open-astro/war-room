@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T03:24:11.606Z",
+  "generatedAt": "2026-12-12T03:52:56.114Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,24 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3560,
+      "title": "test(touptek): catch all 11 skipped Mull mutations in the weekly suite",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3560",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-12T03:37:13Z",
+      "additions": 55,
+      "deletions": 142,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Internal test-only change for the ToupTek and Altair camera support, with no change to how the software behaves. The weekly automated check that deliberately plants small bugs to see whether the tests notice was missing 11 of them, because only a separate test program that the weekly job does not run could catch them. The main test program now has its own checks for these cases: default image size and format values, the numbering of filter wheels and focusers, and reporting the filter wheel's first slot as not moving. The list of known blind spots is shortened to match, and the developer guide now explains which tests the weekly job runs.",
+      "category": "tests",
+      "summaryHash": "6328c0be4f03be8c4630ac02879718a51becd1d0"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3556,
