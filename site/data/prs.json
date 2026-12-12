@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T18:42:27.602Z",
+  "generatedAt": "2026-12-12T19:27:36.884Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -29,9 +29,9 @@
       "deletions": 39,
       "changedFiles": 21,
       "labels": [],
-      "summary": null,
-      "category": null,
-      "summaryHash": null
+      "summary": "When the bridge passes along a switch from another telescope computer (for example a dew heater controller on a different machine), a client can now cancel a slow-running switch change, and the cancel request is sent on to that other machine. Before this, the bridge always answered \"not implemented,\" so the change kept running even though the other machine could have stopped it. After a cancel, asking whether the change has finished now reports \"operation cancelled\" until the next change starts, and all other switch types now check the switch number and connection before saying they do not support cancelling. The code matches the description; it also refreshes the bundled copy of the device specification and its documentation, and adds tests across all switch types.",
+      "category": "fix",
+      "summaryHash": "195c4d1ac9f52e856f13163f1d5f9c4798e13c33"
     },
     {
       "repo": "open-astro/AlpacaBridge",
@@ -1970,7 +1970,7 @@
       "number": 3347,
       "title": "ci: bump anthropics/claude-code-action from 1.0.290 to 1.0.295 in the github-actions group",
       "url": "https://github.com/open-astro/AlpacaBridge/pull/3347",
-      "author": "dependabot",
+      "author": "app/dependabot",
       "base": "main",
       "mergedAt": "2026-12-08T12:00:24Z",
       "additions": 1,
@@ -9770,7 +9770,7 @@
       "number": 2659,
       "title": "ci: bump the github-actions group with 6 updates",
       "url": "https://github.com/open-astro/AlpacaBridge/pull/2659",
-      "author": "dependabot",
+      "author": "app/dependabot",
       "base": "main",
       "mergedAt": "2026-11-24T11:55:07Z",
       "additions": 7,
