@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T05:51:22.751Z",
+  "generatedAt": "2026-12-12T07:49:26.344Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,70 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3572,
+      "title": "Fix camera PercentCompleted refusal logging at ERROR",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3572",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-12T07:33:29Z",
+      "additions": 72,
+      "deletions": 5,
+      "changedFiles": 7,
+      "labels": [],
+      "summary": "When a program asks an idle camera how far along its exposure is, the server correctly answers that there is no exposure in progress, but it used to record that normal answer as an error in the log. Programs that ask this often filled the log with false error lines, which made real problems harder to spot. The answer sent back to the program is unchanged; the server now records it as a low-level note instead of an error, including for cameras reached through another Alpaca server. New tests check both cases.",
+      "category": "fix",
+      "summaryHash": "84bd83163121f504fb1c96d7886f602e695b0452"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3566,
+      "title": "End the state poll at once on a positive link loss (QHY, Astroasis, Bisque, OnStep)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3566",
+      "author": "joeytroy",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-12T07:25:20Z",
+      "additions": 844,
+      "deletions": 193,
+      "changedFiles": 19,
+      "labels": [],
+      "summary": "When a cable is pulled or the connection to a device is otherwise clearly lost, the QHY and Astroasis focusers, the Bisque (TheSkyX) telescope and the OnStep telescope now stop checking on the device right away instead of retrying until a 30-second timeout. Before, a pulled USB cable produced a misleading \"communications compromised\" error that blamed the device, and TheSkyX closing its connection was treated as a single failed request. For the Bisque telescope, a lost link also no longer blocks later reconnects until a restart, and if the link drops in the middle of starting a slew or move, the stop command is sent on reconnect. The PR also includes a fresh, clean compatibility test report for the QHY focuser, plus new tests and updated docs. Much of the Bisque and OnStep code was cut from the diff we received, so those parts are described as the PR text states them.",
+      "category": "fix",
+      "summaryHash": "c3e260d1a1504c4b79e8f0f58da9c06947e85782"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3568,
+      "title": "Fuzz the Jackery, Celestron, WeeWX and OpenWeather parsers",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3568",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-12T07:06:56Z",
+      "additions": 240,
+      "deletions": 0,
+      "changedFiles": 23,
+      "labels": [],
+      "summary": "This adds automated stress tests that feed random and malformed data to the code that reads Jackery power station Bluetooth messages, Celestron mount replies, and WeeWX and OpenWeather weather data. The goal is to catch cases where a bad reply from a device or another computer could crash the server. These tests now run on every pull request and for longer each night. No driver behavior changes.",
+      "category": "tests",
+      "summaryHash": "b76484448b29d9e38f87b03690cdaa3913d71484"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3569,
+      "title": "Validate ZWO ASI533MC Pro, ASI120MM Mini and EAFN on 7.0.0-beta.2",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3569",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-12T06:54:09Z",
+      "additions": 635,
+      "deletions": 632,
+      "changedFiles": 6,
+      "labels": [],
+      "summary": "This records fresh compatibility test results showing that the ZWO ASI533MC Pro and ASI120MM Mini cameras and the EAFN focuser pass with zero errors on the 7.0 release candidate. They replace older results from version 6.0. Hands-on hardware checks, including pulling cables while the devices were idle and during an exposure, also passed and are noted in the docs. There are no code changes; this gives the 7.0 release current evidence that these devices work.",
+      "category": "docs",
+      "summaryHash": "755d5c2387645ee4e44972fd363509f42f78e097"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3565,
