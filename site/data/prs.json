@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T03:52:56.114Z",
+  "generatedAt": "2026-12-12T04:52:11.753Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,54 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3562,
+      "title": "test(bisque): close eight Mull gaps and classify the remaining two",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3562",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-12T04:01:33Z",
+      "additions": 111,
+      "deletions": 75,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "Adds new automated tests for the Paramount mount driver (the one that talks to TheSkyX), covering cases like timing edge cases, repeated homing, two guiding requests arriving out of order, and stopping a slew and then reconnecting. The weekly check that hunts for untested code now has eight fewer known blind spots, and the two remaining ones are explained. The driver itself gets only small test-only hooks, with no change to how it controls the mount. All testing was done against a simulated mount, not real hardware.",
+      "category": "tests",
+      "summaryHash": "67aab658e9af8f4c5a0d0b5a4c97bd34c1ad9e15"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3559,
+      "title": "Fix WeeWX and OpenWeather: a recorded Disconnect ends the kept link fault",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3559",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-12T03:53:45Z",
+      "additions": 349,
+      "deletions": 10,
+      "changedFiles": 24,
+      "labels": [],
+      "summary": "Fixes a bug in the WeeWX and OpenWeather weather-station drivers where an old 'link lost' error message could stay on screen after the user disconnected. This happened only when the user clicked Disconnect while a reconnect was still starting up. Now that Disconnect clears the old error, as the project's rules require. Several other drivers (WandererAstro and Gemini devices) were checked and found already correct, so they only gained matching tests and small test-only hooks, with no behavior change.",
+      "category": "fix",
+      "summaryHash": "88c2201182c8a2531b307decd7ccf43cb39ac749"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3563,
+      "title": "Test RemoteAlpaca camera reconnects and proxy shutdown",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3563",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-12T03:52:38Z",
+      "additions": 166,
+      "deletions": 63,
+      "changedFiles": 6,
+      "labels": [],
+      "summary": "Adds new automated tests for the RemoteAlpaca camera, which passes camera commands on to another Alpaca server. The tests confirm that a slow command left over from before a reconnect cannot leave stale information behind, such as an old image, exposure, guide pulse, or cooler setting. They also confirm that shutting down cleanly waits for any running command, and that a failed first connection reports the real error. Apart from small test-only hooks, the camera's behavior does not change, and the weekly check for untested code now has seven fewer blind spots.",
+      "category": "tests",
+      "summaryHash": "76451d19219917cfc5ba1fe6ea813c0e9d75bec4"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3560,
