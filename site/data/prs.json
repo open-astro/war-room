@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T01:10:13.041Z",
+  "generatedAt": "2026-12-13T03:08:28.005Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3604,
+      "title": "Keep the serial scan going past a throwing probe and log its skips",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3604",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-13T02:32:55Z",
+      "additions": 148,
+      "deletions": 13,
+      "changedFiles": 9,
+      "labels": [],
+      "summary": "When the server searches its USB serial ports for PrimaLuceLab and WandererAstro equipment, one misbehaving port no longer stops the whole search. That port is now skipped with a warning in the log, and the other devices are still found. The log also now explains why a port was skipped or counted without being checked, and records one line for each device found. These scan messages are filed under the vendor's name again, so filtering the log by vendor shows them. The code matches the description, and most of the change is new tests.",
+      "category": "fix",
+      "summaryHash": "b2f2821c068aafd2729984c61898746bbae5276a"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3597,
