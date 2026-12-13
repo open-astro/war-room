@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T23:12:19.996Z",
+  "generatedAt": "2026-12-13T00:11:03.978Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,38 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3595,
+      "title": "Share serial auto-detection across PrimaLuceLab and WandererAstro (issue #3580: 1 of 6)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3595",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-12T23:55:25Z",
+      "additions": 805,
+      "deletions": 1055,
+      "changedFiles": 48,
+      "labels": [],
+      "summary": "PrimaLuceLab devices (focuser, ALTO, GIOTTO, ECCO) and WandererAstro devices (cover, rotator, filter wheel, box) now find their USB serial ports with one shared search instead of separate copies. Plugged-in units are now found on higher-numbered ports (above 9) and on a second common type of USB port that WandererAstro previously missed, and devices are checked at the same time rather than one after another, so connecting is faster. WandererAstro drivers also remember which port they found and search again only if that port disappears or another device is using it. Anyone running several units of the same model should double-check their saved device numbers, because the order ports are listed in can shift; this was tested with simulated hardware only.",
+      "category": "refactor",
+      "summaryHash": "64c1c811b3fc1cc4debdd66de32804873ec399c2"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3594,
+      "title": "Use the shared jog check on OnStep and SynScan (ISSUE#3305 - 2)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3594",
+      "author": "pauleyj",
+      "base": "refactor/issue-3305-motion-owner",
+      "mergedAt": "2026-12-12T23:23:09Z",
+      "additions": 137,
+      "deletions": 92,
+      "changedFiles": 9,
+      "labels": [],
+      "summary": "OnStep and SynScan telescope mounts now use a shared safety rule that refuses a guiding nudge on an axis while that same axis is being moved by hand, so the two never fight over one motor. The other axis can still guide, and guiding on the hand-moved axis works again once the manual move is stopped or the slew is aborted. A failed stop no longer lifts the block. For SynScan, the error message shown in this case now says the axis is being moved manually, though the error type is unchanged. This was tested against simulated mounts only and finishes a two-part change that depends on an earlier PR.",
+      "category": "fix",
+      "summaryHash": "d9045d2b4078dae5d4101d596e4c8697f4fd1912"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3596,
