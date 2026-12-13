@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T07:05:08.495Z",
+  "generatedAt": "2026-12-13T12:00:54.606Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,66 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3609,
+      "title": "Use the shared serial scan for Gemini focusers, flat panels and power hubs (issue #3580: 2 of 6)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3609",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-13T11:58:47Z",
+      "additions": 164,
+      "deletions": 458,
+      "changedFiles": 16,
+      "labels": [
+        "enhancement",
+        "P4",
+        "L"
+      ],
+      "summary": "Automatic device detection for Gemini focusers, flat panels and power hubs now uses the project's shared search routine, so these devices are found even when plugged into higher-numbered USB ports (the old search stopped at port 9). If you run several Gemini units and pick them by position in the list, that position may change after upgrading, because a device that shows up under more than one name now counts once. Tested with simulated devices only, not real hardware.",
+      "category": "feature",
+      "summaryHash": "d950137463d9f09fdbf359b94c235a6166e0e71c"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3610,
+      "title": "Use the shared serial scan for QHY CFW3 and Q-Focuser (issue #3580: 4 of 6)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3610",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-13T11:58:15Z",
+      "additions": 121,
+      "deletions": 236,
+      "changedFiles": 10,
+      "labels": [
+        "enhancement",
+        "P4",
+        "L"
+      ],
+      "summary": "Automatic device detection for the QHY CFW3 filter wheel and the QHY Q-Focuser now uses the shared search routine, so these devices are found on higher-numbered USB ports and on both common USB port types. The shared search also gained a small addition so the filter wheel can still warn, before it starts, how many matching adapters it is about to check, since checking can reset other devices that use the same adapter chip. Saved positions in the device list may change after upgrading, and testing used simulated devices only.",
+      "category": "feature",
+      "summaryHash": "c0d796c3169643a3dabc75198da0996674a41f59"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3612,
+      "title": "Use the shared serial scan for Celestron NexStar, SynScan and OnStep (issue #3580: 6 of 6)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3612",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-13T11:57:58Z",
+      "additions": 244,
+      "deletions": 587,
+      "changedFiles": 21,
+      "labels": [
+        "enhancement",
+        "P4",
+        "L"
+      ],
+      "summary": "Automatic detection for Celestron NexStar, SynScan and OnStep telescope mounts now uses the shared search routine, completing the six-part effort to move all drivers onto it. Mounts on higher-numbered or previously skipped USB ports are now found, a mount that appears under two names no longer takes two slots in the list, and ports are checked at the same time instead of one after another, so slow ports no longer stack up their waiting time. Because a saved mount position may now point to a different mount, users should confirm the selected mount before moving the telescope. Testing used simulated devices only, with no real mounts.",
+      "category": "feature",
+      "summaryHash": "8f62d1dd440f36b2bfa30cf3a577551ecb6511ca"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3607,
