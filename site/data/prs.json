@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T12:00:54.606Z",
+  "generatedAt": "2026-12-13T17:55:49.091Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,24 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3615,
+      "title": "Make OnStep rate offsets read-only and drop the rate-offset model",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3615",
+      "author": "kern2011",
+      "base": "main",
+      "mergedAt": "2026-12-13T17:54:29Z",
+      "additions": 1087,
+      "deletions": 2235,
+      "changedFiles": 13,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Apps can no longer set small tracking-speed adjustments (such as the ones used to follow a comet) on OnStep telescope mounts. The mounts still report their current adjustment, but a request to change it is now refused as unsupported. The mount firmware applies these adjustments slowly over several seconds, and the old workaround estimated the telescope's position, drifted away from where the mount really was, and still failed the standard compatibility test. Now the driver reports the mount's real measured position, and a real mount (TeSeek HM-17) passes the full test with no problems. This is a breaking change for anyone who used the feature on OnStep. The visible changes match the description, though the main driver code was not shown. The shared position-estimating code is not deleted entirely, because another driver still uses it, and some unused leftovers are noted for later cleanup.",
+      "category": "fix",
+      "summaryHash": "67c84e15df6af4e4f4d6a665c524b64df632b10a"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3609,
