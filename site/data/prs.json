@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T05:07:04.943Z",
+  "generatedAt": "2026-12-13T07:05:08.495Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,24 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3607,
+      "title": "fix(primalucelab): wait 250 ms after an arrival before the next focuser move (#3600)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3607",
+      "author": "df1nrr",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-13T07:03:42Z",
+      "additions": 90,
+      "deletions": 1,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes a problem where a PrimaLuceLab SESTO SENSO 3 SC focuser would crawl at about 14 steps per second instead of about 2500 when told to move again right after finishing a move. Because of this, the standard compatibility checker timed out, and back-to-back moves during autofocus could be slowed down as well. The bridge now waits until a quarter of a second has passed since the focuser arrived before sending the next move. Moves that don't immediately follow an arrival still go out right away. The code matches the description, and the change was confirmed on real hardware, where the return move dropped from over 300 seconds to about 18.",
+      "category": "fix",
+      "summaryHash": "8d694226e079ab004996f8cad6789da99398b325"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3611,
