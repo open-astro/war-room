@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T22:55:00.469Z",
+  "generatedAt": "2026-12-13T23:49:53.823Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,106 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3626,
+      "title": "fix(connect): raise a failed Connect's error on GET Connecting for 30 s only (#3619)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3626",
+      "author": "df1nrr",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-13T23:34:37Z",
+      "additions": 86,
+      "deletions": 8,
+      "changedFiles": 7,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "When a device fails to connect, that failure is now reported for only 30 seconds before it clears on its own. Before, the old failure stayed until someone tried again or disconnected, so a later client that checked the connection status first, like the ConformU testing tool, saw the stale error and gave up without trying. The client that made the failed attempt still sees the error in time, and the management page keeps the last failure reason. The change was confirmed on real hardware and comes with a new automated test.",
+      "category": "fix",
+      "summaryHash": "239275cde9eda2fc2f32ca61a6ba1f2e396131be"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3627,
+      "title": "Validate Celestron CGX over direct USB and SkyPortal Wi-Fi on 7.0.0-beta.2",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3627",
+      "author": "pauleyj",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-13T23:05:15Z",
+      "additions": 799,
+      "deletions": 741,
+      "changedFiles": 7,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Refreshes the published test reports for the Celestron CGX mount, now run on the 7.0.0-beta.2 release candidate over both a direct USB cable and SkyPortal Wi-Fi. Both repeat runs passed every check, and the related documentation and notes were updated to match. No driver code changed. The first run on each connection type hit a known, occasional tracking failure that is still open, and the larger CGX-L mount was not tested on real hardware.",
+      "category": "docs",
+      "summaryHash": "bf2244cc16108b3aa518d4e983f7eae2c3e31454"
+    },
+    {
+      "repo": "open-astro/openastro-touptek-stellavita",
+      "number": 5,
+      "title": "Bluetooth: unblock rfkill on boot (Pi 4/CM4 radio comes up soft-blocked)",
+      "url": "https://github.com/open-astro/openastro-touptek-stellavita/pull/5",
+      "author": "joeytroy",
+      "base": "stellavita-initial-image",
+      "mergedAt": "2026-12-13T22:56:39Z",
+      "additions": 20,
+      "deletions": 0,
+      "changedFiles": 1,
+      "labels": [],
+      "summary": "Fixes Bluetooth not working on Raspberry Pi 4 and CM4 based devices with the newer 6.18 system kernel, where the Bluetooth radio started up switched off and could not be turned on. The setup script now adds a small startup step that switches the radio on automatically whenever Bluetooth hardware is detected. It was tested on a ZWO ASIAIR Pro, where Bluetooth came up working and found nearby devices.",
+      "category": "fix",
+      "summaryHash": "a018afa435050f7d06c3612563924420254a706e"
+    },
+    {
+      "repo": "open-astro/openastro-zwo-asiar-plus-cm4",
+      "number": 5,
+      "title": "Bluetooth: unblock rfkill on boot (Pi 4/CM4 radio comes up soft-blocked)",
+      "url": "https://github.com/open-astro/openastro-zwo-asiar-plus-cm4/pull/5",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-13T22:56:35Z",
+      "additions": 20,
+      "deletions": 0,
+      "changedFiles": 1,
+      "labels": [],
+      "summary": "Fixes Bluetooth not working on this device with the newer 6.18 system kernel, where the Raspberry Pi 4/CM4 Bluetooth radio started up switched off. The setup script now adds a startup step that switches the radio on automatically whenever Bluetooth hardware is detected. This is the same change made in the other OpenAstro device images. It was tested on a ZWO ASIAIR Pro rather than on this exact device.",
+      "category": "fix",
+      "summaryHash": "a018afa435050f7d06c3612563924420254a706e"
+    },
+    {
+      "repo": "open-astro/openastro-zwo-asiar-pro",
+      "number": 2,
+      "title": "Bluetooth: unblock rfkill on boot (Pi 4/CM4 radio comes up soft-blocked)",
+      "url": "https://github.com/open-astro/openastro-zwo-asiar-pro/pull/2",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-13T22:56:31Z",
+      "additions": 20,
+      "deletions": 0,
+      "changedFiles": 1,
+      "labels": [],
+      "summary": "Fixes Bluetooth not working on the ZWO ASIAIR Pro with the newer 6.18 system kernel, where the Bluetooth radio started up switched off and could not be used. The setup script now adds a startup step that switches the radio on automatically whenever Bluetooth hardware is detected. It was tested on this exact device, where Bluetooth came up working.",
+      "category": "fix",
+      "summaryHash": "a018afa435050f7d06c3612563924420254a706e"
+    },
+    {
+      "repo": "open-astro/openastro-raspberrypi",
+      "number": 8,
+      "title": "Bluetooth: unblock rfkill on boot (Pi 4/CM4 radio comes up soft-blocked)",
+      "url": "https://github.com/open-astro/openastro-raspberrypi/pull/8",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-13T22:56:26Z",
+      "additions": 20,
+      "deletions": 0,
+      "changedFiles": 1,
+      "labels": [],
+      "summary": "Fixes Bluetooth not working on Raspberry Pi 4 and CM4 boards with the newer 6.18 system kernel, where the radio started up switched off. The setup script now adds a startup step that switches Bluetooth on automatically whenever the hardware is detected, without affecting the Pi 5, which already worked. This is the same change made in the other OpenAstro device images.",
+      "category": "fix",
+      "summaryHash": "a018afa435050f7d06c3612563924420254a706e"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3623,
