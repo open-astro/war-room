@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T03:08:28.005Z",
+  "generatedAt": "2026-12-13T05:07:04.943Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,64 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3611,
+      "title": "Use the shared serial scan for SV241, Celestron dew heaters and Deep Sky Dad (issue #3580: 5 of 6)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3611",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-13T05:04:00Z",
+      "additions": 112,
+      "deletions": 263,
+      "changedFiles": 11,
+      "labels": [
+        "enhancement",
+        "P4",
+        "L"
+      ],
+      "summary": "Automatic device detection for the SVBONY SV241 power box, the Celestron dew heater controller and Deep Sky Dad flat panels now uses the project's shared port search. That search looks past the first ten USB ports and also finds units that have no friendly system name, so a second identical device plugged in can now be found. Each driver still checks that a device really is what it expects before using it. People running several units of the same model should check which unit is selected after upgrading, because the search order can change. This has been tested only with simulated devices, not real hardware.",
+      "category": "refactor",
+      "summaryHash": "58a40bd9caefffb9e08e63dce4b548d9bdd6a46b"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3608,
+      "title": "Use the shared serial scan for iOptron mounts, iEAF, iEFW and iFR (issue #3580: 3 of 6)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3608",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-13T05:01:59Z",
+      "additions": 148,
+      "deletions": 470,
+      "changedFiles": 16,
+      "labels": [
+        "enhancement",
+        "P4",
+        "L"
+      ],
+      "summary": "Automatic detection of iOptron mounts and of the iEAF, iEFW and iFR accessories now uses the shared port search, so it no longer stops after the first ten USB ports and finds more adapters. The mount now checks several possible ports at the same time instead of one after another. The mount, iEAF and iEFW searches also count a port with several names only once. Because of that, and because more ports are now checked, people with more than one unit should confirm the right one is selected after upgrading. This was tested only with simulated devices, and the change also slightly loosens an internal duplicate-code limit.",
+      "category": "refactor",
+      "summaryHash": "46b5efade7b44d316bb2bc16f988afd77eef96a1"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3606,
+      "title": "fix(primalucelab): accept the ARCO's move answer without the MOVE_ABS level (#3598)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3606",
+      "author": "df1nrr",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-13T04:43:34Z",
+      "additions": 39,
+      "deletions": 6,
+      "changedFiles": 6,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes a problem where every move and Sync on the PrimaLuceLab ARCO rotator froze for about one second. The rotator confirms a move in a slightly shorter format than the request, and the software had been throwing that reply away as belonging to some other command, then waiting until it gave up. The software now accepts this shorter reply while still ignoring replies meant for other commands. Moves are back to finishing in a fraction of a second, which was confirmed on real hardware with the ASCOM conformance checker.",
+      "category": "fix",
+      "summaryHash": "da1c32f8604ddfc6fcec1e4629703de7ee56af23"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3604,
