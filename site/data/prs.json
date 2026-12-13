@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T00:11:03.978Z",
+  "generatedAt": "2026-12-13T01:10:13.041Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,54 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3597,
+      "title": "Run weekly iOptron mutation tests in nineteen measured shards (#3149)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3597",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-13T01:01:56Z",
+      "additions": 12575,
+      "deletions": 2260,
+      "changedFiles": 27,
+      "labels": [],
+      "summary": "Adds a weekly automated check that deliberately introduces small errors into the iOptron mount and accessory code and confirms the tests catch them, now covering about 3,900 cases that were previously unchecked, split into nineteen separate jobs. To make this work, it adds 177 new tests that close real gaps, makes several unreliable tests dependable, stops some tests from hanging forever, and records a list of known, accepted misses so the weekly job only fails on new ones. This is internal test and automation work; it does not change how the iOptron drivers themselves behave.",
+      "category": "tests",
+      "summaryHash": "7bf39b01e058998906483c6cba3aee90c458d81f"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3588,
+      "title": "Run fresh ZWO AM sequences nightly and reduce failures for replay",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3588",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-13T00:58:07Z",
+      "additions": 369,
+      "deletions": 33,
+      "changedFiles": 7,
+      "labels": [],
+      "summary": "Adds a nightly automated job that runs the ZWO AM mount test through 128 new random sequences of commands each night, instead of only the three fixed sequences used for every pull request. When a sequence fails, the job trims it down to the fewest steps that still show the problem and saves them so a developer can replay the failure on their own machine. While building this, the author also fixed a timing problem in the test itself that showed up after reconnects followed by a GoTo. This is test infrastructure only; the mount driver's behavior is not changed.",
+      "category": "tests",
+      "summaryHash": "075914b82ae516e7507fd3521536e3431758a9d8"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3593,
+      "title": "Refuse guide pulses on a manually driven axis in MotionOwner (ISSUE#3305 - 1)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3593",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-13T00:25:46Z",
+      "additions": 600,
+      "deletions": 504,
+      "changedFiles": 26,
+      "labels": [],
+      "summary": "Telescope mounts now consistently refuse a guiding nudge on an axis that is currently being moved by hand, and the other axis can still be guided. This rule now lives in one shared place used by seven mount brands instead of each brand checking it separately. Along the way, Sky-Watcher's handling of hand moves that are stopping was tightened, and Bisque now makes sure a disconnect stops a hand move that is just starting. This helps avoid guiding software fighting with manual control and makes behavior the same across brands. The diff for Celestron mostly shows documentation and a test update, and the description doesn't list Celestron among its driver changes, so it is unclear how much its driver changed.",
+      "category": "fix",
+      "summaryHash": "3f6dfb05b084a179afd5405a66453ba05d7c86cb"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3595,
