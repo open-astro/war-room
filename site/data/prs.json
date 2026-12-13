@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T17:55:49.091Z",
+  "generatedAt": "2026-12-13T18:55:10.531Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,42 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3613,
+      "title": "fix(primalucelab): name the missing 12 V supply when an ALTO Connect fails (#3601)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3613",
+      "author": "df1nrr",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-13T18:35:48Z",
+      "additions": 82,
+      "deletions": 9,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "When a PrimaLuceLab ALTO telescope cover fails to connect because its 12 V power supply is unplugged, the error now says so and tells the user to plug it in. Before, it said the device 'did not answer', which looked like a broken connection. Other failed first checks now also report their actual reason. The change covers only the ALTO; the similar GIOTTO device has the same weakness and was left as is, and the fix has not yet been tried on a real ALTO without power.",
+      "category": "fix",
+      "summaryHash": "c41356ab6cecc384cafe26f4987a68bcfd6072c7"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3602,
+      "title": "Validate PrimaLuceLab, Deep Sky Dad, SVBONY and OpenWeather drivers on 7.0.0-beta.2",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3602",
+      "author": "df1nrr",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-13T17:55:51Z",
+      "additions": 2309,
+      "deletions": 2310,
+      "changedFiles": 16,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This adds fresh compatibility test results showing that 14 devices (PrimaLuceLab focusers, rotator, covers and weather sensor, plus Deep Sky Dad, SVBONY and OpenWeather) pass the standard ASCOM checks cleanly on the 7.0 beta. These results replace older ones from earlier versions and give the 7.0 release the up-to-date evidence it needs. No code changed. One device (SESTO SENSO 3 SC) still needs a clean re-run after missing a speed target by 2 milliseconds, and the ALTO-3 models were not tested.",
+      "category": "docs",
+      "summaryHash": "6474149a9019c708e3bd0928877ed28dcda3a2a7"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3615,
