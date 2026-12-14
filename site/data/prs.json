@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T12:42:10.993Z",
+  "generatedAt": "2026-12-14T14:40:37.306Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3647,
+      "title": "Validate the ToupTek ATR2600M thermal switch on 7.0",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3647",
+      "author": "joeytroy",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-14T14:26:21Z",
+      "additions": 266,
+      "deletions": 262,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "This records that the ToupTek thermal switch for the ATR2600M camera (which controls the camera's dew heater, fan and light) passed its checks for the 7.0 release. It passed the standard compatibility test with no errors. In a test where the USB cable was unplugged, it reported a fault right away, marked itself disconnected 30 seconds later, and reconnected cleanly once plugged back in. No program code changed, only test reports and documentation, and this completes the ToupTek half of the 7.0 thermal switch test plan alongside the separate Player One work.",
+      "category": "docs",
+      "summaryHash": "70974e57567201cb5e7fceb20a07f365da68d2ab"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3648,
