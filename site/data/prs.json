@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T16:39:25.411Z",
+  "generatedAt": "2026-12-14T17:38:18.931Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3657,
+      "title": "Validate the WandererBox Pro V3 on 7.0 and land the auto-detect scan's frame in the Connect",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3657",
+      "author": "joeytroy",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-14T17:28:58Z",
+      "additions": 1740,
+      "deletions": 1318,
+      "changedFiles": 21,
+      "labels": [],
+      "summary": "Connecting to a WandererBox Pro V3 with automatic port detection is now much faster, dropping from about 5-7 seconds to under 2 seconds. Before, the connection waited for a second status message from the device after the search had already read one, which pushed it past the standard 5-second limit in the ASCOM compliance test (ConformU), so the test failed. Now the status message read during the search is reused when it is still fresh, and the search also stops once it finds the wanted device instead of checking every remaining port. The same speedup covers the related WandererCover, filter wheel and rotator devices, and the PR also records the passing hardware test results for the 7.0 release.",
+      "category": "fix",
+      "summaryHash": "ede8b06b43955955134ec87f907477151c926fba"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3656,
