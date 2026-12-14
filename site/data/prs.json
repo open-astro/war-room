@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T07:46:22.013Z",
+  "generatedAt": "2026-12-14T08:45:28.209Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,24 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3652,
+      "title": "iOptron mutation tests: the #3597 review follow-ups (#3618)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3652",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-14T08:29:04Z",
+      "additions": 113,
+      "deletions": 39,
+      "changedFiles": 8,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This is an internal test-only change for the iOptron mount and guide camera support, following up on review notes from an earlier pull request. Some tests used to wait a fixed amount of time and now wait for the actual event instead. That makes one of them about 2 seconds faster on each of the many repeated test runs and makes the checks more reliable at catching mistakes. When a test times out or a hidden test hook never runs, it now fails with a message that says exactly what went wrong instead of a vague timeout. The only non-test code added is a small read-only helper used by the tests, and the diff matches what the description claims.",
+      "category": "tests",
+      "summaryHash": "94976505faf43ff422abe607c3f3790441dd70d8"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3643,
