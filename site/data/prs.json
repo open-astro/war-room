@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T03:49:36.816Z",
+  "generatedAt": "2026-12-14T04:48:54.766Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,25 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3642,
+      "title": "OnStep 7.0: read Alt/Az back after a sync and read the home flags at connect (backport #3628, #3630)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3642",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-14T03:51:03Z",
+      "additions": 269,
+      "deletions": 43,
+      "changedFiles": 7,
+      "labels": [
+        "bug",
+        "safe-to-review"
+      ],
+      "summary": "This brings two OnStep telescope fixes, already on the main development line, to the 7.0 release. After syncing the telescope to a position, the reported altitude and azimuth now update right away instead of lagging for up to two seconds. The home-position settings are now read once when connecting, so the first 'find home' over Wi-Fi no longer runs slower than the expected one-second target. The change also adjusts the simulated test mount so the 7.0-only rate-offset behavior still passes. The changelog includes an entry about a Wi-Fi compatibility report that was deliberately not brought over, because that report was run on the main version rather than 7.0.",
+      "category": "fix",
+      "summaryHash": "79d4a008e4b4930873dbb4f6c3efbc0f92db9fab"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3638,
