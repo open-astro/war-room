@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T01:51:35.088Z",
+  "generatedAt": "2026-12-14T02:50:44.261Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,72 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3636,
+      "title": "Wait for iOptron stop checks before advancing the fake clock",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3636",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-14T02:41:52Z",
+      "additions": 180,
+      "deletions": 188,
+      "changedFiles": 6,
+      "labels": [],
+      "summary": "Internal test fix only. Automated tests for stopping an iOptron telescope mid-move sometimes failed at random on busy test machines, because the test's simulated clock could run ahead before the part that double-checks the mount had stopped was ready. The tests now wait for that check to be ready at each step, and the same waiting logic is shared across several related test files. Nothing changes in how the driver behaves for users.",
+      "category": "tests",
+      "summaryHash": "65aef5115e2f457470d6648e7d490861266acd24"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3630,
+      "title": "OnStep: read the home flags at connect; add the HM-17 Wi-Fi ConformU report",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3630",
+      "author": "kern2011",
+      "base": "main",
+      "mergedAt": "2026-12-14T02:27:23Z",
+      "additions": 566,
+      "deletions": 25,
+      "changedFiles": 7,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "OnStep telescope mounts now read two mount-build settings once when connecting, instead of during the first 'find home' command. Over Wi-Fi those reads were slow enough that finding home took 1.19 seconds, missing its 1-second target; it now takes about 0.23 seconds. The PR also adds a passing official conformance test report for the TeSeek HM-17 mount over Wi-Fi, the first real-hardware proof of the network connection, and updates the supported-drivers list to match. Connecting now sends two extra reads, but it still finished well within the allowed time.",
+      "category": "fix",
+      "summaryHash": "7127ecb0135043809890155106c61eb89c2545ae"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3637,
+      "title": "Find a pulled ToupTek AAF, AFW or thermal switch lost (#3635)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3637",
+      "author": "joeytroy",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-14T02:24:24Z",
+      "additions": 437,
+      "deletions": 98,
+      "changedFiles": 20,
+      "labels": [],
+      "summary": "When the USB cable was pulled from a ToupTek AAF focuser, the software kept reporting it as connected at position 0, so users saw a wrong position and no warning. Each status check now also asks the device for its firmware version, which does fail when the device is unplugged, so a pulled focuser is flagged as faulty within a fraction of a second and treated as disconnected after 30 seconds. The same check was added to the ToupTek filter wheel and the cooled-camera thermal switch, but those were not cable-tested on real hardware. Models that don't support the check are detected when connecting and simply skip it, and a fresh hardware conformance report for the focuser is included.",
+      "category": "fix",
+      "summaryHash": "80f4cd6993ff1bf20da9454f9bbd804c00d738e2"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3634,
+      "title": "Guard telescope MoveAxis starts and confirm only sent SynScan rates",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3634",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-14T01:57:43Z",
+      "additions": 159,
+      "deletions": 74,
+      "changedFiles": 13,
+      "labels": [],
+      "summary": "Seven telescope mount drivers now reliably reserve an axis as soon as a manual 'move axis' command starts, so a guiding nudge on the same axis is refused even before the mount has replied. For SynScan mounts this also fixes a bug where a manual move could be marked as running even if the command was never actually sent, which could block later guiding. New tests cover both cases, though they use simulated mounts only, with no testing on real hardware.",
+      "category": "fix",
+      "summaryHash": "40804a5e085def611be37318c2eee687afb17d25"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3633,
