@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T11:43:00.858Z",
+  "generatedAt": "2026-12-14T12:42:10.993Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3648,
+      "title": "Validate the Altair ALTAIR662M2 on 7.0",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3648",
+      "author": "joeytroy",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-14T12:00:33Z",
+      "additions": 300,
+      "deletions": 290,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "This records that the Altair ALTAIR662M2 camera passed testing on the upcoming 7.0 release, with a clean result on the standard compatibility checker and no errors or warnings. The maintainer also unplugged the camera's cable on the test rig, both while it was idle and partway through an exposure. In both cases the software noticed right away, failed the exposure with a clear reason, and reconnected about a second after the cable went back in. No software changed; only test reports and documentation were updated, and this closes out the 7.0 test item for this camera.",
+      "category": "docs",
+      "summaryHash": "ad9577e3ef82c624d3884f4b443ba221e7baa221"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3653,
