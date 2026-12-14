@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T14:40:37.306Z",
+  "generatedAt": "2026-12-14T16:39:25.411Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,72 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3656,
+      "title": "Validate the ZWO EFW on 7.0",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3656",
+      "author": "joeytroy",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-14T15:47:43Z",
+      "additions": 148,
+      "deletions": 144,
+      "changedFiles": 7,
+      "labels": [],
+      "summary": "Records that the ZWO filter wheel passed its 7.0 release checks on real hardware: the standard compatibility test ran clean, and after a pulled USB cable the wheel showed as disconnected right away and came back with a single reconnect. The same testing showed that notes for the iOptron and WandererAstro filter wheels were wrong: filter names are saved, but focus offsets set by a client are lost when the server restarts. Those notes are now corrected. Only reports, documentation and code comments changed, so wheel behavior is the same, and the lost-offsets limitation remains.",
+      "category": "docs",
+      "summaryHash": "5b24249124185570d237a67238da256ba2825899"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3655,
+      "title": "Have /conformu rewrite the lines that described a replaced report",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3655",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-14T15:14:50Z",
+      "additions": 42,
+      "deletions": 2,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "Updates the automated helper that runs hardware compatibility tests. When a new test report replaces an old one, the helper now finds every other note that still describes the old report, rewrites it as history, and re-checks any figures quoted from it. All five 7.0 validation pull requests from the day before needed extra review rounds because of leftover outdated lines like these. This changes only the helper's instructions, not the product itself.",
+      "category": "chore",
+      "summaryHash": "7c334197e030bf6a6d117868f55bb45c756300a3"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3650,
+      "title": "Validate the ToupTek AFW-M on 7.0",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3650",
+      "author": "joeytroy",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-14T15:08:30Z",
+      "additions": 146,
+      "deletions": 142,
+      "changedFiles": 6,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Records the 7.0 release checks for the ToupTek AFW-M filter wheel. The standard compatibility test passed cleanly. After a pulled USB cable, the wheel reported a fault within a few seconds, showed as disconnected 30 seconds later, and came back with a reconnect. Because the cable-pull test is now recorded, the wheel's status for handling lost connections is upgraded to fully adopted. The known reconnect hang was seen again in 7 of 12 cycles: moves stalled for 15 seconds and needed a disconnect and reconnect to recover. That problem is documented here, not fixed. The change also updates a code comment so it quotes the new slowest move time (6.0 s instead of 5.2 s), which the description does not mention. It is meant to merge after #3647.",
+      "category": "docs",
+      "summaryHash": "92e13ebfa347cb57acac09a5de77f6c97ab916bf"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3651,
+      "title": "Validate the WandererAstro Rotator Mini V2 on 7.0",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3651",
+      "author": "joeytroy",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-14T14:43:53Z",
+      "additions": 168,
+      "deletions": 164,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "Records the 7.0 release checks for the WandererAstro Rotator Mini V2. The standard compatibility test passed cleanly. Unlike 6.0, a USB cable pulled during a move now shows the rotator as disconnected within a millisecond. If the cable is pulled while the rotator is idle, the loss is only noticed at the next command. Both cases recovered with a reconnect. Two planned checks could not run: one needed a second USB adapter, and the other needs newer rotator firmware. The documentation now names the 7.0 run as the current report and keeps the older 6.0 run as history. No code changed.",
+      "category": "docs",
+      "summaryHash": "310643524bbe06b2722ec2118da22e3e99175ed8"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3647,
