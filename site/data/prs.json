@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T02:50:44.261Z",
+  "generatedAt": "2026-12-14T03:49:36.816Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,56 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3638,
+      "title": "Faster Celestron test binary for the weekly Mull run (#3274)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3638",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-14T03:42:11Z",
+      "additions": 161,
+      "deletions": 80,
+      "changedFiles": 6,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Internal test-only change: the automated tests for Celestron telescope mounts now run about 45% faster (roughly 1000 seconds down to about 540 on the test board). Most of the time was spent with the pretend mounts used in testing leaving the software waiting for replies that never came, so the fakes now answer properly and a few deliberate waits were shortened or ended early. Nothing the tests check was removed and the real driver is unchanged. The aim is to make a weekly deep-testing run for Celestron affordable.",
+      "category": "tests",
+      "summaryHash": "8ef578c18b0278820a4bcc985a0d517fce683582"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3641,
+      "title": "Faster Sky-Watcher test binary for the weekly Mull run (#3274)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3641",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-14T03:27:37Z",
+      "additions": 987,
+      "deletions": 461,
+      "changedFiles": 14,
+      "labels": [],
+      "summary": "Internal test-only change: the automated tests for Sky-Watcher telescope mounts, previously the slowest of the five mount brands, now run about 2.5 times faster. Many tests that used to wait in real time for the mount to move or for a silent connection to time out now use a simulated clock or a simulated quiet connection, so those waits pass almost instantly. One stress test runs 12 passes instead of 40, and the real driver is unchanged. This prepares Sky-Watcher for the weekly deep-testing run.",
+      "category": "tests",
+      "summaryHash": "4b537453eca2103ff7facf8ec03aac4be94808aa"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3640,
+      "title": "Faster ZWO test binary for the weekly Mull run (#3274)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3640",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-14T03:13:13Z",
+      "additions": 91,
+      "deletions": 27,
+      "changedFiles": 8,
+      "labels": [],
+      "summary": "Internal test-only change: the automated tests for ZWO mounts now run about 21% faster (roughly 558 seconds down to 438). Tests that waited on long timeouts, small simulated-clock steps, or background tasks that had already finished now use shorter or smarter waits, and one repeated shutdown test runs 8 rounds instead of 25. The real driver is unchanged, and the change gets ZWO ready for the weekly deep-testing run.",
+      "category": "tests",
+      "summaryHash": "88b2932d7a0b16756076732acb510feea510c2e6"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3636,
@@ -63,9 +113,9 @@
       "deletions": 98,
       "changedFiles": 20,
       "labels": [],
-      "summary": "When the USB cable was pulled from a ToupTek AAF focuser, the software kept reporting it as connected at position 0, so users saw a wrong position and no warning. Each status check now also asks the device for its firmware version, which does fail when the device is unplugged, so a pulled focuser is flagged as faulty within a fraction of a second and treated as disconnected after 30 seconds. The same check was added to the ToupTek filter wheel and the cooled-camera thermal switch, but those were not cable-tested on real hardware. Models that don't support the check are detected when connecting and simply skip it, and a fresh hardware conformance report for the focuser is included.",
+      "summary": "Fixes a problem where unplugging a ToupTek focuser left it showing as connected and reporting a position of 0, with no error. The vendor's software kept answering with fake zeros after the cable was pulled, so the driver now also reads the device's firmware version on every status check, which does fail when the device is gone. A pulled focuser now reports a fault within a fraction of a second and is marked disconnected after 30 seconds, and the same check was added to the ToupTek filter wheel and camera cooling switch. Devices that don't support the firmware read at connection time are never checked this way, so they aren't mistaken for unplugged. The PR also includes new tests, updated documentation, and a fresh compatibility test report for the focuser.",
       "category": "fix",
-      "summaryHash": "80f4cd6993ff1bf20da9454f9bbd804c00d738e2"
+      "summaryHash": "840bc84a52f054d2763848555f5febc41568bfc7"
     },
     {
       "repo": "open-astro/AlpacaBridge",
