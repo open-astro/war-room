@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T06:47:11.861Z",
+  "generatedAt": "2026-12-14T07:46:22.013Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,24 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3643,
+      "title": "Find pulled Player One devices lost and stop a Phoenix wheel pull crashing the server (#3639, #3644)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3643",
+      "author": "joeytroy",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-14T06:50:34Z",
+      "additions": 2102,
+      "deletions": 815,
+      "changedFiles": 32,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "When a Player One camera or its heater/fan switch is unplugged, the server now correctly reports it as disconnected. Before, the switch kept claiming to be connected for as long as the cable was out, and the camera did too once anything rescanned for cameras. The fix also stops the whole server from crashing when a Player One Phoenix filter wheel is unplugged: the server now checks the wheel is still plugged in before sending it each command, and reports it lost right away. Beyond what the description lists, the change also adjusts how the ZWO driver libraries are built in, so the Player One wheel software uses its own USB code instead of ZWO's copy. It also adds tests and updates documentation and test reports.",
+      "category": "fix",
+      "summaryHash": "3fdd64db4f0bef9e801f73f8fd4d0888ddfbd7fc"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3645,
