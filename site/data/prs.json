@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T04:48:54.766Z",
+  "generatedAt": "2026-12-14T06:47:11.861Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,40 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3645,
+      "title": "Filter temporary destructor calls before weekly Mull mutation testing",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3645",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-14T06:25:07Z",
+      "additions": 147,
+      "deletions": 1624,
+      "changedFiles": 21,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This is an internal testing improvement with no change to the drivers themselves. The weekly automated check that measures how well the tests catch bugs was producing false alarms: when it tried removing a routine cleanup step, it wrongly reported that important device-registration code was untested. A small add-on now tells the checker to skip these automatic cleanup steps while still testing real code on the same lines, and a quick self-check confirms it is set up correctly before each weekly run. As a result, 178 entries that had been kept on a list of known false alarms were removed; the first full weekly run after merging still needs to confirm the results.",
+      "category": "ci",
+      "summaryHash": "d245788e81ddb59ce3f1af8351fd326ca7e1eeeb"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3649,
+      "title": "Validate the ZWO CAA on 7.0",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3649",
+      "author": "joeytroy",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-14T05:52:29Z",
+      "additions": 163,
+      "deletions": 159,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "The ZWO CAA camera rotator has been tested on real hardware for the 7.0 release and passed the official ASCOM compatibility check with no errors, warnings or timing problems. A cable-pull test also passed: when the USB cable was unplugged, the driver noticed right away and reported the rotator as disconnected, and after plugging it back in, one Connect brought it back at the same angle. The test also confirmed that connecting to the rotator does not make it move. Only the test report and documentation changed, with no code changes.",
+      "category": "docs",
+      "summaryHash": "5ce950990bd33e795db5f4cc433ae9abdf1c961a"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3642,
