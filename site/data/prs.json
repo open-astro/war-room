@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T08:45:28.209Z",
+  "generatedAt": "2026-12-14T11:43:00.858Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,38 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3653,
+      "title": "Fix the #3625 nightly failures and the iOptron site-write flake",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3653",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-14T11:29:21Z",
+      "additions": 27,
+      "deletions": 1,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "This fixes the automated test failures that turned the nightly build red and made one check on the main branch fail at random. It has three parts: a compiler warning about two-axis mount movement that was a false alarm is silenced, one network test is skipped in a special error-checking build where the checking tool itself gives a false alarm, and a mount-movement test now waits for the simulated mount to finish moving before it checks the position. It does not change how the server behaves for users. It matters because a red nightly stops the nightly install package from being published, and a randomly failing check makes every other pull request's results harder to trust.",
+      "category": "tests",
+      "summaryHash": "763f5cd7071668d5207ccdd5db7fb526a1f65e64"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3646,
+      "title": "Validate the ToupTek ATR2600M and GPCMOS01200KPF on 7.0",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3646",
+      "author": "joeytroy",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-14T11:22:59Z",
+      "additions": 585,
+      "deletions": 583,
+      "changedFiles": 6,
+      "labels": [],
+      "summary": "This records the 7.0 release test results for two ToupTek cameras, the ATR2600M and the GPCMOS01200KPF. Both passed the standard ASCOM compatibility check with no errors. On real hardware, unplugging the USB cable while the camera was idle or in the middle of an exposure was noticed within about 11 milliseconds, the exposure failed with a clear reason, and plugging back in and reconnecting worked in under a second. It also notes a known quirk that it does not fix: the first temperature reading right after the camera is powered on shows 0.0. Only documentation and test reports changed, and this closes the 7.0 ToupTek camera test plan.",
+      "category": "docs",
+      "summaryHash": "253b25c16bac997ac8bf4b5451a0d2d744eacdbf"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3652,
