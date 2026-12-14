@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T23:49:53.823Z",
+  "generatedAt": "2026-12-14T00:52:13.517Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,42 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3628,
+      "title": "OnStep: read Alt/Az back after a sync so they are not stale",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3628",
+      "author": "kern2011",
+      "base": "main",
+      "mergedAt": "2026-12-14T00:28:19Z",
+      "additions": 182,
+      "deletions": 21,
+      "changedFiles": 5,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "For OnStep telescope mounts, the altitude and azimuth readings now update right away after you sync the mount to a new position, instead of showing the old values for up to two seconds. The driver now asks the mount for its full position once right after each successful sync, as it already did at the end of a slew. This fixes a misleading result in the standard compatibility test, where a one-degree sync looked like a tiny move. The code matches the description; it has passed automated tests but has not yet been rechecked on the real mount.",
+      "category": "fix",
+      "summaryHash": "0dcd885bf51136dbdaa7ac519cb41d27237dacee"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3629,
+      "title": "Fix CGX Tracking after idle AbortSlew calls over USB and SkyPortal Wi-Fi",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3629",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-14T00:26:26Z",
+      "additions": 951,
+      "deletions": 743,
+      "changedFiles": 12,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes a Celestron CGX mount problem, over both USB and Wi-Fi, where turning tracking on right after a stop command could be wrongly refused while the stop was still wrapping up. Tracking, tracking-speed and sync requests now wait briefly (up to a tenth of a second) for the stop to finish, while new slews, parking and homing are still refused during that moment. One behavior change: if a stop actually failed, the mount now refuses to start tracking until the problem clears, though tracking can still be turned off. Most of the large line count comes from replacing the saved compatibility test reports from successful runs on a real CGX mount.",
+      "category": "fix",
+      "summaryHash": "42b8088584b9ff4d56154accca5419c11927a69d"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3626,
