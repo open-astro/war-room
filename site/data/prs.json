@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T00:52:13.517Z",
+  "generatedAt": "2026-12-14T01:51:35.088Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3633,
+      "title": "Fix the SynScan tracking-off landing regression in 7.0 CI",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3633",
+      "author": "pauleyj",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-14T01:36:38Z",
+      "additions": 16,
+      "deletions": 8,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "This is a test-only fix for an automated test that sometimes failed on the 7.0 release line. The test checks how the telescope driver for SynScan mounts finishes a right ascension (east-west) move when tracking is off. The test used to rely on the simulated mount drifting off target, which didn't always happen in time. The simulated mount now stays slightly off target so the driver always has to make a second correction, and the test also checks that this correction comes to a full stop and that tracking isn't switched on again. The real driver is unchanged and nothing changes for users.",
+      "category": "tests",
+      "summaryHash": "97032e16e86b03ec3d606257c41e3de026def960"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3628,
