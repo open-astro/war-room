@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T14:20:31.529Z",
+  "generatedAt": "2026-12-15T19:16:21.112Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3694,
+      "title": "Run weekly ZWO mutation tests across both test suites (#3674)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3694",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-15T18:36:31Z",
+      "additions": 10743,
+      "deletions": 15,
+      "changedFiles": 15,
+      "labels": [],
+      "summary": "The weekly automated check that deliberately plants small bugs in the code to see whether the tests notice them now also covers the ZWO equipment support (mounts, cameras, filter wheels, focusers, rotators and power ports). Many new tests were added so the test suite catches more kinds of mistakes, and the weekly job now flags any newly missed bug to maintainers instead of letting test coverage quietly weaken. This is internal testing work: the program itself does not change for users, though the fake test devices were extended so they can simulate more failure cases. The guide for developers was also updated to explain how this checking works.",
+      "category": "tests",
+      "summaryHash": "a8ffda4a8c2edb0a5fcc97ea124f9580e0284d7d"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3691,
