@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T11:29:15.876Z",
+  "generatedAt": "2026-12-15T12:22:18.423Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,54 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3685,
+      "title": "Share the PrimaLuceLab ALTO and GIOTTO unit link and holder (#3581)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3685",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-15T12:04:31Z",
+      "additions": 1402,
+      "deletions": 1646,
+      "changedFiles": 24,
+      "labels": [],
+      "summary": "The code for the PrimaLuceLab ALTO cover motor and the GIOTTO flat panel was two near-identical copies. The shared part, which covers connecting to the device, reading its identity, checking its status every half second, and noticing when it is unplugged, now lives in one place used by both. Their shared tests now run once against each device. Users should see no difference, except that the GIOTTO's brightness range is now logged on its own line when it connects. The benefit is that a future fix only has to be made once.",
+      "category": "refactor",
+      "summaryHash": "47c44e1e540faa0f4b5facc518d10a9fb410c9be"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3686,
+      "title": "Fix three test races that fail CI on main at random",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3686",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-15T11:34:57Z",
+      "additions": 12,
+      "deletions": 5,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "Three automated tests sometimes failed at random on the main branch because they checked a result before another part of the program had finished getting there. Each test now waits for the event it checks, so a failed run should point to a real problem. Only tests changed. The fix for one of the three, a ZWO mount test, comes from reading the code because that failure could not be reproduced locally.",
+      "category": "tests",
+      "summaryHash": "59989affd78f67709dedfeb4292d93ac21bb45f6"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3687,
+      "title": "Use the shared serial scan for Sky-Watcher mounts",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3687",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-15T11:28:59Z",
+      "additions": 74,
+      "deletions": 97,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "Automatic detection of Sky-Watcher mounts on USB now uses the same shared search that the other device brands use, instead of its own copy. It now checks ports at the same time, so several silent adapters no longer add up to a long wait. It also finds ports numbered 10 and above, stops counting one port twice, and still tries both connection speeds. Anyone with two or more Sky-Watcher mounts on USB should check that the right mount is selected after upgrading, because the port order changed and a saved choice by number may now point to a different mount. This was not tested on real hardware.",
+      "category": "fix",
+      "summaryHash": "68ca9740287fca1f02379281b9dfc4e418eaee94"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3682,
