@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T21:14:58.047Z",
+  "generatedAt": "2026-12-15T23:12:55.415Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,54 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3704,
+      "title": "Weekly Mull: test the GPhoto and Player One SDK wrappers with their own suites (#3577)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3704",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-15T22:58:33Z",
+      "additions": 61,
+      "deletions": 5,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "Internal testing change only. The weekly job that checks how well the tests catch deliberate small code changes now runs the GPhoto and Player One camera-library code against the test suites written for that code, instead of a general suite that could not exercise it. Before this, almost every change in that code looked untested, which hid any real test gaps; now a new gap will show up in the weekly report. It also marks three Player One cases as harmless and updates the developer docs.",
+      "category": "ci",
+      "summaryHash": "99a080c6152331b5f71db2fb57c22a4751f928e1"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3705,
+      "title": "Wait for the ZWO MoveAxis stop result in fake-clock tests (#3703)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3705",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-15T22:52:01Z",
+      "additions": 30,
+      "deletions": 12,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "Fixes three flaky tests for ZWO telescope manual axis moves that could fail on a busy test machine. The tests now wait for the background work that stops a timed move to actually start and report its result before checking it, instead of assuming it already had. Mount behavior itself is not changed.",
+      "category": "tests",
+      "summaryHash": "478d1c718b2660f44eddd98afb2b65e2ee5f5c12"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3698,
+      "title": "ToupTek and Altair cameras: find a pulled camera from every device call (#3689)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3698",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-15T22:32:08Z",
+      "additions": 205,
+      "deletions": 58,
+      "changedFiles": 6,
+      "labels": [],
+      "summary": "ToupTek and Altair cameras that are unplugged are now reliably reported as disconnected. Before, only some actions noticed a pulled camera, and other actions (such as changing gain, offset or readout mode, taking an exposure, or stopping one) failed while the app still showed the camera as connected. Now any of these actions marks the camera as lost. An unplug that happens while the camera is still connecting is also caught, and a readout mode change on a lost camera is refused instead of being sent to it. The change comes with new tests, a fix for a timing problem in an existing test, and updated docs. It has not been tried on real hardware.",
+      "category": "fix",
+      "summaryHash": "8b9036918349d304636df87f890817701c910bec"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3697,
