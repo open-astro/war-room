@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T02:30:25.119Z",
+  "generatedAt": "2026-12-15T03:29:46.588Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3666,
+      "title": "7.0 test plan #3469: SFW validated; a filter wheel move that never arrives now fails",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3666",
+      "author": "joeytroy",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-15T03:00:41Z",
+      "additions": 428,
+      "deletions": 151,
+      "changedFiles": 13,
+      "labels": [],
+      "summary": "Two filter wheels, the WandererAstro SFW and the iOptron iEFW, no longer get stuck saying \"moving\" forever when a move never finishes. In testing, an SFW with its 12-volt power unplugged accepted a move, never turned, and reported \"moving\" for minutes with no error, leaving imaging software waiting until it gave up on its own. Now, if the wheel has not reached its slot within 30 seconds, it reports a clear error naming the slot it was sent to and the slot it is still on (with a hint to check the 12-volt power on the SFW). The error clears on the next move or reconnect. The SFW also passed the full set of standard compatibility checks on the test rig, and the docs and tests were updated to match; the code changes to the two drivers were trimmed from what I saw, so the details come mostly from the description.",
+      "category": "fix",
+      "summaryHash": "858aa803357dbd41a3967116d251c746f75c252c"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3668,
