@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T03:29:46.588Z",
+  "generatedAt": "2026-12-15T04:28:46.742Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3671,
+      "title": "Validate Remote Alpaca on 7.0: all ten device types pass ConformU",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3671",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-15T03:44:20Z",
+      "additions": 2537,
+      "deletions": 1230,
+      "changedFiles": 13,
+      "labels": [],
+      "summary": "This adds fresh compatibility test results for the Remote Alpaca feature, which lets this server relay devices from another Alpaca server. The results show all ten device types passing the standard ASCOM conformance checker on the upcoming 7.0 release with no errors or warnings. Seven of these replace older pre-7.0 results, and the dome, switch and telescope results are new. No code changed; the testing used simulated devices rather than real hardware, the switch test needed one simulator setting adjusted to meet a speed target, and a separate check of what happens when the connection to the other server drops is still to be done.",
+      "category": "docs",
+      "summaryHash": "74bee5d93d39cdb8f208c7fae31ab11fa35ec47c"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3666,
