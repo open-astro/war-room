@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T12:22:18.423Z",
+  "generatedAt": "2026-12-15T13:21:25.987Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3684,
+      "title": "Merge stable/7.0 into main",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3684",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-15T13:15:45Z",
+      "additions": 18459,
+      "deletions": 10822,
+      "changedFiles": 217,
+      "labels": [],
+      "summary": "This brings all the fixes made on the 7.0 beta branch into the main development line, so the two stay in step. The fixes include better detection of unplugged cameras, focusers, filter wheels and flat panels across many brands, more reliable connecting for several devices, and a fix for a test that sometimes failed on its own. Where both branches had changed the same driver code (notably WandererAstro, OnStep, Bisque, iOptron and PrimaLuceLab), the merge kept main's newer approach. As a result, one WandererAstro behavior from the beta, stopping the device search early once the right device is found, was dropped. The main branch keeps its own version number (6.0.1), and the merge also brings across many updated hardware test reports and notes.",
+      "category": "chore",
+      "summaryHash": "194606493e5856547f089397f6b6a7994e6e9639"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3685,
