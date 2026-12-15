@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T04:28:46.742Z",
+  "generatedAt": "2026-12-15T05:28:08.584Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,38 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3675,
+      "title": "Refresh the ZWO AM5 USB and Wi-Fi ConformU reports for 7.0 (#3448)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3675",
+      "author": "pauleyj",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-15T04:48:15Z",
+      "additions": 892,
+      "deletions": 884,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "The ZWO AM5 mount now has fresh test reports for the upcoming 7.0 release, run on real hardware over both a USB cable and the mount handset's Wi-Fi, replacing the older 6.0 reports. Both runs passed the standard compatibility checker cleanly, and a set of extra safety checks on the real mount also passed, including refusing risky raw movement commands by default and stopping the mount on its own if the controlling app goes silent mid-move. This is test evidence and documentation only, with no change to how the software behaves. The diff shows only the report files and the changelog in full, while the notes page update is trimmed.",
+      "category": "docs",
+      "summaryHash": "664d20f4dec2cca55d466ba38ce3dcadf656fa5a"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3665,
+      "title": "7.0 test plan #3481: Gemini panel and PDH validated; idle serial pull found at once",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3665",
+      "author": "joeytroy",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-15T04:40:40Z",
+      "additions": 3850,
+      "deletions": 1542,
+      "changedFiles": 43,
+      "labels": [],
+      "summary": "Several USB-connected devices now notice right away when their cable is pulled while they are sitting idle, instead of still claiming to be connected. Before this, the Gemini flat panel kept saying it was connected for about 15 seconds after a pull, until an app happened to ask it something. The same gap was found and fixed in the QHY filter wheel, the WandererAstro rotator, three iOptron accessories and the PrimaLuceLab focuser and rotator. The pull now shows up in about a seventh of a second. The PR also adds passing 7.0 test reports for the Gemini flat panel and power hub, along with new tests and updated notes. The code changes themselves are trimmed from the diff shown, so only the documentation side could be checked directly.",
+      "category": "fix",
+      "summaryHash": "204295e40088510e8dca7d1771675f8663753807"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3671,
