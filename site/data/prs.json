@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T09:24:35.261Z",
+  "generatedAt": "2026-12-15T11:29:15.876Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,74 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3682,
+      "title": "Fix Sky-Watcher slew settle time running after every goto leg",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3682",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-15T11:02:26Z",
+      "additions": 255,
+      "deletions": 23,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "Fixes Sky-Watcher telescope gotos that missed their target when a settle time was set. The mount used to wait out the settle time with tracking off after every move, so the sky drifted, the driver thought it had missed, and it sent extra gotos (four instead of one in testing, ending about 280 arcseconds off). Now the mount makes one goto, starts tracking again, and waits out the settle time once at the end while still tracking. Safety limits now apply during that wait, and a slew interrupted by another command during it reports an error; nothing changes when the settle time is left at its default of zero.",
+      "category": "fix",
+      "summaryHash": "2a253d73aaaa8489d2e5b34f59ea6ec6666023f6"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3683,
+      "title": "Wait for the exposure thread in the QHY mode-transaction test (#3576)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3683",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-15T10:35:52Z",
+      "additions": 13,
+      "deletions": 5,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "Test-only fix for a QHY camera test that sometimes failed depending on thread timing. The test now waits until the first exposure has fully finished before starting its next step, so a competing reconnect can no longer cancel that exposure. No product code changed.",
+      "category": "tests",
+      "summaryHash": "163a08386c9fb9d4de9c404de7fe57b71e138db4"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3681,
+      "title": "Rescan when a WandererAstro port streams another product (#3605)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3681",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-15T10:35:52Z",
+      "additions": 162,
+      "deletions": 6,
+      "changedFiles": 8,
+      "labels": [],
+      "summary": "WandererAstro dust covers, filter wheels and boxes can now find their device again after two units swap USB ports. All these products use the same kind of USB adapter, so a driver that remembered its old port would keep retrying the wrong device and failing until it was recreated. Now, if the port answers with another WandererAstro product's name, the driver searches the other ports, as the rotator already did; silence or garbled data still does not trigger a search. When the port is fixed by hand, the error now says which product actually answered.",
+      "category": "fix",
+      "summaryHash": "980f9eb82adff485046adf06803e140cb7139071"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3680,
+      "title": "ci: Bump the github-actions group with 4 updates",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3680",
+      "author": "dependabot",
+      "base": "main",
+      "mergedAt": "2026-12-15T10:28:34Z",
+      "additions": 5,
+      "deletions": 5,
+      "changedFiles": 4,
+      "labels": [
+        "dependencies",
+        "github_actions",
+        "safe-to-review"
+      ],
+      "summary": "Routine automated update of tools used by the project's build and review pipeline (the AI review bot and GitHub's code security scanner) to their latest minor versions. Internal only, with no effect on the software itself.",
+      "category": "ci",
+      "summaryHash": "567077d304591012f1ff1e0f8f5534ecb3439ad7"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3677,
