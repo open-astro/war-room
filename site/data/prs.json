@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T05:28:08.584Z",
+  "generatedAt": "2026-12-15T09:24:35.261Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,38 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3677,
+      "title": "End the ZWO AM blind drain at its 40 ms (#3676)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3677",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-15T08:50:36Z",
+      "additions": 93,
+      "deletions": 5,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "Quick mount commands for ZWO AM mounts (stop, nudge, tracking on/off, guide speed, home and park) no longer tie up the connection longer than needed. Each one used to block other traffic for about 140 ms over USB or 240 ms over Wi-Fi; it now takes about 40 ms. A burst of stops, like the seven sent when a client goes quiet, now finishes in about a third of a second instead of nearly 1 to 2 seconds, so position and status readings wait less behind them. The code matches the description; it also adds tests and adjusts one existing test's timing to fit the faster behavior.",
+      "category": "fix",
+      "summaryHash": "50f028181f20e9d885e05d6ad53f44511be06a2d"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3678,
+      "title": "Use the shared serial scan for ZWO mount auto-detect (#3583)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3678",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-15T08:47:57Z",
+      "additions": 342,
+      "deletions": 317,
+      "changedFiles": 11,
+      "labels": [],
+      "summary": "Automatic detection of ZWO AM mounts now uses the same USB port search as the project's other drivers. It can now find a second mount on any USB port, not just the first four, and it never opens ports belonging to other USB makers. Mounts connected by cable are listed before the Wi-Fi mount, and the Wi-Fi check runs as its own step afterwards. The device list also now offers a ZWO telescope when a ZWO USB port is plugged in. One caveat: detection relies on ZWO's USB maker ID, so AM3 or AM7 mounts that report a different ID and lack 'ZWO' in their port name may no longer be found automatically. The author is asking owners to confirm this.",
+      "category": "refactor",
+      "summaryHash": "813b971e666ac5ceb957f56f4e6a1278fa87ac96"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3675,
