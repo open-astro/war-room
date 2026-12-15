@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T17:38:18.931Z",
+  "generatedAt": "2026-12-15T01:31:27.979Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,42 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3667,
+      "title": "Link the nightly sanitizer tests with lld instead of gold",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3667",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-15T01:19:10Z",
+      "additions": 9,
+      "deletions": 7,
+      "changedFiles": 3,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Internal build fix: the nightly safety-check test run now uses a different linker (the tool that stitches the compiled program together), because the previous one appears to have produced a faulty test program. Since December 14 that faulty program made all iOptron mount tests fail even though the tests themselves had not changed. The switch only affects that one nightly job, and the author notes the original problem could not be reproduced locally, so the next nightly run is the real confirmation.",
+      "category": "ci",
+      "summaryHash": "d6be606f2391346470567996e3c1118d5150bfc6"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3658,
+      "title": "Conditions SafetyMonitor: a safe/unsafe verdict from the bridge's own ObservingConditions devices",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3658",
+      "author": "df1nrr",
+      "base": "main",
+      "mergedAt": "2026-12-15T00:51:22Z",
+      "additions": 1578,
+      "deletions": 6,
+      "changedFiles": 35,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds a new built-in safety monitor that combines readings from weather and cloud-sensor devices already set up on the bridge and gives one simple 'safe' or 'unsafe' answer that any observatory software can use. It reports unsafe right away on rain, high wind, gusts, humidity or cloud cover, missing or stale data, or a disconnected sensor, and only goes back to safe after conditions have stayed good for a set waiting period. When two sources disagree about cloud cover, the cloudier one wins. The change also fixes a separate hang in the device list that could freeze the service when stopping it or removing a device, and adds settings for the new monitor in the web interface.",
+      "category": "feature",
+      "summaryHash": "5140ea5ae7a41b0de13a1c9166841f1cc455784a"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3657,
