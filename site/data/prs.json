@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T19:16:21.112Z",
+  "generatedAt": "2026-12-15T21:14:58.047Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,56 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3697,
+      "title": "7.0 test plan #3479: iMate and StellaVita power boxes validated",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3697",
+      "author": "joeytroy",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-15T20:55:10Z",
+      "additions": 602,
+      "deletions": 597,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "The iOptron iMate and ToupTek StellaVita power boxes were tested on real hardware for the 7.0 release and both passed the standard compatibility check, so their test reports and the supported-devices list were updated. The dimmable power ports on both boxes were measured directly and still dim correctly after moving to the shared dimming code. There are no code changes. One failure case, a port shutting down after a failed write, could not be reproduced on real hardware and is only covered by simulated tests.",
+      "category": "docs",
+      "summaryHash": "8bd61ac7b5a18945c3fd7c3229b904590b3bfbdc"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3696,
+      "title": "7.0 test plan #3465: QHYCFW3 validated; lost-link advice says one Connect relinks",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3696",
+      "author": "joeytroy",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-15T20:54:14Z",
+      "additions": 157,
+      "deletions": 152,
+      "changedFiles": 16,
+      "labels": [],
+      "summary": "The QHY CFW3 filter wheel was tested on real hardware for 7.0 and passed, including recovering after its USB cable was unplugged and plugged back in. When a device's connection drops, the error message now tells users to simply connect again once the device is back. Before, it told them to disconnect and then reconnect, which was an unneeded extra step. This wording was fixed in 11 drivers plus a shared component, and nothing else about their behavior changed. Only the standalone wheel was tested: the version built into QHY cameras still needs checking.",
+      "category": "fix",
+      "summaryHash": "32a62c5a08091877b8f784e4a178f22e796464cd"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3695,
+      "title": "Land ZWO GOTO, FindHome and Park on the mount's status, not the hold window (#3693)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3695",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-15T20:45:41Z",
+      "additions": 148,
+      "deletions": 111,
+      "changedFiles": 7,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "ZWO AM mounts now report a slew, homing or park as finished as soon as the mount says it has stopped. Before, the driver always waited out a fixed 5-second safety window, so short slews looked busy for up to 5 seconds after the mount had already stopped. A park the mount never actually starts is now flagged after 2 seconds instead of 5. The code also fixes a related case the summary barely mentions: a slew interrupted by a failed command no longer stays marked as moving for those extra seconds. This was only confirmed on the AM5, and other ZWO models use the same code without having been checked.",
+      "category": "fix",
+      "summaryHash": "b1495b075ebd3f18673aa3d988d12f59e84ea1dd"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3694,
