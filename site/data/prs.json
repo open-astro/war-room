@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T13:21:25.987Z",
+  "generatedAt": "2026-12-15T14:20:31.529Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,38 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3691,
+      "title": "Cover missed SynScan mutations and update the weekly baseline (#3679)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3691",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-15T14:02:50Z",
+      "additions": 279,
+      "deletions": 551,
+      "changedFiles": 7,
+      "labels": [],
+      "summary": "This adds more automated checks for the SynScan telescope mount support. It does not change how the mounts behave. A weekly job had found 30 deliberate code errors that the existing tests did not catch. The new checks cover choosing the right serial port and ignoring unrelated USB devices, where the mount parks and when it retries, stopping each axis, and cancelling a slew partway through. The list of known, accepted gaps was also cleaned up, but the author notes this was confirmed with a partial local run, and a full weekly run is still needed to confirm it.",
+      "category": "tests",
+      "summaryHash": "29005a76249061929d3e62a804a2e4933bc681aa"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3692,
+      "title": "Name open issues in the unfinished Adoption rows",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3692",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-15T13:53:10Z",
+      "additions": 16,
+      "deletions": 14,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "This is a documentation-only update to the tables that track which device drivers follow the project's agreed design rules. Rows that are actually finished are now marked complete. Each row that is still unfinished now points to an open issue, including three new issues for gaps that nobody was tracking. This fixes the failing weekly documentation check and makes sure every known gap has someone tracking it.",
+      "category": "docs",
+      "summaryHash": "3101fc9125ec49a735541dba7c247bec466ce180"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3684,
@@ -6201,7 +6233,7 @@
       "number": 3108,
       "title": "ci: bump the github-actions group with 4 updates",
       "url": "https://github.com/open-astro/AlpacaBridge/pull/3108",
-      "author": "app/dependabot",
+      "author": "dependabot",
       "base": "main",
       "mergedAt": "2026-12-01T11:11:52Z",
       "additions": 5,
