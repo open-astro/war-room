@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T01:31:27.979Z",
+  "generatedAt": "2026-12-15T02:30:25.119Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3668,
+      "title": "Update ZWO SDKs and refresh the OnStepX command reference",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3668",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-15T02:13:33Z",
+      "additions": 677,
+      "deletions": 671,
+      "changedFiles": 31,
+      "labels": [],
+      "summary": "Updates the bundled software from ZWO that lets the server talk to ZWO cameras, focusers, filter wheels and rotators, bringing all four up to the latest vendor versions. It also refreshes the saved copy of the OnStep mount command reference and points the automatic update check at its new upstream location, since the old file was renamed and the check was watching a page that no longer exists. Two cameras and a focuser were re-tested on real hardware with the new versions and passed cleanly. The filter wheel and rotator updates were not tested on hardware because none were available, and the only code change needed was a small adjustment to a test stand-in so the tests still build.",
+      "category": "chore",
+      "summaryHash": "dc8a420cbce115244299aa03140f2ad4afa6aefb"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3667,
