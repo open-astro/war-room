@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T23:12:55.415Z",
+  "generatedAt": "2026-12-16T00:12:09.969Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,72 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3707,
+      "title": "Random command and link fault sequences for the OnStep, iOptron and Bisque mounts (#3548)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3707",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-16T00:02:41Z",
+      "additions": 951,
+      "deletions": 319,
+      "changedFiles": 13,
+      "labels": [],
+      "summary": "The automatic test that sends random commands to a fake telescope mount and deliberately breaks the connection, which until now only covered ZWO mounts, now also covers OnStep, iOptron and Bisque mounts. The nightly build runs it separately for each of the four mounts. Its first runs found three real driver bugs, which are tracked separately; until those are fixed the test deliberately tolerates them. Only test and build-pipeline code changed, so mounts behave exactly as before.",
+      "category": "tests",
+      "summaryHash": "7a346ec8ceb815c9dc4d780f387f0869cc08d505"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3708,
+      "title": "Check ZWO guide pulse order and USB loss warnings after the hosted run (#3706)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3708",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-16T00:00:12Z",
+      "additions": 55,
+      "deletions": 60,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "Tightens the ZWO tests after the weekly check, which deliberately breaks code to see if tests notice, found two weak spots. The tests now confirm that a manual mount move cancels a waiting guide pulse, and that unplugging a ZWO filter wheel or rotator from USB produces only one 'lost connection' warning, not an extra error. The list of known untested spots was also updated, adding one timing gap the fake mount cannot observe. Test-only change; no driver behavior changes.",
+      "category": "tests",
+      "summaryHash": "87d71d4da3d58b1b674ff73cef6aba2ae43473ee"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3711,
+      "title": "Wait for a settled mount before the HAE29C/HAE16 GOTO trim and landing",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3711",
+      "author": "joeytroy",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-15T23:43:18Z",
+      "additions": 923,
+      "deletions": 632,
+      "changedFiles": 6,
+      "labels": [],
+      "summary": "Fixes a 7.0 regression on iOptron HAE29C and HAE16 mounts where a GOTO could end up about 14 arcseconds off target in right ascension. These mounts report 'stopped' a fraction of a second before they actually finish moving, so the driver was making its final correction while the mount was still moving. The driver now waits until two position readings half a second apart agree before correcting and finishing the GOTO, and blocks guide pulses during that wait; other iOptron models are unchanged. The PR also records a clean compliance-test result for the HAE29C on real hardware, completing the 7.0 iOptron test plan.",
+      "category": "fix",
+      "summaryHash": "23cc695c964de811c8c89de1cfc65e5b7096d725"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3699,
+      "title": "Test Celestron mutations weekly across 20 measured ranges (#3672)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3699",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-15T23:20:43Z",
+      "additions": 12968,
+      "deletions": 20,
+      "changedFiles": 20,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds Celestron drivers to the weekly check that deliberately breaks code to see whether the tests notice. Celestron had been skipped because the full check takes many hours. The work is now split across 20 parallel jobs, and about 240 new tests were added for Celestron mounts, the focuser, the dew heater and Wi-Fi device discovery. Any new gap the check finds will now fail the weekly run and point to the exact line. Test and pipeline changes only; no driver behavior changes.",
+      "category": "tests",
+      "summaryHash": "6d442df5eb54369f19b6318e9dacade5dfd32b7b"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3704,
