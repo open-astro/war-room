@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T19:38:35.152Z",
+  "generatedAt": "2026-12-16T21:37:10.311Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2238,
+      "title": "Make Simple and Full two looks of one app",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2238",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-16T21:36:15Z",
+      "additions": 39226,
+      "deletions": 13251,
+      "changedFiles": 398,
+      "labels": [],
+      "summary": "The app's two designs, the beginner-friendly Simple look and the full look, now share the same features, settings and safety controls, and you can switch between them with one button next to Settings (phones always use Simple). Safety tools like the alarm, Emergency Stop and the mount direction buttons now work the same way in both looks, and many features that were only in one look were added to the other, along with a check that blocks new mismatches. Twelve known gaps remain and are listed, and the authors say it has not yet been tested under real night skies or on iPhone, iPad or Linux. No code changes were available to confirm this, so this summary relies on the description alone.",
+      "category": "feature",
+      "summaryHash": "e4e9c5015a89249a6d48570f74641d7a1fcb8428"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2236,
