@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T03:09:26.730Z",
+  "generatedAt": "2026-12-16T05:07:48.251Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,44 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2226,
+      "title": "build: Bump org.jetbrains.kotlin.android from 2.4.21 to 2.5.0 in /client/openastroara_client/android in the gradle group",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2226",
+      "author": "dependabot",
+      "base": "master",
+      "mergedAt": "2026-12-16T04:49:40Z",
+      "additions": 1,
+      "deletions": 1,
+      "changedFiles": 1,
+      "labels": [
+        "dependencies",
+        "java"
+      ],
+      "summary": "Routine dependency update: the Android app now builds with a newer version of its main programming language toolkit (Kotlin 2.5.0, up from 2.4.21). This is a one-line version change with no change to how the app looks or behaves for users. The upstream release includes security patches to some of its own bundled components.",
+      "category": "chore",
+      "summaryHash": "29a3e14e274c75b8910805920f6c8d73963714d9"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2224,
+      "title": "ci: Bump anthropics/claude-code-action from 1.0.290 to 1.0.296 in the github-actions group",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2224",
+      "author": "dependabot",
+      "base": "master",
+      "mergedAt": "2026-12-16T04:48:49Z",
+      "additions": 2,
+      "deletions": 2,
+      "changedFiles": 1,
+      "labels": [
+        "dependencies",
+        "github_actions"
+      ],
+      "summary": "Routine update to the automated AI code-review tool that runs on the project's pull requests, moving it to a slightly newer release. The change just points two steps in the review automation at the new version. Upstream, this release mainly brings security-related dependency updates and small reliability fixes, and nothing changes for app users.",
+      "category": "ci",
+      "summaryHash": "d2728b471806179ccd5a1a5fa991e2b8668d3f3b"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3718,
