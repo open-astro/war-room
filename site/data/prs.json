@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T09:04:15.739Z",
+  "generatedAt": "2026-12-16T13:40:16.866Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2230,
+      "title": "Merge stable/1.0 into master (polar alignment, position check, meridian flip)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2230",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-16T13:29:15Z",
+      "additions": 45871,
+      "deletions": 15188,
+      "changedFiles": 568,
+      "labels": [],
+      "summary": "This brings the fixes from the 1.0 beta branch into the main development line, so the polar alignment rework, the mount position check and the meridian flip improvements now live alongside newer safety work on mount moves. Because both sides had changed how the app decides whether the mount may move, the merge combines their safety rules into one place. Users get clearer behaviour too: a park during a meridian flip now counts as a failed flip rather than a user Stop, a person's Home request on an unverified position is refused while a run is using the mount, and Simple Mode now has separate settings for stopping before the meridian and for acting at the meridian. No code diff was available to check these claims, and the description says the combined version has not yet been tested on real telescope hardware.",
+      "category": "feature",
+      "summaryHash": "6acbe226f9c521875f00e00b4f5fa4d3f578a3b1"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3719,
