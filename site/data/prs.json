@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T21:37:10.311Z",
+  "generatedAt": "2026-12-16T22:38:19.775Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,38 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3722,
+      "title": "Let the iOptron, Bisque, QHY and Celestron mutation rows finish (#3716)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3722",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-16T21:56:54Z",
+      "additions": 103,
+      "deletions": 24,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "This is an internal change to the weekly automated job that checks how well the tests catch deliberately introduced bugs, with no change to the product itself. In the first full run, two dozen chunks of that job for the iOptron, Celestron, QHY and Bisque drivers never finished. This change installs a missing library that the iOptron checks need and splits the slow or crashed chunks into smaller pieces, with fewer parallel workers for the Celestron ones. The new layout only runs on the main branch, so it will be confirmed by the next weekly run, which uses seven more jobs.",
+      "category": "ci",
+      "summaryHash": "90f509e1df2e20ed4e60e8385eda2f2bb0e925fc"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3721,
+      "title": "7.0 test plan #3483: WeeWX validated; read each reading only from its own field",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3721",
+      "author": "joeytroy",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-16T21:48:43Z",
+      "additions": 401,
+      "deletions": 205,
+      "changedFiles": 8,
+      "labels": [],
+      "summary": "This fixes a long-standing bug, present since version 6.0, in how the WeeWX weather station driver reads its data feed. Some feed layouts, or a sensor with no value, made the driver take a reading from the next field instead. Users could then see the wrong temperature, or be told the weather data was about 57 years old, and that also kept an earlier safeguard against feed times in the future from working. Now each reading is taken only from its own field, and a missing sensor shows as missing. The same kind of parsing weakness was also fixed in the OpenWeather driver, and the driver passed the standard ASCOM compatibility check on real hardware as part of the 7.0 test plan.",
+      "category": "fix",
+      "summaryHash": "07c5f7a1da57a94c0cbbea6732635717cdfb1739"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2238,
