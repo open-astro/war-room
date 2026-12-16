@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T06:07:08.429Z",
+  "generatedAt": "2026-12-16T08:05:15.292Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,43 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2227,
+      "title": "build: Bump the nuget group with 14 updates",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2227",
+      "author": "dependabot",
+      "base": "master",
+      "mergedAt": "2026-12-16T07:54:42Z",
+      "additions": 57,
+      "deletions": 62,
+      "changedFiles": 3,
+      "labels": [
+        "dependencies",
+        ".NET"
+      ],
+      "summary": "Routine update of 14 outside software libraries used by the telescope-side program and its tests to their latest versions. This is internal maintenance with no intended change in behavior, though the compression library update includes upstream bug fixes for reading compressed data. The code also shows a major-version jump for the library that writes log files, which carries slightly more risk than the other small updates. The list of third-party licenses was refreshed to match.",
+      "category": "chore",
+      "summaryHash": "687b4a8b7a91f35bbc77c37656d5571893776c34"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2229,
+      "title": "build(client): update Flutter to 3.50.3",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2229",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-16T07:09:54Z",
+      "additions": 26,
+      "deletions": 29,
+      "changedFiles": 9,
+      "labels": [
+        "dependencies"
+      ],
+      "summary": "The client app now builds with Flutter 3.50.3, a small patch update to the toolkit it is built with. The new version generates the app's translation setup correctly, so a hand-made workaround for it was removed with no visible change for users. The update also fixes the Windows automated builds, which had stopped because those build machines could no longer unpack a fresh Flutter download. The weekly automatic update check now refreshes the translation files too, so the next Flutter update should not fail the same way.",
+      "category": "chore",
+      "summaryHash": "ed50e17f5feb716de47345f3038ee09525da1166"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2223,
