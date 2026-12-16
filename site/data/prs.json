@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T05:07:48.251Z",
+  "generatedAt": "2026-12-16T05:14:59.007Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-guider",
+      "number": 327,
+      "title": "Release 3.0.0",
+      "url": "https://github.com/open-astro/openastro-guider/pull/327",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-16T05:12:03Z",
+      "additions": 319,
+      "deletions": 1,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": null,
+      "category": null,
+      "summaryHash": null
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2226,
