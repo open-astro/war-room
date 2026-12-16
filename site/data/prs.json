@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T02:10:08.886Z",
+  "generatedAt": "2026-12-16T03:09:26.730Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3718,
+      "title": "Fix three tests that break the nightly build and the merge queue (#3712, #3715)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3718",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-16T02:27:13Z",
+      "additions": 22,
+      "deletions": 22,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "This fixes three automated tests that had been failing for reasons unrelated to the actual telescope drivers, which stay unchanged. One Celestron test sometimes failed at random and kicked changes out of the merge line, one ZWO test file would not build in the optimized nightly build, and one WandererAstro filter wheel test failed on slow test machines. Because the nightly build publishes no installable package while it is failing, this should get nightly packages flowing again. The code matches the description, and one Celestron test also became slightly stricter: it now checks that the slew finished on its own rather than being cut short.",
+      "category": "tests",
+      "summaryHash": "0a219ffb45f7ae7bcc8427b339242e30a83f3df7"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3714,
