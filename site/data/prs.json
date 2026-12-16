@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T14:44:28.718Z",
+  "generatedAt": "2026-12-16T16:40:52.334Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,44 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2212,
+      "title": "Share Sky Tonight darkness and target tracks",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2212",
+      "author": "pauleyj",
+      "base": "master",
+      "mergedAt": "2026-12-16T16:40:10Z",
+      "additions": 1141,
+      "deletions": 789,
+      "changedFiles": 25,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The app's planning screens (Plan, Monitor, Preflight and Tonight's Best) now share one set of calculations, called Sky Tonight, for when it gets dark and where each target sits in the sky. Before, each screen did this math separately, and some ignored the site's chosen twilight setting. Now they all follow that setting, Monitor can show the current dark period, and the Tonight's Best list keeps each target's path across the night so later work can add filters and charts. The ranking itself is meant to stay the same, and tests only used simulated data, not real hardware. The PR also fixes an unreliable server-side test of pausing a running sequence, which is unrelated to the sky calculations.",
+      "category": "refactor",
+      "summaryHash": "eb3874b6ea4208002f5c66f79d78cc16a8733899"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2225,
+      "title": "build: Bump webview_all from 1.5.2 to 1.5.5 in /client/openastroara_client in the pub group",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2225",
+      "author": "dependabot",
+      "base": "master",
+      "mergedAt": "2026-12-16T16:11:07Z",
+      "additions": 20,
+      "deletions": 20,
+      "changedFiles": 4,
+      "labels": [
+        "dependencies",
+        "dart",
+        "safe-to-review"
+      ],
+      "summary": "Routine dependency update: the component the app uses to show embedded web pages, such as the sky view, moves from version 1.5.2 to 1.5.5. The new version fixes several crashes and hangs on iOS, macOS, Windows, Android and Linux. The license list was updated to match, and no app code changed.",
+      "category": "chore",
+      "summaryHash": "677f2a89f0a76b36dadd90402fb334d171c376c6"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2231,
