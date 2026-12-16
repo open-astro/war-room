@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T13:40:16.866Z",
+  "generatedAt": "2026-12-16T14:44:28.718Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2231,
+      "title": "ci(review): name the allowed verdicts in the checklist template",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2231",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-16T14:42:42Z",
+      "additions": 13,
+      "deletions": 4,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "This is an internal change to the automated code-review bot, with no effect on the observatory app itself. The review bot fills in a fill-in-the-blank checklist, and the blank used to say just \"VERDICT\". The bot sometimes copied that word into its answer, so the format check rejected reviews that had actually approved the work, which blocked at least one pull request. The blank now lists the allowed answers (pass, defect or n/a), and a new test confirms that a correctly filled-in checklist is accepted.",
+      "category": "ci",
+      "summaryHash": "77b0c761207449dd29f1655f8056f4ef2a05797f"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2230,
