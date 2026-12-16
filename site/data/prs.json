@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T08:05:15.292Z",
+  "generatedAt": "2026-12-16T09:04:15.739Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3719,
+      "title": "Prune the GPhoto and Player One Mull baselines and test the gaps left (#3577, #3716)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3719",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-16T09:03:21Z",
+      "additions": 411,
+      "deletions": 3424,
+      "changedFiles": 13,
+      "labels": [],
+      "summary": "This is internal test maintenance with no change to how any camera or mount behaves. The weekly automated job deliberately introduces small errors into the GPhoto and Player One camera drivers to check that the tests catch them. Its lists of known uncaught cases for these two drivers were mostly out of date, so this change cuts them down sharply and adds a few new tests that cover real gaps. It also makes small fixes to the simulated mounts and to one Celestron test, so the weekly run should fail only when there is a real gap in the tests.",
+      "category": "tests",
+      "summaryHash": "a491c0a372ed07f5c40f751e502494428c94e3ab"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2227,
