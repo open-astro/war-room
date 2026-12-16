@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T18:39:04.398Z",
+  "generatedAt": "2026-12-16T19:38:35.152Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,119 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2236,
+      "title": "build: Bump the nuget group with 3 updates",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2236",
+      "author": "dependabot",
+      "base": "master",
+      "mergedAt": "2026-12-16T19:11:42Z",
+      "additions": 5,
+      "deletions": 5,
+      "changedFiles": 2,
+      "labels": [
+        "dependencies",
+        ".NET"
+      ],
+      "summary": "Routine update of three outside software libraries used by the server: a data compression library, a tool that checks the quality of test code, and the component that serves the interactive web API documentation page. The list of third-party licenses was updated to match. No change to how the app behaves is expected.",
+      "category": "chore",
+      "summaryHash": "170850c0af3e88a781b91d58d71868f3a7ae8302"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2237,
+      "title": "build: Bump the pub group in /client/openastroara_client with 3 updates",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2237",
+      "author": "dependabot",
+      "base": "master",
+      "mergedAt": "2026-12-16T19:10:07Z",
+      "additions": 43,
+      "deletions": 43,
+      "changedFiles": 4,
+      "labels": [
+        "dependencies",
+        "dart"
+      ],
+      "summary": "Routine update of three outside libraries used by the app: the iOS-style screen components, the file chooser, and the device location library. The newer file chooser versions include fixes for saving over existing files on Android and for detecting a cancelled pick in the web version. The license list and the script that checks those licenses were updated to the new versions.",
+      "category": "chore",
+      "summaryHash": "223b72124adf5268635c627368f5c885c3ebad5c"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2233,
+      "title": "build: Bump dotnet-sdk from 11.0.100 to 11.0.101",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2233",
+      "author": "dependabot",
+      "base": "master",
+      "mergedAt": "2026-12-16T18:46:49Z",
+      "additions": 3,
+      "deletions": 3,
+      "changedFiles": 3,
+      "labels": [
+        "dependencies",
+        "dotnet_sdk_package_manager"
+      ],
+      "summary": "Moves the project to a slightly newer patch release of the .NET build tools (11.0.100 to 11.0.101) and updates the setup guide and changelog note to match. This only matters to developers building from source; installed copies are not affected.",
+      "category": "chore",
+      "summaryHash": "d3f7c8431628bfebc742d1a5d8b1c49c37e27f7c"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2234,
+      "title": "ci: Bump @google/design.md from 0.4.0 to 0.5.0 in /tools/design-lint",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2234",
+      "author": "dependabot",
+      "base": "master",
+      "mergedAt": "2026-12-16T18:42:28Z",
+      "additions": 9,
+      "deletions": 9,
+      "changedFiles": 2,
+      "labels": [
+        "dependencies",
+        "javascript"
+      ],
+      "summary": "Updates the tool that automated checks use to review the project's design guidelines document to a newer version. This is purely internal and does not affect the app.",
+      "category": "ci",
+      "summaryHash": "44260445dc1cd6346443556140691b5bf237d10d"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2235,
+      "title": "build: Bump gradle-wrapper from 9.9.3 to 9.9.4 in /client/openastroara_client/android in the gradle group",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2235",
+      "author": "dependabot",
+      "base": "master",
+      "mergedAt": "2026-12-16T18:42:28Z",
+      "additions": 1,
+      "deletions": 1,
+      "changedFiles": 1,
+      "labels": [
+        "dependencies",
+        "java"
+      ],
+      "summary": "Updates the build tool used to make the Android app to a minor newer release, which includes security fixes in its own components. This is purely internal and does not change the app itself.",
+      "category": "chore",
+      "summaryHash": "06a430d630fa7e188db64f9fb77bfa2d95991bc4"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3720,
+      "title": "conditions: drop findings older than the last applied read",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3720",
+      "author": "df1nrr",
+      "base": "main",
+      "mergedAt": "2026-12-16T18:42:10Z",
+      "additions": 108,
+      "deletions": 8,
+      "changedFiles": 3,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes a timing bug in the weather-based safety monitor, which decides whether it is safe to keep observing. When two checks ran at almost the same moment, an older 'all clear' could arrive after a newer 'it's raining' report and wrongly mark conditions as safe, and a check still running during a disconnect could leave a result on a disconnected monitor. Now every check is numbered when it starts, and results older than the latest one are thrown away, so a newer unsafe reading always wins and a roof or imaging session never acts on a stale all-clear. New tests force both situations; the code matches the description, and it was not tested on real hardware.",
+      "category": "fix",
+      "summaryHash": "5523a175eddf68e510b647792e712d928e5d15bf"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2232,
