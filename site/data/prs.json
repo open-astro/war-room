@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T16:40:52.334Z",
+  "generatedAt": "2026-12-16T18:39:04.398Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,25 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2232,
+      "title": "ci: Bump the github-actions group with 3 updates",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2232",
+      "author": "dependabot",
+      "base": "master",
+      "mergedAt": "2026-12-16T18:06:52Z",
+      "additions": 4,
+      "deletions": 4,
+      "changedFiles": 2,
+      "labels": [
+        "dependencies",
+        "github_actions"
+      ],
+      "summary": "Routine automated update to the tools that run the project's automatic checks: the AI code-review helper and the security-scanning tool each move up to a slightly newer version. Nothing changes for users of the project. One thing to note is that this only goes to security-scanner version 4.39.6. The included release notes mention a later version, 4.39.7, which fixes a security issue that could expose access tokens, and that fix is not part of this update.",
+      "category": "ci",
+      "summaryHash": "97ab6562bb3aa38c102926206a917ae785ca389a"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2212,
