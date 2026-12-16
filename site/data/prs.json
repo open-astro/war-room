@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T05:14:59.007Z",
+  "generatedAt": "2026-12-16T06:07:08.429Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -18,6 +18,22 @@
   ],
   "prs": [
     {
+      "repo": "open-astro/openastro-ara",
+      "number": 2223,
+      "title": "Meridian flip: learn the Dec direction, Stop before meridian choices, flip timer, fast re-center (#1589)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2223",
+      "author": "joeytroy",
+      "base": "stable/1.0",
+      "mergedAt": "2026-12-16T05:15:34Z",
+      "additions": 2368,
+      "deletions": 168,
+      "changedFiles": 77,
+      "labels": [],
+      "summary": "Meridian flips should now work more reliably on unattended nights. On the first flip with a given mount, the app recalibrates the guide camera and learns whether that mount reverses the north-south guiding direction, which fixes a runaway seen in rig tests. 'Stop before meridian' is now a pick list of 5 to 30 minutes, so mounts that stop tracking at their own limit get flipped in time. Re-centering after a flip now gives up after 5 quick tries and alerts, instead of taking about 30 minutes; the Live screen also gets a countdown timer for the flip. The PR bundles several other fixes from field testing (guider recalibration after a park, clearer camera setting errors, detecting swapped equipment) plus build fixes. It also updates the automated review bot so it can review contributions from forks, which the description does not mention.",
+      "category": "feature",
+      "summaryHash": "6a2530efcbc95a5090575386eec92178dbc30cd0"
+    },
+    {
       "repo": "open-astro/openastro-guider",
       "number": 327,
       "title": "Release 3.0.0",
@@ -29,9 +45,9 @@
       "deletions": 1,
       "changedFiles": 2,
       "labels": [],
-      "summary": null,
-      "category": null,
-      "summaryHash": null
+      "summary": "This prepares the guider's 3.0.0 release by updating only the version number and the release notes; nothing is tagged or published yet. It is a major version because the web interface, desktop window, polar alignment, drift alignment and slew controls have been removed, and the guider is now controlled only through its programming interface. It passed automated tests but has not been tried on a real telescope yet.",
+      "category": "chore",
+      "summaryHash": "ae725949b96a87d0ce18fa1cd2e870387b4c4376"
     },
     {
       "repo": "open-astro/openastro-ara",
