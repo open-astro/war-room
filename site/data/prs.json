@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T00:12:09.969Z",
+  "generatedAt": "2026-12-16T02:10:08.886Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,54 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3714,
+      "title": "Test Sky-Watcher mutations weekly across ten measured ranges (#3673)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3714",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-16T01:35:40Z",
+      "additions": 10565,
+      "deletions": 12,
+      "changedFiles": 13,
+      "labels": [],
+      "summary": "Adds a weekly automated check that deliberately introduces small errors into the Sky-Watcher telescope driver and confirms the tests catch them. Along with it come 136 new test cases and a few stronger checks in existing tests. Most of the change is test code and job setup, with no change to how the driver itself behaves. The point is to notice if a future change quietly removes a command or safety check without any test failing. It also records measured run times for the existing SynScan weekly check, which closes an older tracking issue.",
+      "category": "tests",
+      "summaryHash": "a9598384b6a05cd52a71e71bca5a7455f6114c70"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3717,
+      "title": "Stop a Player One abort test from crashing on a racing SDK hook (#3577)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3717",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-16T01:33:34Z",
+      "additions": 13,
+      "deletions": 7,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "Fixes a Player One camera test that sometimes crashed because it changed a piece of the simulated camera while another part of the test was still using it. That crash was stopping the weekly error-injection run for Player One. Only test code changed, and the test still checks the same things.",
+      "category": "tests",
+      "summaryHash": "9845b00d33f1f35ef825ea82d77448529043be70"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3713,
+      "title": "Random command and link fault sequences for the SynScan, NexStar and Sky-Watcher mounts (#3549, #3550)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3713",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-16T01:25:36Z",
+      "additions": 509,
+      "deletions": 96,
+      "changedFiles": 15,
+      "labels": [],
+      "summary": "Extends the randomized stress test to the SynScan, Celestron NexStar and Sky-Watcher mounts, so all seven directly controlled mount families now have it. The test sends random commands, breaks the connection, and checks that the driver never reports a moving mount as stopped. The first runs found two real driver bugs, which are tracked separately and are temporarily allowed in the tests until they are fixed. No product code changed; the nightly build now runs the three new mounts as well.",
+      "category": "tests",
+      "summaryHash": "034f5d448760bfbd22947eefeb4d7d8c28613d68"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3707,
