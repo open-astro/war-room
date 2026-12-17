@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T05:50:10.879Z",
+  "generatedAt": "2026-12-17T07:48:30.391Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3748,
+      "title": "Release 7.0.0-beta.3",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3748",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-17T07:14:01Z",
+      "additions": 203,
+      "deletions": 3,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "This publishes the third beta of AlpacaBridge 7.0 so testers on the Beta update channel can try fixes found on real hardware since the second beta. Highlights include iOptron HAE mounts landing on target again instead of up to 14 arcseconds off, unplugged cameras, filter wheels and serial devices now showing as disconnected instead of crashing or pretending to work, and a failed connection no longer blocking later apps. One change may break existing setups: apps can no longer set a tracking rate offset on OnStep mounts, so comet tracking that way is not available there. The diff matches the description, changing only the version number, dates and a new set of plain-language release notes, with no code changes.",
+      "category": "chore",
+      "summaryHash": "358ae14d5a4110d0346c7b9e16b2c5b1933892b7"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2241,
