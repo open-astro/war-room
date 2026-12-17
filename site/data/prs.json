@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T03:51:37.303Z",
+  "generatedAt": "2026-12-17T04:50:50.426Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,38 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3740,
+      "title": "Kill or record the weekly mutation survivors (QHY, WandererAstro, ToupTek, Gemini and three more)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3740",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-17T04:03:14Z",
+      "additions": 1283,
+      "deletions": 3442,
+      "changedFiles": 24,
+      "labels": [],
+      "summary": "This is a test-only change, and no driver behavior changed for users. Each week an automated check deliberately breaks the driver code to confirm the tests notice. It had flagged 128 such breakages that went unnoticed across seven device makers, including QHY, WandererAstro, ToupTek and Gemini. This change adds or tightens tests so that 71 of them are now caught, mostly around losing the connection, cancelling and timeouts, and it records the other 57 with a reason. That turns the weekly check green again, so real new gaps stand out.",
+      "category": "tests",
+      "summaryHash": "82e8cb5778c4e90d5a37a6a35d2cdf45d00be2b2"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3746,
+      "title": "Step the clock through the Bisque stop check in the MoveAxis cap race test",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3746",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-17T04:00:25Z",
+      "additions": 6,
+      "deletions": 2,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "This fixes a test for the TheSkyX (Bisque) telescope driver that sometimes failed by chance and had knocked another change out of the merge queue. The test jumped its simulated clock forward a full second while the driver was still checking that the mount had stopped, so the driver correctly sent a second stop. The test now waits for that check to start before moving the clock forward. The description says the clock then moves in half-second steps, but the shown code only confirms that the one-second jump was removed. No real driver code changed.",
+      "category": "tests",
+      "summaryHash": "25c6cad3f9e7c8b21a8723a0d9d2bd4912d1b99c"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2240,
