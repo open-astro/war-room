@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T01:53:47.978Z",
+  "generatedAt": "2026-12-17T02:52:39.996Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,38 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3742,
+      "title": "Wait for the Sky-Watcher status poll through the fake clock in its link-loss test",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3742",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-17T02:42:07Z",
+      "additions": 1,
+      "deletions": 1,
+      "changedFiles": 1,
+      "labels": [],
+      "summary": "Test-only change that makes one Sky-Watcher mount test more reliable. The test checks that the server notices a lost connection to the mount. It used to wait on the real clock and could fail on a slow build machine. It now waits on the test's simulated clock instead, so it passes or fails for the right reasons. Nothing changes for users.",
+      "category": "tests",
+      "summaryHash": "65afc5a9a6201fdb45a379a3fe16806b5c8c584d"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3736,
+      "title": "Stop a MoveAxis before a Park, GOTO or FindHome, and verify its stop (Bisque, iOptron)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3736",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-17T02:23:48Z",
+      "additions": 693,
+      "deletions": 199,
+      "changedFiles": 12,
+      "labels": [],
+      "summary": "For mounts controlled through TheSkyX (Bisque) and iOptron mounts, starting a Park, a GOTO or a return-to-home now first stops any manual axis movement already in progress. Before this, the leftover manual move kept its 60-second time limit underneath the new motion, so a normal Park could be reported as a failure and guiding could stay blocked afterward. If the stop cannot be sent, the new command is refused rather than run on top of the old movement. For TheSkyX, the server now also checks that a stopped manual move really stopped and resends the stop up to three times, and the parked and at-home status readings no longer report errors that belong to other motions. The rest is updated tests and docs.",
+      "category": "fix",
+      "summaryHash": "1e7eca137695e2e1bcca1b563aaf5ce3ce69fe58"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3729,
