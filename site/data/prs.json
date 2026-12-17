@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T13:54:12.785Z",
+  "generatedAt": "2026-12-17T14:53:57.468Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3752,
+      "title": "Merge stable/7.0 into main",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3752",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-17T14:05:38Z",
+      "additions": 2315,
+      "deletions": 1595,
+      "changedFiles": 33,
+      "labels": [],
+      "summary": "This brings the latest fixes from the 7.0 beta branch into the main development line, so both branches stay in step after the 7.0.0-beta.3 release. The fixes include a wait for certain iOptron mounts (HAE29C/HAE16) to settle after a slew before guiding or site changes are allowed, safer reading of WeeWX and OpenWeather weather data (one bug made readings look about 57 years old), clearer \"link lost\" messages that tell users to simply connect again, and new test reports for the QHY filter wheel, iOptron iMate and StellaVita. Beyond a plain merge, it also updates the wording on the PrimaLuceLab focuser drivers to match and adjusts one iOptron test that broke because of the new settle wait. The main branch keeps its own version number.",
+      "category": "chore",
+      "summaryHash": "1dbea8807e406dd52d9d084ea4bd1868986f0d1a"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3757,
