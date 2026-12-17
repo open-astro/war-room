@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T14:53:57.468Z",
+  "generatedAt": "2026-12-17T17:51:04.762Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,24 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3760,
+      "title": "File the HM-17 USB report as Linux-arm64-usb.txt and mark the replaced runs (#3450)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3760",
+      "author": "kern2011",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-17T17:24:39Z",
+      "additions": 12,
+      "deletions": 8,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Documentation and file-naming cleanup only, with no change to how the software works. The test report showing the TeSeek HM-17 telescope mount passing its compatibility checks over a USB cable was renamed to match how USB and Wi-Fi reports are labeled for every other mount. The supported-hardware docs and internal notes were also updated to point to the renamed file and the newer USB and Wi-Fi reports, and to say that older test runs' reports now live only in the project history. The diff matches the description.",
+      "category": "docs",
+      "summaryHash": "bfa4f1f8b2f447381c3ccaf779602ce38854c4b9"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3752,
