@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T02:52:39.996Z",
+  "generatedAt": "2026-12-17T03:16:28.622Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3744,
+      "title": "Keep the clock moving while the ZWO drain restart test waits",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3744",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-17T03:06:33Z",
+      "additions": 6,
+      "deletions": 1,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "This fixes an automated test for the ZWO telescope mount that sometimes failed on busy build machines, blocking unrelated work even though nothing was wrong with the mount support itself. The test runs on a simulated clock and stopped advancing that clock too early, so a second guiding nudge to the telescope never went out; it now keeps the clock moving until that nudge is sent. Only the test and a changelog note changed, with no effect on how the software behaves at the telescope, and the code matches the description.",
+      "category": "tests",
+      "summaryHash": "967904f9bdf8366280c305464fecc0d97785f24a"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3742,
