@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T19:49:17.885Z",
+  "generatedAt": "2026-12-17T21:48:06.715Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2244,
+      "title": "feat(client): Delete all files of a session from the Image Library",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2244",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-17T21:41:44Z",
+      "additions": 939,
+      "deletions": 31,
+      "changedFiles": 17,
+      "labels": [],
+      "summary": null,
+      "category": null,
+      "summaryHash": null
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2242,
