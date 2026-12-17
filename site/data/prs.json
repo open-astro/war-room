@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T03:16:28.622Z",
+  "generatedAt": "2026-12-17T03:51:37.303Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,38 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2240,
+      "title": "Keep one sky for both looks, so a switch shows it at once",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2240",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-17T03:40:39Z",
+      "additions": 5067,
+      "deletions": 848,
+      "changedFiles": 50,
+      "labels": [],
+      "summary": "The sky map in the observatory app now loads once, quietly in the background while the app starts up, and stays loaded, so switching between the Simple and Full looks shows the same sky instantly instead of reloading it each time. It now appears as soon as it has actually drawn, rather than after a fixed wait. Because the sky now stays alive across switches, telescope moves started from it (GoTo, Slew anyway, Home) are double-checked and safely cancelled, with a message, if the look, telescope setup or location changes first, if the move waits more than 30 seconds, or if Emergency Stop is pressed. Switching looks also clears any framing box and resets the sky to the current time, and a sky page that was shut down by the system reloads on its own.",
+      "category": "feature",
+      "summaryHash": "20ec275478abdaccba80f25517214547426c67c2"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3737,
+      "title": "Stop lost-link motion at reconnect and skip stale hand controller replies (SynScan, Celestron)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3737",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-17T03:29:37Z",
+      "additions": 670,
+      "deletions": 54,
+      "changedFiles": 20,
+      "labels": [],
+      "summary": "This fixes two safety and accuracy problems with SynScan and Celestron telescope mounts. On SynScan mounts, if the connection dropped during a move or park, reconnecting now reliably stops the mount, where before that stop could be skipped and the mount kept moving. On both brands, a late or repeated answer from the hand controller could get matched to the wrong command and throw off every reading after it. The connection now clears leftover replies and re-syncs after a timeout, while stop commands are still sent right away without waiting.",
+      "category": "fix",
+      "summaryHash": "6bef3d732b25564edbb44988ba29a3d3323cdd66"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3744,
