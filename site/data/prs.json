@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T17:51:04.762Z",
+  "generatedAt": "2026-12-17T18:50:07.519Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,24 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3762,
+      "title": "Judge an untracked OnStep GOTO's landing in hour angle (#3756)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3762",
+      "author": "kern2011",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-17T18:25:31Z",
+      "additions": 138,
+      "deletions": 12,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes a problem where OnStep telescope mounts would wrongly cancel slow moves to a given altitude and direction in the sky, reporting them as misses even though the telescope had arrived correctly. During these moves the mount is not following the sky's rotation, so its reported sky position keeps shifting as time passes, and any move longer than about 40 seconds looked like it had missed by too much. The driver now allows for that shift when checking where the move ended, while still accepting positions as-is when the mount turns sky-following on by itself, as it does on its first move after starting up. A move that truly ends in the wrong place is still stopped, and the change was confirmed both with automated tests and on a real home-built controller.",
+      "category": "fix",
+      "summaryHash": "87f2abaac4dad60840c033141d1947a0b3ee9d55"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3760,
