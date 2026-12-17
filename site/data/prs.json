@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T12:54:58.234Z",
+  "generatedAt": "2026-12-17T13:54:12.785Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,42 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3757,
+      "title": "Add the TeSeek HM-17 USB and Wi-Fi ConformU reports for 7.0 (#3450)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3757",
+      "author": "kern2011",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-17T13:41:07Z",
+      "additions": 928,
+      "deletions": 443,
+      "changedFiles": 5,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds fresh test reports showing the TeSeek HM-17 telescope mount (running OnStep) passes the standard compatibility checker with zero errors on the 7.0 release code, both over a USB cable and, for the first time on this release branch, over Wi-Fi. The supported-hardware list and internal notes now record Wi-Fi as checked on real hardware, along with a set of hands-on safety checks that all passed. A meridian flip driven by the NINA imaging app was not tested. This is documentation and test evidence only, with no change to how the software behaves.",
+      "category": "docs",
+      "summaryHash": "c8b207768fa1cc87f5ae2f605e8433f99ebe064b"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3759,
+      "title": "Scale the OnStep GOTO bound from the mount's base slew rate (#3755)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3759",
+      "author": "kern2011",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-17T13:10:01Z",
+      "additions": 176,
+      "deletions": 28,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Fixes OnStep telescope mounts giving up on long moves, such as a meridian flip, on slower mounts. The software used to stop any move still running after 2 minutes, but a mount at OnStep's default speed needs about 3 minutes to flip, so those moves failed. The time limit now adjusts to how fast the mount says it can move: it is never under 2 minutes and never over 20 minutes, and mounts that don't report their speed keep the old 2-minute limit. Tested on a home-built OnStep controller, where flips that used to fail now finish normally; the trade-off is that a stuck move on a slow mount takes longer to be caught.",
+      "category": "fix",
+      "summaryHash": "def18b05cebf7b13ab468befb243a5b2d37776c4"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3754,
