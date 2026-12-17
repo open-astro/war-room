@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T18:50:07.519Z",
+  "generatedAt": "2026-12-17T19:49:17.885Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2242,
+      "title": "feat: Shut down or restart the rig's computer from the app (#1901)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2242",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-17T19:35:19Z",
+      "additions": 9038,
+      "deletions": 442,
+      "changedFiles": 136,
+      "labels": [],
+      "summary": "The app now has a power button next to the settings gear, in both the Simple and Standard views, that safely ends the night and shuts down or restarts the telescope's computer. Before, users had to pull the plug or use a terminal, and the shutdown always sent the mount home and parked it. Now the user chooses whether the mount stays put, goes home, or parks, and can watch each step, cancel, or hit Emergency Stop. The rig also keeps retrying devices that come online late after a restart, such as a mount slow to join Wi-Fi, and stays quiet instead of raising alarms while it is shutting down. Several parts of the original plan, including use in sequences, dome and cover handling, and smarter camera warm-up, are still to come.",
+      "category": "feature",
+      "summaryHash": "225813e2ad4eb46975589b50ceafbf9af0325bf3"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3762,
