@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T22:38:19.775Z",
+  "generatedAt": "2026-12-17T01:53:47.978Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,106 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3729,
+      "title": "Accept a mount that lands by itself in the mount sequences (#3715)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3729",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-17T01:53:03Z",
+      "additions": 24,
+      "deletions": 11,
+      "changedFiles": 6,
+      "labels": [],
+      "summary": "The nightly test that sends random commands to simulated telescope mounts no longer fails when a mount finishes its move on its own just as the software tries to stop it. In that case the software correctly reports no problem, and the test now accepts that. The test also runs until it has tried every kind of simulated fault, and waits longer for a slow simulated Sky-Watcher mount. This only changes tests and one docs line; how the software controls real mounts is unchanged.",
+      "category": "tests",
+      "summaryHash": "0bfa90901ab3c125f9b15a68e72c9a6c1760de16"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3735,
+      "title": "Kill the Celestron DestinationSideOfPier weekly survivor and retriage the baseline (#3672)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3735",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-17T01:44:04Z",
+      "additions": 29,
+      "deletions": 28,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "A new test checks that the Celestron mount software picks the correct side of the mount's pier for a target at any time of day. Before, a mistake there could pass the checks for about half of each day. The list of known gaps from the weekly test-quality run is also tidied up: entries that are now caught were removed and one was corrected. Tests and bookkeeping only; no change to how the software behaves.",
+      "category": "tests",
+      "summaryHash": "2b00b6f9e8f8c17572550ecdc7c4f36866756225"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3732,
+      "title": "Test the two Sky-Watcher weekly Mull survivors deterministically (#3673)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3732",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-17T01:38:45Z",
+      "additions": 75,
+      "deletions": 0,
+      "changedFiles": 3,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds two Sky-Watcher mount tests that reliably reproduce two timing-sensitive situations: a new manual move that interrupts an earlier stop request, and a lost connection that has to be closed cleanly. Before, these cases were only caught when the timing happened to line up, so the weekly test-quality run flagged them. Tests only; no change to how the software behaves.",
+      "category": "tests",
+      "summaryHash": "c12e3cfae9050c5d90f806ec9c86443fe8003cd4"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3731,
+      "title": "Triage the 26 new OnStep weekly Mull survivors (#3546)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3731",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-17T01:38:28Z",
+      "additions": 671,
+      "deletions": 1307,
+      "changedFiles": 5,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds four OnStep mount tests for real gaps found by the weekly test-quality run. They cover ignoring leftover startup messages when detecting a mount, keeping tracking-speed adjustments cleared, letting one axis accept a guiding nudge while the other is still moving, and not logging a lost connection as a separate read failure. The list of known gaps was also brought up to date with the current code and shrank from 780 entries to 704. Tests and bookkeeping only; the OnStep software itself is unchanged.",
+      "category": "tests",
+      "summaryHash": "d8b50f7b32c494ca9425e6b404cbaaceb2376d1f"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3734,
+      "title": "OnStep 7.0: make the rate offsets read-only and drop the rate-offset model (backport #3615)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3734",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-17T01:25:12Z",
+      "additions": 175,
+      "deletions": 1220,
+      "changedFiles": 11,
+      "labels": [],
+      "summary": "For the upcoming 7.0 release, astronomy apps can no longer change the small tracking-speed adjustments on OnStep mounts. They can still read them. The software also now reports the telescope position the mount actually measures, not a calculated estimate. The mount eases these speed changes in over several seconds, so the estimate could disagree with where the mount really was. This copies a fix that is already on the main line into the 7.0 branch, along with matching test and documentation updates, and it unblocks the 7.0 hardware test run on a real mount.",
+      "category": "fix",
+      "summaryHash": "261f5df4311bb77e44b4cb82624b6e51183398d6"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3733,
+      "title": "Do not keep the output of mutants in the weekly mutation job (#3716)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3733",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-17T01:20:34Z",
+      "additions": 11,
+      "deletions": 4,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "The weekly test-quality job no longer stores the log output of each deliberately broken copy of the code it tests. One such copy can produce endless log messages, more than 1 GB in two minutes, and storing it all is the likely reason a test machine kept crashing partway through. This only changes the automated test setup and its documentation, and the description admits that this crash cause has not been fully confirmed.",
+      "category": "ci",
+      "summaryHash": "e112438a07ec911470221cdcd096c4017d2344f9"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3722,
