@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T04:50:50.426Z",
+  "generatedAt": "2026-12-17T05:50:10.879Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,38 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2241,
+      "title": "feat(client): Call the look with every option Standard",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2241",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-17T05:33:15Z",
+      "additions": 81,
+      "deletions": 67,
+      "changedFiles": 16,
+      "labels": [],
+      "summary": "The app's full-featured look, previously called \"Full UI\" in some places and \"Advanced Mode\" in others, is now consistently called \"Standard\" (\"Padrão\" in Brazilian Portuguese) across the app, the help text and the user guide. The button for changing looks now reads \"Switch look: Standard\" or \"Switch look: Simple\", and searching for the old names still finds it. Nothing about how either look works has changed, only the wording. The PR also makes some automated tests more reliable on slow build machines by having them wait for a real response instead of a fixed short delay.",
+      "category": "chore",
+      "summaryHash": "99941274d8c9d28fa4a9acfc5e7ccc91d7bb2ed9"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3747,
+      "title": "Compile test_routing at -O0 in Release so the nightly fits its limit (#3715)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3747",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-17T05:14:36Z",
+      "additions": 8,
+      "deletions": 6,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "This is an internal build fix with no change for users. The nightly build had started running out of its 75-minute time limit, and so failed to publish a package, because the compiler spent over an hour trying to optimize one very large test file. That one test file is now built without optimization, which should cut the nightly time by about 40 minutes, while the actual server code is still built and tested in its fully optimized form. The next nightly run will confirm whether the fix works.",
+      "category": "ci",
+      "summaryHash": "81a4c9a7355d723d0f3e33f5e58ce840f423b26c"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3740,
