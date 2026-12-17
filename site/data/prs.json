@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T07:48:30.391Z",
+  "generatedAt": "2026-12-17T12:54:58.234Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,38 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3754,
+      "title": "Fix iOptron GOTO deadline tests racing the watchdog",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3754",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-17T12:39:57Z",
+      "additions": 11,
+      "deletions": 0,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "This fixes two automated tests for iOptron mounts that occasionally failed for no real reason. In each test, a safety timer that stops a mount move that runs too long could start slightly late, so the test was checking for the stop before it was due. The tests now wait for that timer to be ready before they go on. It only changes tests; the mount software itself is unchanged.",
+      "category": "tests",
+      "summaryHash": "368b0233107329ce3cb0ca74c500e41f5313bf96"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3753,
+      "title": "Fix Sky-Watcher AbortSlew leaving Tracking off",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3753",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-17T12:39:55Z",
+      "additions": 105,
+      "deletions": 30,
+      "changedFiles": 7,
+      "labels": [],
+      "summary": "On Sky-Watcher mounts, pressing abort used to switch tracking off, so the mount stopped following the sky and refused the next move until someone turned tracking back on. Now abort keeps tracking on if it was on before. The one exception is when the abort stops a park or a move to the home position, where tracking stays off. Abort now also waits for the mount to finish braking before it returns, and while it waits the mount still reports that it is moving, so other software does not think it has stopped too early. The team notes that this has not been re-checked with the standard compatibility test tool or on real hardware, and that aborting a mount that was not moving still causes a very brief pause in tracking.",
+      "category": "fix",
+      "summaryHash": "c9e73470d4955fcd6b0cdadf492ae813243fad9e"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3748,
