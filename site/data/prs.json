@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T00:45:35.036Z",
+  "generatedAt": "2026-12-18T01:44:34.787Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3770,
+      "title": "Run eight shared motion scenarios from past bugs on every mount",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3770",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-18T01:42:11Z",
+      "additions": 256,
+      "deletions": 20,
+      "changedFiles": 13,
+      "labels": [],
+      "summary": "This adds a shared set of eight automated checks, each based on a past telescope mount bug, and now runs them on all seven supported mount brands instead of only the one that originally had the problem. Examples include refusing a guiding nudge while the mount is slewing to a target, making sure the mount stops safely after a lost connection is restored, and keeping star tracking on after a slew is cancelled. All seven mounts already pass every check, so no new bugs were found, but a mistake fixed on one mount will now be caught on the others too. The change is test-only, plus updated team guidance asking that future mount timing fixes be added to this shared set, and a small reliability tweak to one existing Sky-Watcher test.",
+      "category": "tests",
+      "summaryHash": "a7ba11ba02a4bfd42954e08ed075acf8db100a16"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3764,
