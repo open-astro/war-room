@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T11:36:50.524Z",
+  "generatedAt": "2026-12-18T12:36:05.462Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,38 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3788,
+      "title": "Keep a SynScan stop owed until the polls show the mount stopped",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3788",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-18T12:29:04Z",
+      "additions": 124,
+      "deletions": 24,
+      "changedFiles": 6,
+      "labels": [],
+      "summary": "Fixes a safety gap with SynScan telescope mounts: if the driver could not confirm a mount had stopped after a problem, it now keeps that \"stop still needed\" reminder until regular status checks actually show the mount standing still. Before, any reply from the hand controller cleared the reminder, even a reply showing the mount still moving, so a connection lost afterward could leave the mount moving with no stop sent on reconnect. It also fixes a test for a related Sky-Watcher case that failed at random in automated checks. The main driver code change was not visible in the trimmed diff, so only the updated documentation confirms the new behavior; the work was tested with simulated mounts only, not real hardware.",
+      "category": "fix",
+      "summaryHash": "e2decd90f963dd362d213f50b437abf63c159a42"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3781,
+      "title": "Step the fake clock through one shared step_until",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3781",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-18T12:17:02Z",
+      "additions": 844,
+      "deletions": 573,
+      "changedFiles": 34,
+      "labels": [],
+      "summary": "Internal test change with no effect on users: 27 separate test helpers for the mount drivers, which each had their own way of advancing the simulated clock, now share one common method. It only moves time forward once every background task is waiting again, which should stop tests from randomly breaking when a driver adds or removes an internal wait. An automated check now blocks new copies of such helpers, and a handful of tests were adjusted to fit the new approach.",
+      "category": "tests",
+      "summaryHash": "f7dad5043a37a44895953ed642d870a6c2137c3c"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3786,
