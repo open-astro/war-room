@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T19:31:07.043Z",
+  "generatedAt": "2026-12-18T22:00:43.145Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,24 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3792,
+      "title": "http_client: conditional requests, validators, HEAD and abort (#3761, PR 1 of 2)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3792",
+      "author": "df1nrr",
+      "base": "main",
+      "mergedAt": "2026-12-18T21:59:14Z",
+      "additions": 433,
+      "deletions": 37,
+      "changedFiles": 8,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": null,
+      "category": null,
+      "summaryHash": null
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2247,
