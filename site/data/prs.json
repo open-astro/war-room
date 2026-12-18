@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T01:44:34.787Z",
+  "generatedAt": "2026-12-18T03:42:57.438Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,58 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3773,
+      "title": "Stop the tracking OnStepX's first GOTO turns on after an Alt/Az slew",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3773",
+      "author": "kern2011",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-18T03:01:41Z",
+      "additions": 205,
+      "deletions": 37,
+      "changedFiles": 5,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "After a fresh boot or home reset, an OnStepX mount sent to a horizon position (altitude and azimuth) would wrongly switch on star tracking and slowly drift away from where it was pointed. The driver now notices when a slew that started without tracking finishes with tracking on, and turns tracking back off, so the scope stays where it was sent. If the user deliberately changes tracking while the mount is still moving, that choice is respected. The fix was checked on a real OnStepX controller as well as in automated tests.",
+      "category": "fix",
+      "summaryHash": "c9dd5d2bee606cb7b4167f8c87b1655cf1b2d7a3"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2245,
+      "title": "Close the twelve gaps between Simple and Standard",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2245",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-18T02:58:06Z",
+      "additions": 6619,
+      "deletions": 458,
+      "changedFiles": 61,
+      "labels": [],
+      "summary": "The observatory app has two looks, Simple and Standard, and twelve features used to exist in only one of them. This change makes all twelve available in both, including on phones. Standard now keeps you on your page with a reconnect card when the rig link drops, where it used to jump back to the profile screen after 15 seconds. It also gains a guided rig setup window, a tap-to-hide-controls view and more flat-frame lighting options. Simple gains frame solving, a detailed guiding graph, a polar-alignment check before starting, Plan my night, extra sky map layers with a time bar, Go to and mosaics. Both looks now share the same underlying planner and mount commands, so they behave the same.",
+      "category": "feature",
+      "summaryHash": "52073fb15900e1056c2274f88144fc894e9fe5f5"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3771,
+      "title": "Add an ASan+UBSan .deb build for a rig session",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3771",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-18T02:48:44Z",
+      "additions": 166,
+      "deletions": 2,
+      "changedFiles": 8,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Developers can now build a special diagnostic version of the server package to run at the telescope for one night, to catch hidden memory bugs that only show up with real camera and mount hardware. This version logs any problems it finds to files and keeps running. It is clearly labeled and is blocked from being built by the automated release system, so it can never be shipped to users by mistake. The normal package is unchanged. Actually running it on a real rig and reviewing the results is still to come.",
+      "category": "chore",
+      "summaryHash": "f0b1c6cd59c17777d76d33fb6b38e1fb3268d774"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3770,
