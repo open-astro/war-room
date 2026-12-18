@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T15:33:46.680Z",
+  "generatedAt": "2026-12-18T16:33:09.774Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3791,
+      "title": "Wait for a blocking NexStar slew to park before stepping the clock",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3791",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-18T16:14:17Z",
+      "additions": 12,
+      "deletions": 1,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "This fixes a test that sometimes failed at random, with no change to the telescope software itself. Several tests for Celestron NexStar telescope mounts start a simulated slew and then move a fake clock forward. On a busy test machine, the clock could run out its steps before the simulated slew was ready to follow along. The tests now wait for the slew to be ready first, so this test should no longer knock unrelated changes out of the merge queue, as it did recently.",
+      "category": "tests",
+      "summaryHash": "f822eae9d8bbd9f98eebf67c83a4553b01e67577"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3790,
