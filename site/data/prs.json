@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T10:37:52.710Z",
+  "generatedAt": "2026-12-18T11:36:50.524Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,54 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3786,
+      "title": "Re-read the iOptron altitude limit when a move finds it unread",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3786",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-18T11:36:03Z",
+      "additions": 184,
+      "deletions": 20,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "iOptron mounts no longer stay locked out of GoTo and Polar Align for a whole session just because the mount's lowest-allowed-altitude setting could not be read when it first connected. Now, when a move needs that setting and it is still missing, the server asks the mount for it one more time, and only refuses if it still gets no answer. Before, a mount that was still starting up or a brief Wi-Fi drop meant restarting the service or the mount. The safety check itself is unchanged, and the refusal message now tells users to check the mount's connection and try again.",
+      "category": "fix",
+      "summaryHash": "fa90622a281a4c07d031b0419860fd9d3ebd2662"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3785,
+      "title": "Read the ZWO loss gate's timed_out flag under its lock",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3785",
+      "author": "diegopereiran",
+      "base": "stable/6.0",
+      "mergedAt": "2026-12-18T11:26:00Z",
+      "additions": 8,
+      "deletions": 2,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "Test-only fix: two ZWO camera tests checked a shared flag without properly waiting their turn to read it, which made an automated thread-safety checker raise false alarms. The tests now read it safely, so that checker only flags real problems in the camera driver. No driver behavior changes.",
+      "category": "tests",
+      "summaryHash": "471f85da4082cbc5fdfaae7dcddcdd7f12120b25"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3780,
+      "title": "Stop SynScan test clocks running ahead of a body that just started",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3780",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-18T10:44:26Z",
+      "additions": 56,
+      "deletions": 5,
+      "changedFiles": 7,
+      "labels": [],
+      "summary": "Fixes SynScan mount tests that failed at random on busy build machines, which was blocking unrelated pull requests in the automated checks and merge queue. The tests' simulated clock could run ahead before a just-started mount task got going; the tests now make the clock wait for such tasks. It also includes a small reordering in shared server code so a finished task is reported as done only after it is fully marked finished. This only matters to the simulated test clock, and real mount behavior does not change.",
+      "category": "tests",
+      "summaryHash": "7a7ce6446654e2c7adf1f5ef70a171e4c7602d89"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3778,
