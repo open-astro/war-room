@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T03:42:57.438Z",
+  "generatedAt": "2026-12-18T08:38:48.481Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,24 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3772,
+      "title": "Tighten three shared mount scenarios after the #3770 review",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3772",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-18T08:03:58Z",
+      "additions": 132,
+      "deletions": 18,
+      "changedFiles": 10,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This is a test-only change: it tightens the shared checks that all seven telescope mount drivers run, so that those checks actually fail when a mount stops behaving correctly instead of quietly passing. It also fixes a timing problem in the test setup that made one of these checks fail at random when the machine was busy. Each check now states which of two allowed outcomes a mount gives when it reconnects after an ignored stop: only SynScan is allowed to refuse the reconnection, and every other mount must reconnect and report the failed stop. The diff adds two small hooks to the shared core code to support the timing fix, but they do nothing outside tests, so real driver behavior does not change.",
+      "category": "tests",
+      "summaryHash": "672e2d9495cb8cf240250d15b903ca3557cb97c0"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3773,
