@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T16:33:09.774Z",
+  "generatedAt": "2026-12-18T19:31:07.043Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2247,
+      "title": "Show the Guiding Assistant's hands-on advice as a tip in both looks",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2247",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-18T18:53:28Z",
+      "additions": 459,
+      "deletions": 28,
+      "changedFiles": 15,
+      "labels": [],
+      "summary": "When the Guiding Assistant finishes a run, Ara now tells the user about advice it can't carry out on its own, such as focusing the guide scope, improving polar alignment, recalibrating the guider, picking a brighter guide star, or binning the guide camera. Each tip appears once in plain words, as a small pop-up in both the Simple and Standard views, and stays visible on the Guiding Assistant's own screen for that run. Before this, Simple mode didn't show this advice at all, and Standard only showed the guider's raw wording inside the assistant window. The tip is informational only and pauses nothing; it also comes with Portuguese translations and new tests, but has not yet been tried on real equipment.",
+      "category": "feature",
+      "summaryHash": "00189b7511b70163140fa73368dd3173cd0c9d15"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3791,
