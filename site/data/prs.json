@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T23:46:40.889Z",
+  "generatedAt": "2026-12-18T00:45:35.036Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,42 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3764,
+      "title": "Fix the NexStar and SynScan stop owed after a lost link",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3764",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-18T00:36:02Z",
+      "additions": 390,
+      "deletions": 14,
+      "changedFiles": 8,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Closes several gaps where a Celestron NexStar or Sky-Watcher SynScan mount could keep moving after its connection dropped and came back. The server now remembers that a stop is owed when the link is lost in more situations: when the user disconnects before reconnecting on NexStar, and on SynScan during guiding corrections or after a stop that the hand controller never confirmed. The next connect then stops the mount first, which is an important hardware safety fix. Most of the code diff was trimmed from view, so the driver changes could not be checked directly; the visible parts (updated driver notes, plus new tests and docs listed in the file summary) match the description.",
+      "category": "fix",
+      "summaryHash": "033fdc9ab9589adcfb7f6f8de05a3b017eba9069"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3758,
+      "title": "Add the DIY OnStepX focuser, rotator and switch ConformU reports for 7.0 (#3494)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3758",
+      "author": "kern2011",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-18T00:13:26Z",
+      "additions": 1010,
+      "deletions": 16,
+      "changedFiles": 15,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Adds real-hardware proof that the OnStep focuser, rotator and switch devices work, using a home-built OnStepX controller tested over both USB and Wi-Fi. All three passed the official ASCOM compatibility checker with no errors or warnings. Until now they had only been tested against simulated hardware. The docs and release notes now say they are validated, and the advertised count of validated devices rises from 114 to 117. There are no code changes, only test reports and documentation.",
+      "category": "docs",
+      "summaryHash": "55269ae843f62e5fec5e0deac953453d09bee9d4"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3766,
