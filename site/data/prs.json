@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T12:36:05.462Z",
+  "generatedAt": "2026-12-18T15:33:46.680Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3790,
+      "title": "Fix three test timing races that turn CI on main red",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3790",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-18T15:32:51Z",
+      "additions": 56,
+      "deletions": 22,
+      "changedFiles": 8,
+      "labels": [],
+      "summary": "This fixes three timing problems in the automated tests that were randomly turning the main build red, even though nothing was actually wrong with the telescope drivers. The pretend telescope cover in the tests now takes longer to open and close, so the standard compatibility checker no longer catches it at the exact moment it stops. The Celestron and ZWO mount tests now wait for a motion to truly finish before checking the result. Only tests and test fakes changed, not the drivers themselves, so the main benefit is that a failed check should once again point to a real problem.",
+      "category": "tests",
+      "summaryHash": "fa47cbac936d85e55fdda760bd80c74fcf5f1e93"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3788,
