@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T22:00:43.145Z",
+  "generatedAt": "2026-12-18T22:30:25.851Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -1545,7 +1545,7 @@
       "number": 3680,
       "title": "ci: Bump the github-actions group with 4 updates",
       "url": "https://github.com/open-astro/AlpacaBridge/pull/3680",
-      "author": "dependabot",
+      "author": "app/dependabot",
       "base": "main",
       "mergedAt": "2026-12-15T10:28:34Z",
       "additions": 5,
@@ -7612,7 +7612,7 @@
       "number": 3108,
       "title": "ci: bump the github-actions group with 4 updates",
       "url": "https://github.com/open-astro/AlpacaBridge/pull/3108",
-      "author": "dependabot",
+      "author": "app/dependabot",
       "base": "main",
       "mergedAt": "2026-12-01T11:11:52Z",
       "additions": 5,
