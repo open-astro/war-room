@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T08:38:48.481Z",
+  "generatedAt": "2026-12-18T10:37:52.710Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3778,
+      "title": "Share the stale-fault link loss step across 15 drivers",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3778",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-18T09:43:17Z",
+      "additions": 397,
+      "deletions": 245,
+      "changedFiles": 39,
+      "labels": [],
+      "summary": "When a device keeps reporting a fault for 30 seconds, the server treats the connection as lost. Fifteen drivers (ZWO, ToupTek, Player One, iOptron, PrimaLuceLab and Gemini) each handled this with their own copy of the code, and these copies had drifted apart. That code now lives in one shared place, so a fix is made once, and every device shows users the same message: the unit gave no good status reply for 30 s, the fault, and a prompt to connect again. Stray control characters in the device text are now cleaned up everywhere instead of only for ZWO. The code confirms that a few drivers (the iOptron focuser and rotator and the PrimaLuceLab focuser) still read the fault text in their old way and only share the new wording, and the author notes the change was not tested on real hardware.",
+      "category": "refactor",
+      "summaryHash": "318797e1f60a18ae7b70d6ee78e344b32a751bc9"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3772,
