@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T22:11:10.810Z",
+  "generatedAt": "2026-12-19T23:10:28.299Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3822,
+      "title": "Refresh the iEAF and iAFS2/3 ConformU reports on 7.0",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3822",
+      "author": "joeytroy",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-19T22:55:29Z",
+      "additions": 187,
+      "deletions": 180,
+      "changedFiles": 6,
+      "labels": [],
+      "summary": "Fresh compatibility test results for the iOptron iEAF and iAFS2/3 telescope focusers on the upcoming 7.0 release replace older reports, and both passed with no errors or warnings. Hands-on checks on a real iEAF also passed: resetting the position to zero worked, and the software noticed right away when the cable was unplugged. The notes and code comments now also say that some iEAF units report the same USB ID as the iAFS2/3, and nothing about how the software behaves has changed. One small mismatch: the changelog entry says the hands-on checks passed on both focusers, but the description only shows them being done on the iEAF.",
+      "category": "docs",
+      "summaryHash": "928af562b58ccc80fc9dde94203e6efd2bc9610e"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3821,
