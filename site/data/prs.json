@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T05:23:47.291Z",
+  "generatedAt": "2026-12-19T06:22:43.904Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,24 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3805,
+      "title": "Write Tracking through after an OnStepX Unpark, and keep a GOTO's far-miss check on a Tracking write that changes nothing",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3805",
+      "author": "kern2011",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-19T06:22:12Z",
+      "additions": 220,
+      "deletions": 20,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": null,
+      "category": null,
+      "summaryHash": null
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3801,
