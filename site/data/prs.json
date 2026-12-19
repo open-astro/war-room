@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T09:20:46.085Z",
+  "generatedAt": "2026-12-19T11:18:58.487Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,38 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3804,
+      "title": "Make the mount driver tests take the same branches on every run (#3371)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3804",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-19T10:56:46Z",
+      "additions": 2117,
+      "deletions": 32,
+      "changedFiles": 48,
+      "labels": [],
+      "summary": "Adds 55 new automated tests for the telescope mount drivers (SkyWatcher, SynScan, Celestron, iOptron, OnStep and Bisque). They pause the software at the exact moment two things happen at once, such as a stop request arriving in the middle of another stop. Before, which side won that timing race changed from run to run, so the measure of how much code the tests cover kept shifting. This is a step toward letting that coverage check block pull requests. The changes to the drivers themselves are test-only hooks that do nothing in normal use, plus two small tidy-ups that the PR says do not change behavior, so users should see no difference.",
+      "category": "tests",
+      "summaryHash": "fb30727cee2e43e6941ebe4c2d5e7dbe2bbe10ad"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3803,
+      "title": "Make the device and core tests take the same branches on every run",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3803",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-19T10:55:42Z",
+      "additions": 1557,
+      "deletions": 33,
+      "changedFiles": 39,
+      "labels": [],
+      "summary": "Adds about 45 new automated tests for the cameras, the ZWO mount, the remote-device bridge, accessories such as Jackery power units, PrimaLuceLab and WandererAstro devices, and the web server. Like the companion mount PR, the goal is to make test coverage come out the same on every run by pausing the software where two things happen at the same time. Most driver changes are test-only hooks that do nothing in normal use. The PR also lightly reworks a few spots without changing results, such as how a lost serial connection is recorded, so that a branch only a timing race could reach is gone.",
+      "category": "tests",
+      "summaryHash": "da05c4aec100e8edd0e9e9957343fe38030acaa0"
+    },
     {
       "repo": "open-astro/openastro-guider",
       "number": 333,
