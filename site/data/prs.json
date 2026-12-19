@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T07:01:43.400Z",
+  "generatedAt": "2026-12-19T08:21:11.644Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,54 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-guider",
+      "number": 331,
+      "title": "Count the pulse completion grace from a late PulseGuide reply",
+      "url": "https://github.com/open-astro/openastro-guider/pull/331",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-19T08:11:26Z",
+      "additions": 26,
+      "deletions": 6,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "Guiding no longer reports a false \"PulseGuide command to mount has failed\" alert when the mount's server is slow to answer a guide nudge. Before, the guider allowed 2 seconds after the nudge was supposed to finish, so when the server held the request for several seconds the time had already run out and the move was marked as failed, about 30 times a night on the test rig. Now the 2 seconds start from when the server actually answers if that comes later, and prompt answers behave exactly as before.",
+      "category": "fix",
+      "summaryHash": "da89f66f92f92a034712465989f32d05f5a1a105"
+    },
+    {
+      "repo": "open-astro/openastro-guider",
+      "number": 330,
+      "title": "Raise the PulseGuide-failed alert once while pulses keep failing (#188)",
+      "url": "https://github.com/open-astro/openastro-guider/pull/330",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-19T07:48:39Z",
+      "additions": 77,
+      "deletions": 33,
+      "changedFiles": 7,
+      "labels": [],
+      "summary": "When a mount keeps failing to take guide nudges, the \"PulseGuide command to mount has failed\" alert now goes out once instead of every 30 seconds. This matters because the imaging app Ara pauses imaging on every alert, so one bad mount kept pausing it, about 30 times on the rig. The alert is raised again only after at least one nudge has worked and a minute has passed, so a mount that fails now and then alerts at most once a minute. Every failure is still recorded in the debug log, and the end-to-end tests now check for exactly one alert.",
+      "category": "fix",
+      "summaryHash": "3319baa36e3be49ea95c88a6b8f4bb84649ce1eb"
+    },
+    {
+      "repo": "open-astro/openastro-guider",
+      "number": 329,
+      "title": "Cap the debug log's size and name it from the right clock (#326)",
+      "url": "https://github.com/open-astro/openastro-guider/pull/329",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-19T07:26:28Z",
+      "additions": 404,
+      "deletions": 79,
+      "changedFiles": 16,
+      "labels": [],
+      "summary": "The guider's debug log can no longer fill up the disk, and log files now get the correct date on boards with no clock battery. Routine traffic with the mount is logged much more briefly: full replies are written only when something goes wrong, and each guide nudge's wait writes one summary line instead of many lines per check. A log file over 50 MB continues in a new file, old logs are deleted oldest first to keep the folder under 500 MB, and the service now starts after the system clock is set. If the clock jumps forward later, for example when the internet time arrives, the logs reopen under the correct date.",
+      "category": "fix",
+      "summaryHash": "332e09efda85ff0e038e4b80a44953438e3022e6"
+    },
     {
       "repo": "open-astro/openastro-guider",
       "number": 328,
