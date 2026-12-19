@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T20:12:25.474Z",
+  "generatedAt": "2026-12-19T22:11:10.810Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3821,
+      "title": "Refresh the iEFW-15 ConformU report on 7.0",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3821",
+      "author": "joeytroy",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-19T21:49:31Z",
+      "additions": 128,
+      "deletions": 124,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "This updates the test report for the iOptron iEFW-15 filter wheel with a fresh run against the upcoming 7.0 release, replacing an older report. The wheel passed the standard compatibility checks with no errors or warnings, and two real-hardware checks also passed: disconnecting while the wheel is moving, and unplugging the USB cable, which the software noticed right away and recovered from after the cable went back in. No code changed; only the report, the supported-devices notes and the changelog were updated, giving current evidence that this wheel works on 7.0.",
+      "category": "tests",
+      "summaryHash": "ea29edc8c21a4685719f15bb553b11813cd1e713"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3816,
