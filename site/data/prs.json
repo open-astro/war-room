@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T14:17:24.826Z",
+  "generatedAt": "2026-12-19T16:15:20.906Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,24 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3812,
+      "title": "Make the remaining timing-dependent driver branches stable in tests",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3812",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-19T15:34:46Z",
+      "additions": 401,
+      "deletions": 23,
+      "changedFiles": 18,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This is mostly test work: it adds eleven new tests and fixes several flaky ones so the project's automatic test-coverage check gives the same result on every run. That check had been unreliable because a few rare situations, such as a lost connection, an outdated status reading, or a stop command overtaken by a newer one, were only exercised some of the time. The driver code changes are small tidy-ups that should not change behavior, plus a hook in the SkyWatcher driver that does nothing outside tests. With stable results, the team can later make the coverage check block pull requests instead of just reporting.",
+      "category": "tests",
+      "summaryHash": "94602f5421e56a68fc6f92f8b15503ca9b24ed60"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3813,
