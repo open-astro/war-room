@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T11:18:58.487Z",
+  "generatedAt": "2026-12-19T14:17:24.826Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3813,
+      "title": "OnStep: refuse a late coordinate reply read as the :GU# status (#3811)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3813",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-19T13:17:29Z",
+      "additions": 60,
+      "deletions": 2,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "Fixes a bug where an OnStep telescope mount could wrongly report that it had stopped moving while it was still being moved by hand control. This happened when the mount answered an earlier position question too late, and the software mistook that late answer for a status update. The software now recognizes that a reply looks like a position or speed value rather than a status, rejects it, and checks the status again on the next poll. The code matches the description and adds tests; it has not been tried on real hardware.",
+      "category": "fix",
+      "summaryHash": "33892a580977877088e7756424575777d8989a77"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3804,
