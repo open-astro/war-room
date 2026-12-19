@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T01:19:39.205Z",
+  "generatedAt": "2026-12-19T02:25:37.561Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,38 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3798,
+      "title": "Move the missed fake-clock steppers onto step_until and close #3781's review notes (#3784)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3798",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-19T01:51:52Z",
+      "additions": 264,
+      "deletions": 98,
+      "changedFiles": 20,
+      "labels": [],
+      "summary": "Internal test work only, with no change to how the telescope drivers behave for users. It tidies up the tools the automated tests use to fast-forward a simulated clock. A few leftover test helpers now use the single approved method, and an automated check was improved so it catches helpers it used to miss. Several helpers were also made to fail clearly instead of hanging when something goes wrong, which fixed tests that broke on a slow machine (the Sky-Watcher serial tests went from failing every time to passing 20 out of 20).",
+      "category": "tests",
+      "summaryHash": "7e62a181a1d4119cb42b4f2efe8746e0fc4f4aca"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3799,
+      "title": "Merge stable/7.0 into main",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3799",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-19T01:37:22Z",
+      "additions": 2646,
+      "deletions": 1035,
+      "changedFiles": 31,
+      "labels": [],
+      "summary": "This brings eight fixes from the 7.0 beta branch into the main development branch, so both stay in step. The fixes include: an iOptron mount no longer refuses all slews for the rest of the session after one failed reading at connect. They also include several OnStep fixes for GoTo timing, for deciding when an alt-az slew has finished, and for tracking after such a slew. The merge also brings in new and updated compatibility test reports for the TeSeek HM-17 mount and for a DIY OnStepX controller's focuser, rotator and switch. A few overlapping documents were combined by hand, and main keeps its own version number.",
+      "category": "chore",
+      "summaryHash": "397a4207cc460d991da17b6ca89b25cacdb46c1b"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3794,
