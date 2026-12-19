@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T18:13:54.254Z",
+  "generatedAt": "2026-12-19T19:13:02.868Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3817,
+      "title": "Validate the ASIAIR Pro and Plus switches on 7.0 (CM4, RK3568 stock and mainline)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3817",
+      "author": "joeytroy",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-19T18:35:51Z",
+      "additions": 1491,
+      "deletions": 1078,
+      "changedFiles": 6,
+      "labels": [],
+      "summary": "This records fresh test results showing that the power-port switches on the ZWO ASIAIR Pro and ASIAIR Plus boards work correctly on the upcoming 7.0 release, and it adds a first-ever report for the newer ASIAIR Plus board running the OpenAstro kernel. All four board setups passed the standard compatibility checker with no errors, and hands-on checks confirmed the ports switch on and off and hold their partial power levels accurately. One check, how a port behaves when a power write fails, could not be forced on real hardware and is still only covered by simulated tests. There are no code changes; this updates test reports, the supported-drivers list and the changelog.",
+      "category": "docs",
+      "summaryHash": "8775d24f8e5d20de220ae4e41504022d13298b09"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3814,
