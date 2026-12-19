@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T16:15:20.906Z",
+  "generatedAt": "2026-12-19T17:14:35.032Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2249,
+      "title": "Add the Guiding step to the Checklist: Ara gets guiding ready once a night",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2249",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-19T16:37:45Z",
+      "additions": 28429,
+      "deletions": 5726,
+      "changedFiles": 272,
+      "labels": [],
+      "summary": "Ara now has a \"Get guiding ready\" step in its start-of-night checklist. It calibrates the guide scope once a night and reuses that for every target, runs the Guiding Assistant on a new setup, applies the recommended settings itself (with Undo), and ends with a short guided test. The same large change also lets Polar Align work without a view of the pole star, adds guide-camera dark frames and per-photo guiding records, and asks the user whether the mount is at Home before moving a mount Ara is unsure about. Some guiding and polar-align settings were renamed and changed units, so old saved values for dither, settle tolerance and polar-align spread are dropped and reset to new defaults. The default polar-align spread also widens from 20° to 60°. Most of the code was too large to show and could only be checked in part.",
+      "category": "feature",
+      "summaryHash": "44efc3b66d022b594e3f23e3a963636fa09bb0b7"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3812,
