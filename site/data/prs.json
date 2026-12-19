@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T19:13:02.868Z",
+  "generatedAt": "2026-12-19T20:12:25.474Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,58 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3816,
+      "title": "Fix ToupTek AFW moves hanging after a reconnect or a quick move",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3816",
+      "author": "joeytroy",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-19T20:08:35Z",
+      "additions": 371,
+      "deletions": 196,
+      "changedFiles": 8,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The ToupTek AFW-M filter wheel no longer gets stuck or stops between filters after a reconnect or when moves come quickly one after another, so the old advice to connect only once per session is no longer needed. Connecting no longer sends a 'go home' command, which on this wheel just made it buzz in place. A move asked for in the first 6 seconds after connecting is now held and sent when that time is up, and after each move the wheel reports 'still moving' for 2 more seconds while it centres itself. The trade-off is that every filter change takes about 2 seconds longer; on the test rig, 16 of 16 reconnect-and-move cycles now succeed, compared with 8 of 16 before.",
+      "category": "fix",
+      "summaryHash": "bfbaabb0116e43f3a1c68bf00546a402db8ff6f9"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2250,
+      "title": "Show Standard's filter picker only with a wheel connected",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2250",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-19T19:52:02Z",
+      "additions": 83,
+      "deletions": 44,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "In the Standard look's live view, the filter picker now appears only when a filter wheel is connected, which matches the Simple look. Before, the picker showed even with no wheel. Choosing a filter there moved nothing and only put that filter name on the next image, which misled users and left images with the wrong filter label. People without a wheel can no longer set a filter name by hand in this view.",
+      "category": "fix",
+      "summaryHash": "7291774dd05102d3821856bfd8e130efd5d10e0e"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3818,
+      "title": "fix(primalucelab): arm the Halt's position wait before MOT_STOP goes out (#3599 follow-up)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3818",
+      "author": "df1nrr",
+      "base": "main",
+      "mergedAt": "2026-12-19T19:36:09Z",
+      "additions": 34,
+      "deletions": 10,
+      "changedFiles": 3,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This is a small timing fix for PrimaLuceLab focusers, following an earlier change to how stopping a focuser works. The focuser now starts waiting for its real stopping point before the stop command goes out, instead of just after. This closes a tiny gap where a new move started at that exact moment could be mixed up with the stop and cause a needless half-second wait, though the focuser never went to a wrong position. It also adds a test for the focuser slowing down after a stop and puts back a code comment that was removed by mistake; the author notes no test covers the timing gap itself.",
+      "category": "fix",
+      "summaryHash": "cdd72e2f209ade44d80cded735a7ba945621d25a"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3817,
