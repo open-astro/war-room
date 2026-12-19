@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T02:25:37.561Z",
+  "generatedAt": "2026-12-19T03:25:03.558Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,24 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3797,
+      "title": "feat(allsky): ObservingConditions CloudCover from an allsky camera's image",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3797",
+      "author": "df1nrr",
+      "base": "main",
+      "mergedAt": "2026-12-19T02:28:45Z",
+      "additions": 12417,
+      "deletions": 8,
+      "changedFiles": 50,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "AlpacaBridge can now estimate how cloudy the sky is by looking at the picture from an observatory's allsky camera and counting the stars in it, so the safety monitor or any astronomy app can tell whether the real sky is clear at night. It checks the camera's latest image every minute by default and only counts stars that have moved over five minutes, so fixed things like text overlays or hot pixels are not mistaken for stars. To avoid false 'clear' readings, it gives no answer during daylight or twilight, before it has enough images, or if the camera stops updating. The new camera option appears in the web setup page, is off by default in builds, and comes with tests and setup notes on tuning it for a given camera; the diff matches the description, though so far it is only checked against simulated cameras, not a formal compliance run on real hardware.",
+      "category": "feature",
+      "summaryHash": "6bd73937d6bd84dfb87638f0b21a255b71041b4b"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3798,
