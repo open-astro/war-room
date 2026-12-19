@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T03:25:03.558Z",
+  "generatedAt": "2026-12-19T05:23:47.291Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,38 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3801,
+      "title": "Leave the [stress] cases out of the branch ratchet",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3801",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-19T04:58:37Z",
+      "additions": 128,
+      "deletions": 51,
+      "changedFiles": 7,
+      "labels": [],
+      "summary": "Internal change to the automated checks: the comparison that tracks how thoroughly the tests exercise the code's decision points now ignores the 'stress' tests, which hunt for timing problems and give slightly different results on every run. Each test batch now runs those stress tests last and takes a measurement just before them, and the comparison uses that earlier measurement. This should eventually let the comparison become a real pass/fail gate, but for now it still only reports. The trade-off is that code reached only by stress tests is no longer watched by this comparison, and each test batch takes roughly an extra minute.",
+      "category": "ci",
+      "summaryHash": "b9dd339714e7f02c9af0844a09606b63caef9cce"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3800,
+      "title": "Fix hanging Sky-Watcher abort test, require changelog fragments",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3800",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-19T04:38:16Z",
+      "additions": 95,
+      "deletions": 14,
+      "changedFiles": 6,
+      "labels": [],
+      "summary": "Fixes a Sky-Watcher mount test that could hang for minutes and make unrelated pull requests fail. The test stopped moving its simulated clock too early while the abort step was still waiting on it, and now it keeps the clock running until both steps finish. It also adds an automatic check that fails any pull request that does not include a release-notes entry, with exceptions for automated dependency updates, release branches and merges between release lines. The PR also adds a missing release note for an earlier Deep Sky Dad flat panel fix. No telescope driver behavior changes.",
+      "category": "ci",
+      "summaryHash": "3bfdf1d3b6de3c5476ec5783e88e815bd37b0733"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3797,
