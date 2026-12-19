@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T17:14:35.032Z",
+  "generatedAt": "2026-12-19T18:13:54.254Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,24 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3814,
+      "title": "fix(primalucelab): report the real stop position after a Halt (#3599)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3814",
+      "author": "df1nrr",
+      "base": "main",
+      "mergedAt": "2026-12-19T18:03:10Z",
+      "additions": 226,
+      "deletions": 26,
+      "changedFiles": 8,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "PrimaLuceLab ESATTO focusers now report the correct position after a move is stopped partway. Before, the focuser kept showing an old position after a stop, sometimes thousands of steps off, so autofocus software could overshoot on its next move. The driver now asks the focuser once for a fresh reading after it stops, and keeps reporting \"still moving\" until the position has held steady for half a second (five seconds at most). The code matches the description, and hardware tests showed the reported stop position matched the real one on every run, while the SESTO SENSO 3 models behave as before.",
+      "category": "fix",
+      "summaryHash": "3a19491e3df141088221be1300587728b1172a1e"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2249,
