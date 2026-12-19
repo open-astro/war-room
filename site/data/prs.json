@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T22:30:25.851Z",
+  "generatedAt": "2026-12-19T00:28:39.101Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -19,6 +19,22 @@
   "prs": [
     {
       "repo": "open-astro/AlpacaBridge",
+      "number": 3793,
+      "title": "Step the Sky-Watcher settle-time cases with step_until (#3782)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3793",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-19T00:03:09Z",
+      "additions": 20,
+      "deletions": 12,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "This is a test-only fix: one of the Sky-Watcher mount tests could fail at random on a busy machine when a background task started a little late. The test helper now waits until every background task is ready before it moves the simulated clock forward, and three related tests wait for the task they start. The driver itself is unchanged, and the code matches what the description says.",
+      "category": "tests",
+      "summaryHash": "e88667a18dbb01b0a5b458f4725430518216c5fa"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
       "number": 3792,
       "title": "http_client: conditional requests, validators, HEAD and abort (#3761, PR 1 of 2)",
       "url": "https://github.com/open-astro/AlpacaBridge/pull/3792",
@@ -31,9 +47,9 @@
       "labels": [
         "safe-to-review"
       ],
-      "summary": null,
-      "category": null,
-      "summaryHash": null
+      "summary": "The shared web-request tool that drivers use can now ask a server for a file only if it has changed. It can also check a file's details without downloading it, and a download can be cancelled partway through, for example when the user disconnects. This prepares for an upcoming all-sky camera weather driver that repeatedly fetches a large image over slow Wi-Fi, and it also blocks badly formed request values that could be misused. Existing drivers behave the same as before, and the visible code changes match the description, with new tests covering the additions.",
+      "category": "feature",
+      "summaryHash": "ca21a32cd672e782fc681a6698b4cd7c408c8e3f"
     },
     {
       "repo": "open-astro/openastro-ara",
