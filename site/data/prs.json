@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T00:28:39.101Z",
+  "generatedAt": "2026-12-19T01:19:39.205Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,40 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3794,
+      "title": "ci: cap the weekly mutation run and settle the QHY and iOptron survivors",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3794",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-19T00:53:18Z",
+      "additions": 671,
+      "deletions": 3,
+      "changedFiles": 12,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The weekly deep-testing job (which deliberately plants small bugs to check that the tests catch them) now runs at most 20 of its 149 parts at a time. Before, it could take up to 76 shared build machines and block other changes from merging. A full run now takes about a day. The PR also adds new and stronger tests for QHY and iOptron cameras, filter wheels, focusers and mounts that now catch 18 previously missed planted bugs, and it records the rest as known gaps with a reason. Only tests, settings and docs changed, and no driver code.",
+      "category": "ci",
+      "summaryHash": "1ce9e68676e47da16704feb7d49c22acdeaa530c"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3796,
+      "title": "Use the package-only APT upgrade command on stable/7.0",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3796",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-19T00:48:09Z",
+      "additions": 12,
+      "deletions": 10,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "The update instructions in the README and the release-notes template on the 7.0 release line now tell users to update only AlpacaBridge, not every package on the system. The old command could leave the machine waiting on a restart right before an observing session. This copies a fix already made on the main line, so the upcoming 7.0.0 release notes will show the safer command. Only docs and one test sample changed.",
+      "category": "docs",
+      "summaryHash": "4f271341ddf680532435c86f9ff7e11bdddd993f"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3793,
