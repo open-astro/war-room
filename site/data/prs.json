@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T08:21:11.644Z",
+  "generatedAt": "2026-12-19T09:20:46.085Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,54 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-guider",
+      "number": 333,
+      "title": "Read an Alpaca mount's guide rates again after a transient failure",
+      "url": "https://github.com/open-astro/openastro-guider/pull/333",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-19T08:58:32Z",
+      "additions": 131,
+      "deletions": 11,
+      "changedFiles": 7,
+      "labels": [],
+      "summary": "The guider now asks an Alpaca mount for its guide speed again if the first attempt fails for a temporary reason. Before, a single failed read at connect left the guide speed \"Unknown\" for the whole night. On one rig that meant calibrations stored no guide speeds and skipped checks that depend on them. It only stops asking when the mount says it does not support the question at all, and a test build on a real rig now showed the correct speed.",
+      "category": "fix",
+      "summaryHash": "a118b4cc6485b30b1450d86a9a4def501f0cad6d"
+    },
+    {
+      "repo": "open-astro/openastro-guider",
+      "number": 332,
+      "title": "Bring a star back at a guide start with a one-way Dec mode",
+      "url": "https://github.com/open-astro/openastro-guider/pull/332",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-19T08:35:21Z",
+      "additions": 373,
+      "deletions": 3,
+      "changedFiles": 11,
+      "labels": [],
+      "summary": "When the mount is set to correct declination in only one direction (North-only or South-only), starting guiding can now bring back a star that sits on the side that direction never fixes. Before, the star stayed there until natural drift moved it back, which took over three minutes on one rig and made the guide start time out. During the start's settling period the guider now allows corrections in the blocked direction only until the star crosses back over its target, then blocks them again, so a mount with a lot of slack cannot swing back and forth. The user's setting is not changed, and new automated tests, including a simulated-telescope scenario, cover the behavior.",
+      "category": "fix",
+      "summaryHash": "f45befab472ab6e3ab363fe7c51f5421d5e030e0"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3809,
+      "title": "test: drop a repeated Disconnect and correct a baseline line reference",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3809",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-19T08:30:56Z",
+      "additions": 4,
+      "deletions": 3,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "This is internal test cleanup with no change to how the software behaves. It removes a step that was accidentally repeated in one camera test and fixes a wrong line number in an explanatory note used by the weekly code-quality check.",
+      "category": "tests",
+      "summaryHash": "08bd6ab3e6258e9f4401496a81b6c0195c6248f5"
+    },
     {
       "repo": "open-astro/openastro-guider",
       "number": 331,
