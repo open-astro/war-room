@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T06:22:43.904Z",
+  "generatedAt": "2026-12-19T07:01:43.400Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -18,6 +18,22 @@
   ],
   "prs": [
     {
+      "repo": "open-astro/openastro-guider",
+      "number": 328,
+      "title": "Skip test_algorithm_slot where TSan cannot run (Pi 5)",
+      "url": "https://github.com/open-astro/openastro-guider/pull/328",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-19T06:58:52Z",
+      "additions": 12,
+      "deletions": 2,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "Building the guider's install package on a Raspberry Pi 5 no longer fails because of one automated check that cannot run on that board. The tool used to catch threading bugs in that check does not support the Pi 5's memory layout and crashed every time. The check is now marked as skipped when that specific crash happens, while other machines still run it normally and real failures still fail. This is a test-setup fix and does not change the guider itself.",
+      "category": "tests",
+      "summaryHash": "462c28f6eb25ac19dd072bcf41e3ff9689657b3b"
+    },
+    {
       "repo": "open-astro/AlpacaBridge",
       "number": 3805,
       "title": "Write Tracking through after an OnStepX Unpark, and keep a GOTO's far-miss check on a Tracking write that changes nothing",
@@ -31,9 +47,9 @@
       "labels": [
         "safe-to-review"
       ],
-      "summary": null,
-      "category": null,
-      "summaryHash": null
+      "summary": "For OnStepX telescope mounts, the bridge now reports that the mount is tracking the sky right after it is unparked, instead of showing \"not tracking\" for a few seconds until the next status check. It also closes a safety gap: turning tracking on during a slew when it was already on used to switch off the check that stops a slew that ends far from its target, and now that check only goes away when tracking actually changes. Older OnStep 4.x mounts still wait for the next status check after an unpark. The change also adds tests for these cases and updates the docs and changelog.",
+      "category": "fix",
+      "summaryHash": "c8b4e759eff37474df897449f9f8d20daa4c0fa1"
     },
     {
       "repo": "open-astro/AlpacaBridge",
