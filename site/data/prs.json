@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T12:00:12.570Z",
+  "generatedAt": "2026-12-20T13:01:56.936Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -30,9 +30,9 @@
       "deletions": 24,
       "changedFiles": 10,
       "labels": [],
-      "summary": null,
-      "category": null,
-      "summaryHash": null
+      "summary": "On ZWO cameras, changing the gain, offset or readout speed while a picture is being taken is now refused instead of quietly changing the settings halfway through the frame, so each image is taken with one consistent set of settings. Cooler controls can still be changed during an exposure, and right after an exposure is cancelled these changes wait up to about 5 seconds for the camera to stop rather than being refused. This is a behaviour change for client software: anything that used to change these settings mid-exposure will now get an error and must change them before or after the exposure. The change also tightens a shared camera check and updates documentation, and was only tested with simulated cameras, not real hardware.",
+      "category": "fix",
+      "summaryHash": "e81acb25716a80e71b4be40e7f4b605b198c7332"
     },
     {
       "repo": "open-astro/AlpacaBridge",
