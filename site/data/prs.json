@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T13:01:56.936Z",
+  "generatedAt": "2026-12-20T18:55:25.669Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/araos-skywatcher-synlink-rk3566",
+      "number": 1,
+      "title": "CI: add Claude Code Review workflow",
+      "url": "https://github.com/open-astro/araos-skywatcher-synlink-rk3566/pull/1",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-20T17:57:58Z",
+      "additions": 150,
+      "deletions": 0,
+      "changedFiles": 1,
+      "labels": [],
+      "summary": "Pull requests in this repository now get an automatic AI code review, using the same setup as the other AraOS device repositories. Each pull request gets a single review comment that updates itself whenever new changes are pushed. Pull requests from outside contributors are only reviewed after a maintainer approves them with a label, and automated dependency-update pull requests are skipped. This was merged separately so that upcoming work on the SynLink kernel and system image can be reviewed this way.",
+      "category": "ci",
+      "summaryHash": "a558028957a5b8c54b9d320e63b19b5da9dfb493"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3852,
