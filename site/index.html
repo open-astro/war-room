@@ -31,6 +31,7 @@
     --series-14: #a3195b;
     --series-15: #127a6e;
     --series-16: #7b3fc4;
+    --series-17: #6b7a1f;
     --grid: #e6e5e0;
     --shadow: 0 1px 2px rgba(0,0,0,.05);
   }
@@ -42,7 +43,7 @@
       --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #c98500;
       --series-5: #d55181; --series-6: #008300; --series-7: #9085e9; --series-8: #e66767;
       --series-9: #26b5d1; --series-10: #b07a48; --series-11: #d160d1; --series-12: #8aa0b8;
-      --series-13: #b0b030; --series-14: #e0508f; --series-15: #35a899; --series-16: #b88cf0;
+      --series-13: #b0b030; --series-14: #e0508f; --series-15: #35a899; --series-16: #b88cf0; --series-17: #9fb04a;
       --grid: #2b2b29; --shadow: none;
     }
   }
@@ -53,7 +54,7 @@
     --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #c98500;
     --series-5: #d55181; --series-6: #008300; --series-7: #9085e9; --series-8: #e66767;
       --series-9: #26b5d1; --series-10: #b07a48; --series-11: #d160d1; --series-12: #8aa0b8;
-      --series-13: #b0b030; --series-14: #e0508f; --series-15: #35a899; --series-16: #b88cf0;
+      --series-13: #b0b030; --series-14: #e0508f; --series-15: #35a899; --series-16: #b88cf0; --series-17: #9fb04a;
     --grid: #2b2b29; --shadow: none;
   }
 
@@ -225,14 +226,15 @@
     "open-astro/openastro-phd2": 4,
     "open-astro/phdlogview": 5,
     "open-astro/astap": 7,
-    "open-astro/openastro-touptek-stellavita": 9,
-    "open-astro/openastro-orangepi4pro": 10,
-    "open-astro/openastro-zwo-asiar-plus-cm4": 11,
-    "open-astro/openastro-zwo-asiar-pro": 12,
-    "open-astro/openastro-orangepi6plus": 13,
-    "open-astro/openastro-raspberrypi": 14,
-    "open-astro/rk-flashtool": 15,
-    "open-astro/openastro-imate": 16,
+    "open-astro/araos-touptek-stellavita-cm4": 9,
+    "open-astro/araos-orangepi-4pro-a733": 10,
+    "open-astro/araos-zwo-asiair-plus-cm4": 11,
+    "open-astro/araos-zwo-asiair-pro-pi4": 12,
+    "open-astro/araos-orangepi-6plus-cix": 13,
+    "open-astro/araos-raspberrypi": 14,
+    "open-astro/araos-zwo-asiair-plus-rk3568": 15,
+    "open-astro/araos-ioptron-imate-h6": 16,
+    "open-astro/araos-skywatcher-synlink-rk3566": 17,
   };
   const repoColor = (r) => (REPO_SERIES[r] ? `var(--series-${REPO_SERIES[r]})` : "var(--text-3)");
   const shortRepo = (r) => r.split("/")[1];
@@ -242,16 +244,17 @@
     ? `Updated ${new Date(data.generatedAt).toLocaleString()} · ${data.prs.length.toLocaleString()} merged PRs`
     : "";
 
-  // Repo chips: one row for software, one for devices (board images and the flash tool). Anything not listed as a device goes under software.
+  // Repo chips: one row for software, one for devices (araos board images). Anything not listed as a device goes under software.
   const DEVICES = new Set([
-    "open-astro/openastro-imate",
-    "open-astro/openastro-orangepi4pro",
-    "open-astro/openastro-orangepi6plus",
-    "open-astro/openastro-raspberrypi",
-    "open-astro/openastro-touptek-stellavita",
-    "open-astro/openastro-zwo-asiar-plus-cm4",
-    "open-astro/openastro-zwo-asiar-pro",
-    "open-astro/rk-flashtool",
+    "open-astro/araos-ioptron-imate-h6",
+    "open-astro/araos-orangepi-4pro-a733",
+    "open-astro/araos-orangepi-6plus-cix",
+    "open-astro/araos-raspberrypi",
+    "open-astro/araos-skywatcher-synlink-rk3566",
+    "open-astro/araos-touptek-stellavita-cm4",
+    "open-astro/araos-zwo-asiair-plus-cm4",
+    "open-astro/araos-zwo-asiair-plus-rk3568",
+    "open-astro/araos-zwo-asiair-pro-pi4",
   ]);
   for (const r of repos) {
     const chips = $(DEVICES.has(r) ? "#deviceChips" : "#softwareChips");
