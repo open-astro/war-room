@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T19:55:02.875Z",
+  "generatedAt": "2026-12-20T21:53:35.497Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3860,
+      "title": "Validate the Celestron Smart DewHeater Controller 2x on 7.0",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3860",
+      "author": "r0msmith",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-20T21:44:17Z",
+      "additions": 1115,
+      "deletions": 1111,
+      "changedFiles": 3,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The Celestron Smart DewHeater Controller 2x was re-tested on real hardware using the 7.0 beta release package, and the results replace an older report that came from a development build. The official compatibility checker found no problems. In hands-on tests on both heater ports, manual and automatic modes worked, and automatic dew control kept the heater rings within about a third of a degree of their target. The controller also noticed an unplugged cable within a second and reconnected quickly. Only the test report, the supported-devices list and the release notes changed, with no changes to the program itself.",
+      "category": "docs",
+      "summaryHash": "0e5279579b5c2153e310ee1267f9952e74477d21"
+    },
     {
       "repo": "open-astro/araos-skywatcher-synlink-rk3566",
       "number": 2,
