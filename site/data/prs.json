@@ -1,22 +1,39 @@
 {
-  "generatedAt": "2026-12-20T02:25:07.425Z",
+  "generatedAt": "2026-12-20T02:51:46.345Z",
   "repos": [
     "open-astro/AlpacaBridge",
-    "open-astro/astap",
-    "open-astro/openastro-ara",
-    "open-astro/openastro-guider",
     "open-astro/araos-ioptron-imate-h6",
     "open-astro/araos-orangepi-4pro-a733",
     "open-astro/araos-orangepi-6plus-cix",
-    "open-astro/openastro-phd2",
     "open-astro/araos-raspberrypi",
+    "open-astro/araos-skywatcher-synlink-rk3566",
     "open-astro/araos-touptek-stellavita-cm4",
     "open-astro/araos-zwo-asiair-plus-cm4",
+    "open-astro/araos-zwo-asiair-plus-rk3568",
     "open-astro/araos-zwo-asiair-pro-pi4",
-    "open-astro/phdlogview",
-    "open-astro/araos-zwo-asiair-plus-rk3568"
+    "open-astro/astap",
+    "open-astro/openastro-ara",
+    "open-astro/openastro-guider",
+    "open-astro/openastro-phd2",
+    "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3841,
+      "title": "Name the real command in the update unit's description (#3807)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3841",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-20T02:35:13Z",
+      "additions": 3,
+      "deletions": 1,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "Corrected the label shown for the background job that runs when someone clicks \"Install Update\" in the web interface. It used to say it upgrades the system the way a full system update would, which suggested it might update everything on the telescope's computer; it now accurately says it only upgrades the AlpacaBridge software itself. This is a text-only change that makes status screens and logs match what actually happens, and the update behavior itself is unchanged.",
+      "category": "fix",
+      "summaryHash": "b08d2e798ad50757b6fd92911c4ebee653084aed"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3837,
