@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T11:01:10.334Z",
+  "generatedAt": "2026-12-20T12:00:12.570Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3852,
+      "title": "Refuse ZWO Gain, Offset and FastReadout writes while exposing",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3852",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-20T11:11:21Z",
+      "additions": 126,
+      "deletions": 24,
+      "changedFiles": 10,
+      "labels": [],
+      "summary": null,
+      "category": null,
+      "summaryHash": null
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3851,
