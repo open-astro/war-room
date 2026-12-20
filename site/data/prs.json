@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T22:52:46.512Z",
+  "generatedAt": "2026-12-20T23:52:02.901Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3864,
+      "title": "Record the #2830 camera lister rig check",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3864",
+      "author": "joeytroy",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-20T23:30:57Z",
+      "additions": 5,
+      "deletions": 2,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "Documentation only: the notes for ToupTek and Player One cameras now record a test on real hardware of the feature that lists which cameras are plugged in. On a Raspberry Pi, each camera was listed correctly while idle. Asking for the list several times during an 8-second exposure did not disturb the exposure, and a full image came back. One small detail: the ToupTek camera reported no serial number in the list, while the Player One camera did.",
+      "category": "docs",
+      "summaryHash": "98a58bd69883a686fcfe8f10ac20222f2b13c1d1"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3862,
+      "title": "Make the Allsky coverage line and a Sky-Watcher reconnect test deterministic",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3862",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-20T23:20:25Z",
+      "additions": 28,
+      "deletions": 0,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "Test-only change that stops two automated checks from failing at random. One test for the Allsky weather driver now covers, on every run, the case where the camera is disconnected right after an image download. Before, only a lucky timing reached that case, which sometimes made the code-coverage check on the main branch fail. A Sky-Watcher mount reconnect test now waits for a background status check to settle before continuing, which fixes a failure that showed up about once in 600 runs on busy machines. No driver behavior changed.",
+      "category": "tests",
+      "summaryHash": "59159593beb946490e917b455778536b83e7d0c1"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3858,
