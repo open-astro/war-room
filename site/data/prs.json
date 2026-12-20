@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T18:55:25.669Z",
+  "generatedAt": "2026-12-20T19:20:40.512Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3853,
+      "title": "ci: split the mutation rows at the time limit and report job timeouts",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3853",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-20T19:02:53Z",
+      "additions": 94,
+      "deletions": 15,
+      "changedFiles": 5,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The weekly automated quality check that stress-tests the driver tests did not finish last week, because one of its pieces ran into the six-hour time limit. This change splits that piece, plus two others that came close to the limit, into smaller halves so the whole run can finish again. It also fixes the alert system: a run stopped by a time limit used to be ignored like a run someone cancelled by hand, and it now opens a problem report, while hand-cancelled runs are still ignored. The script change itself was not visible in the trimmed diff, and the description warns that the next full run will probably still show many new test gaps that this change does not address.",
+      "category": "ci",
+      "summaryHash": "d8ea60f8eb3297a6c36096d02c275d830fc94d27"
+    },
     {
       "repo": "open-astro/araos-skywatcher-synlink-rk3566",
       "number": 1,
