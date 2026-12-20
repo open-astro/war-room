@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T19:20:40.512Z",
+  "generatedAt": "2026-12-20T19:55:02.875Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/araos-skywatcher-synlink-rk3566",
+      "number": 2,
+      "title": "SynLink: AraOS Debian image (mainline 6.18) + backup/install/restore scripts",
+      "url": "https://github.com/open-astro/araos-skywatcher-synlink-rk3566/pull/2",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-20T19:28:05Z",
+      "additions": 7758,
+      "deletions": 453,
+      "changedFiles": 25,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The Sky-Watcher SynLink controller can now run AraOS (a Debian-based system on a current Linux kernel), along with tools to back up the stock firmware, install AraOS, and put the stock firmware back, all over USB. On a real unit, install and restore both worked; AraOS booted in about 35 seconds with Ethernet, WiFi hotspot, Bluetooth, LEDs, dew heaters and the voltage and temperature readings working. The tools check that the device is really a SynLink before writing, verify everything they write, and make a backup first if none exists; the backup now reads the device as a normal USB disk because the older method stopped at 32 MB. There are no downloadable images yet (they must be built locally), mount control has not been tested, flashing still requires shorting test pads inside the case, and the image ships with the same default password and hotspot password as other AraOS devices.",
+      "category": "feature",
+      "summaryHash": "27f9138014d54c4cec3abd15f2ec08a56f12b052"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3853,
