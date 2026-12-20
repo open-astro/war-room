@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T05:05:53.604Z",
+  "generatedAt": "2026-12-20T06:05:03.078Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,40 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3848,
+      "title": "Ask for SDK, ASCOM driver, then vendor docs before INDI in /driver-build",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3848",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-20T06:01:40Z",
+      "additions": 34,
+      "deletions": 14,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "The step-by-step guide that the AI assistant follows when building a new device driver now asks for protocol sources in a fixed order: the manufacturer's developer kit, then the manufacturer's own Windows driver, then the manufacturer's documentation. Drivers written by outside open-source projects (INDI/INDIGO) are now a last resort, used only to understand the device, never copied as is, and marked as unconfirmed until tested on real hardware. This follows a real bug where a startup step copied from one of those projects made a ToupTek filter wheel jingle in place and freeze. This changes only the guide text, not any driver or server code.",
+      "category": "docs",
+      "summaryHash": "c4ea9eeaaab642005620e0bd0934c1a0e7e19520"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3845,
+      "title": "Cameras: IsPulseGuiding throws NotConnected while disconnected (#3831)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3845",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-20T05:13:23Z",
+      "additions": 43,
+      "deletions": 31,
+      "changedFiles": 17,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Several camera drivers (ZWO, QHY, Player One and the iOptron iCAM built on it, GPhoto, ToupTek and Altair built on it) now report a clear \"not connected\" error when asked whether they are guiding while the camera is disconnected. Before, they quietly answered \"no\". This matches the project's rules and the other drivers, so guiding software gets the same answer from every camera. The automatic check that every driver follows the connection rules now also covers this question for cameras and telescopes, so the problem cannot come back unnoticed. Nothing changes while a camera is connected; related tests and developer guides were updated to match.",
+      "category": "fix",
+      "summaryHash": "e077bed2980f74005c8193e95a907de2cbb32bd0"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3846,
