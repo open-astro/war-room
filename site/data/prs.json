@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T07:04:27.226Z",
+  "generatedAt": "2026-12-20T11:01:10.334Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3851,
+      "title": "Keep the last camera image when a client writes geometry",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3851",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-20T10:28:40Z",
+      "additions": 112,
+      "deletions": 22,
+      "changedFiles": 9,
+      "labels": [],
+      "summary": "ZWO, Player One, ToupTek, Altair and iOptron iCAM cameras no longer throw away a finished image when an imaging program changes the frame size, binning or position for the next shot before downloading the current one. Before, that image was lost; now it stays available until the next exposure starts, as it already did on the other camera brands. Changing these settings during an exposure is still refused. A new shared test checks this on every supported camera brand, and it was checked only on simulated cameras, not real hardware.",
+      "category": "fix",
+      "summaryHash": "63b6cbc573afec900dc67ec5db5cb69c387c55df"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3850,
+      "title": "Fix ToupTek IsPulseGuiding answering false on a failed read",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3850",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-20T10:06:27Z",
+      "additions": 65,
+      "deletions": 7,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "ToupTek and Altair cameras now report an error when they cannot read whether a guiding nudge is still running, instead of quietly answering \"no\". Guiding programs treat \"no\" as \"the nudge is finished\", so a failed read could make them carry on while the camera was still moving the mount. If the camera has been unplugged, the error now says so and keeps saying so until the user reconnects or disconnects. A normal disconnect still answers \"no\", and this was checked on simulated cameras only, not real hardware.",
+      "category": "fix",
+      "summaryHash": "045db153a2462c43f3c544e5d3143be07c90abcf"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3847,
