@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T01:09:00.737Z",
+  "generatedAt": "2026-12-20T02:08:14.429Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,22 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3824,
+      "title": "Fix a serial fake port race and the all-vendors CI timeout (#3802)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3824",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-20T01:14:08Z",
+      "additions": 87,
+      "deletions": 34,
+      "changedFiles": 20,
+      "labels": [],
+      "summary": "This fixes three causes of random automated-check failures; no driver code or user-facing behavior changes. When a test pretended to unplug a fake serial device, the operating system could hand that device's number to another test running at the same time, so a test could grab a port that belonged to a different test. The fake now keeps its number reserved until it is fully cleaned up. The fake remote dome's simulated movement now lasts 5 seconds instead of 2, so it is still moving when the compliance checker looks, and the largest build jobs now get 40 minutes instead of 30 because they run slowly when no build cache is available (the cache shortage itself is handled in separate PRs).",
+      "category": "tests",
+      "summaryHash": "8109ca5e028c2dd3779a96cfcff45c01578688ea"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3829,
