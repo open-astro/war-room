@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T23:10:28.299Z",
+  "generatedAt": "2026-12-20T00:10:11.463Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,40 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3823,
+      "title": "Merge stable/7.0 into main",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3823",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-20T00:04:48Z",
+      "additions": 2210,
+      "deletions": 1418,
+      "changedFiles": 19,
+      "labels": [],
+      "summary": "This brings the latest fixes from the 7.0 beta branch into the main development line so the two stay in step. It includes the fix for ToupTek AFW filter wheels that could hang or stop off centre: the wheel is no longer sent home when connecting, and moves are briefly held or reported as still moving while the wheel settles. It also includes a fix for OnStep mounts' tracking after unparking, plus refreshed compatibility test reports for the iOptron iEFW-15 and ZWO ASIAIR Pro and Plus switches. Main keeps its own version number. Most of the driver code changes were not visible in the trimmed diff, so they could not be checked directly here.",
+      "category": "chore",
+      "summaryHash": "35139a288585f10890ae9f0e8488897ccc14471b"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3820,
+      "title": "fix(allsky): ask the Connect's HEAD once more after a 404 (#3819)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3820",
+      "author": "df1nrr",
+      "base": "main",
+      "mergedAt": "2026-12-20T00:02:16Z",
+      "additions": 134,
+      "deletions": 17,
+      "changedFiles": 5,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Connecting to an Allsky camera no longer fails because the camera's web server briefly says the image is missing. Some camera servers do this once between two good pictures. Now, if the first check gets a \"not found\" answer, the app waits 2 seconds and checks once more, and only fails if the image is still missing. A wrong image address still fails, but about 2 seconds later than before, and a user who disconnects during that wait cancels the connection right away.",
+      "category": "fix",
+      "summaryHash": "dee31bcf7798e7a97d09f6dc442f14b9db894d90"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3822,
