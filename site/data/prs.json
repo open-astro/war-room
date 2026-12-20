@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T06:05:03.078Z",
+  "generatedAt": "2026-12-20T07:04:27.226Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,40 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3847,
+      "title": "Re-enable RA/Dec rate offsets on OnStepX 10.30d and later",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3847",
+      "author": "kern2011",
+      "base": "main",
+      "mergedAt": "2026-12-20T06:56:38Z",
+      "additions": 1679,
+      "deletions": 99,
+      "changedFiles": 11,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Telescope control apps can once again tell OnStepX mounts to drift slightly off normal star tracking, for example to follow a comet, but only on firmware 10.30d or newer, where this works reliably. Older firmware keeps today's behavior and refuses the request. The change also brings back an earlier method for reporting where the mount is pointing during these drifts, which the standard compatibility test needs. It also fixes a separate, existing bug: the bridge mistook the special 'King' tracking speed for normal star speed and would wrongly accept a drift request while King was on. Most of the code changes themselves were trimmed from what we could see, so this summary mostly relies on the description, though the visible test and documentation changes match it.",
+      "category": "feature",
+      "summaryHash": "b0e04a84825df922f06e69dbc8d6f66d1155c451"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3849,
+      "title": "Hold only the helper's worker in the link-loss gap (#3808 follow-up)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3849",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-20T06:51:24Z",
+      "additions": 45,
+      "deletions": 4,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "Internal test-only fix: a testing helper that pauses a step at a precise moment could accidentally pause the wrong background task, which it would then never release. It now pauses only the task it started itself, and a new test confirms this. The testing guidelines were also reworded so they no longer claim the helper covers more places than it does. There is no change to how the software behaves for users.",
+      "category": "tests",
+      "summaryHash": "450172cd835d959fd3e85c1f9ca0f2581dc5a738"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3848,
