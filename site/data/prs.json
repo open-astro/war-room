@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T02:08:14.429Z",
+  "generatedAt": "2026-12-20T02:25:07.425Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,54 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3837,
+      "title": "Let the nightly sanitizer shards finish and fix two SynScan test races",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3837",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-20T02:23:24Z",
+      "additions": 23,
+      "deletions": 7,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "The nightly test run had been getting cancelled because one slow test about log file cleanup took too long. That test now prepares its starting files directly instead of building them up one at a time, which cuts its run time from about 20 seconds to under a second, and the nightly time limit was raised from 90 to 120 minutes. It also fixes two telescope-mount tests that sometimes failed at random on a busy build machine. Only tests and build settings changed, so users see no difference.",
+      "category": "ci",
+      "summaryHash": "2806dab304d1d0273b0400e4f0150799c5b0fd37"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3836,
+      "title": "iOptron and OnStep: log failures a client can trigger below WARNING (#3806)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3836",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-20T02:23:24Z",
+      "additions": 239,
+      "deletions": 31,
+      "changedFiles": 7,
+      "labels": [],
+      "summary": "For iOptron and OnStep telescope mounts, problems that an app can cause just by sending a move command are now written to the log as routine notes instead of warnings or errors, so an app cannot flood the log with alarms. More importantly for OnStep users, if the mount fails to stop or restore tracking after a move, the app is now told about the error; before, it was only written to the log and the app saw a successful move. The iOptron code changes match the description, but the OnStep code changes were not shown, so that part could not be checked directly.",
+      "category": "fix",
+      "summaryHash": "3376f64f56de1ec0c65941cc9be849be2f81be97"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3830,
+      "title": "ToupTek AFW: say the wheel did not report a slot, not that it did not home (#3825)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3830",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-20T02:08:18Z",
+      "additions": 77,
+      "deletions": 68,
+      "changedFiles": 9,
+      "labels": [],
+      "summary": "When a ToupTek filter wheel fails to connect, the error message now says the wheel did not report a filter position within 6 seconds, instead of wrongly saying it did not finish homing. The driver stopped homing the wheel at connect in an earlier change, so the old message pointed users and support in the wrong direction. Internal names and comments were updated to match, and the connect behavior itself did not change.",
+      "category": "fix",
+      "summaryHash": "9f6718f2e941c479506322301be2713e6874c330"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3824,
