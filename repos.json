@@ -1,18 +1,19 @@
 {
   "repos": [
     "open-astro/AlpacaBridge",
+    "open-astro/araos-ioptron-imate-h6",
+    "open-astro/araos-orangepi-4pro-a733",
+    "open-astro/araos-orangepi-6plus-cix",
+    "open-astro/araos-raspberrypi",
+    "open-astro/araos-skywatcher-synlink-rk3566",
+    "open-astro/araos-touptek-stellavita-cm4",
+    "open-astro/araos-zwo-asiair-plus-cm4",
+    "open-astro/araos-zwo-asiair-plus-rk3568",
+    "open-astro/araos-zwo-asiair-pro-pi4",
     "open-astro/astap",
     "open-astro/openastro-ara",
     "open-astro/openastro-guider",
-    "open-astro/openastro-imate",
-    "open-astro/openastro-orangepi4pro",
-    "open-astro/openastro-orangepi6plus",
     "open-astro/openastro-phd2",
-    "open-astro/openastro-raspberrypi",
-    "open-astro/openastro-touptek-stellavita",
-    "open-astro/openastro-zwo-asiar-plus-cm4",
-    "open-astro/openastro-zwo-asiar-pro",
-    "open-astro/phdlogview",
-    "open-astro/rk-flashtool"
+    "open-astro/phdlogview"
   ]
 }

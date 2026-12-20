@@ -5,22 +5,22 @@
     "open-astro/astap",
     "open-astro/openastro-ara",
     "open-astro/openastro-guider",
-    "open-astro/openastro-orangepi4pro",
-    "open-astro/openastro-orangepi6plus",
+    "open-astro/araos-orangepi-4pro-a733",
+    "open-astro/araos-orangepi-6plus-cix",
     "open-astro/openastro-phd2",
-    "open-astro/openastro-raspberrypi",
-    "open-astro/openastro-touptek-stellavita",
-    "open-astro/openastro-zwo-asiar-plus-cm4",
-    "open-astro/openastro-zwo-asiar-pro",
+    "open-astro/araos-raspberrypi",
+    "open-astro/araos-touptek-stellavita-cm4",
+    "open-astro/araos-zwo-asiair-plus-cm4",
+    "open-astro/araos-zwo-asiair-pro-pi4",
     "open-astro/phdlogview",
-    "open-astro/rk-flashtool"
+    "open-astro/araos-zwo-asiair-plus-rk3568"
   ],
   "prs": [
     {
-      "repo": "open-astro/rk-flashtool",
+      "repo": "open-astro/araos-zwo-asiair-plus-rk3568",
       "number": 10,
       "title": "Release v2026.12.10: shared device version, AlpacaBridge 6.0.1",
-      "url": "https://github.com/open-astro/rk-flashtool/pull/10",
+      "url": "https://github.com/open-astro/araos-zwo-asiair-plus-rk3568/pull/10",
       "author": "joeytroy",
       "base": "master",
       "mergedAt": "2026-12-10T20:53:14Z",
@@ -33,10 +33,10 @@
       "summaryHash": "dc67b9a97d741be01ad11faca6f7b55a1a6e52a6"
     },
     {
-      "repo": "open-astro/openastro-zwo-asiar-plus-cm4",
+      "repo": "open-astro/araos-zwo-asiair-plus-cm4",
       "number": 3,
       "title": "Flash scripts: replace a cached image when a newer release is out",
-      "url": "https://github.com/open-astro/openastro-zwo-asiar-plus-cm4/pull/3",
+      "url": "https://github.com/open-astro/araos-zwo-asiair-plus-cm4/pull/3",
       "author": "joeytroy",
       "base": "main",
       "mergedAt": "2026-12-10T20:52:43Z",
@@ -49,10 +49,10 @@
       "summaryHash": "546f31a31b7b8e68b509b13525c8cad87f44925b"
     },
     {
-      "repo": "open-astro/openastro-touptek-stellavita",
+      "repo": "open-astro/araos-touptek-stellavita-cm4",
       "number": 3,
       "title": "Flash scripts: replace a cached image when a newer release is out",
-      "url": "https://github.com/open-astro/openastro-touptek-stellavita/pull/3",
+      "url": "https://github.com/open-astro/araos-touptek-stellavita-cm4/pull/3",
       "author": "joeytroy",
       "base": "stellavita-initial-image",
       "mergedAt": "2026-12-10T20:52:37Z",
@@ -97,10 +97,10 @@
       "summaryHash": "602603942c6c92a12d370b6a82664e52a13faac7"
     },
     {
-      "repo": "open-astro/openastro-touptek-stellavita",
+      "repo": "open-astro/araos-touptek-stellavita-cm4",
       "number": 2,
       "title": "Select the CM4 external WiFi antenna (dtparam=ant2)",
-      "url": "https://github.com/open-astro/openastro-touptek-stellavita/pull/2",
+      "url": "https://github.com/open-astro/araos-touptek-stellavita-cm4/pull/2",
       "author": "joeytroy",
       "base": "stellavita-initial-image",
       "mergedAt": "2026-12-10T20:31:22Z",
@@ -38747,10 +38747,10 @@
       "summaryHash": "b57e822c070ea62b320c3757ad56ae334096f9b7"
     },
     {
-      "repo": "open-astro/openastro-zwo-asiar-plus-cm4",
+      "repo": "open-astro/araos-zwo-asiair-plus-cm4",
       "number": 2,
       "title": "Fix macOS rpiboot on Apple Silicon (Homebrew prefix)",
-      "url": "https://github.com/open-astro/openastro-zwo-asiar-plus-cm4/pull/2",
+      "url": "https://github.com/open-astro/araos-zwo-asiair-plus-cm4/pull/2",
       "author": "joeytroy",
       "base": "main",
       "mergedAt": "2026-10-03T15:57:45Z",
@@ -45199,10 +45199,10 @@
       "summaryHash": "529ccd3ad7dd0ee4db5141e22ee16a4e3931bdf1"
     },
     {
-      "repo": "open-astro/rk-flashtool",
+      "repo": "open-astro/araos-zwo-asiair-plus-rk3568",
       "number": 9,
       "title": "Point offline fallback at v1.1 after the v1.2 release was pulled",
-      "url": "https://github.com/open-astro/rk-flashtool/pull/9",
+      "url": "https://github.com/open-astro/araos-zwo-asiair-plus-rk3568/pull/9",
       "author": "joeytroy",
       "base": "master",
       "mergedAt": "2026-08-19T05:06:10Z",
@@ -45215,10 +45215,10 @@
       "summaryHash": "0a682e464c12acf7557e559bb4a997eb406e7797"
     },
     {
-      "repo": "open-astro/rk-flashtool",
+      "repo": "open-astro/araos-zwo-asiair-plus-rk3568",
       "number": 8,
       "title": "Fix boot jingle: Time::HiRes is not in perl-base",
-      "url": "https://github.com/open-astro/rk-flashtool/pull/8",
+      "url": "https://github.com/open-astro/araos-zwo-asiair-plus-rk3568/pull/8",
       "author": "joeytroy",
       "base": "master",
       "mergedAt": "2026-08-19T05:04:38Z",
@@ -45231,10 +45231,10 @@
       "summaryHash": "4746d42de58dbfbf2a2bfb094d34b64a142ebdc8"
     },
     {
-      "repo": "open-astro/rk-flashtool",
+      "repo": "open-astro/araos-zwo-asiair-plus-rk3568",
       "number": 7,
       "title": "Fix silent flash-rootfs exit, default-on hotspot, root checks",
-      "url": "https://github.com/open-astro/rk-flashtool/pull/7",
+      "url": "https://github.com/open-astro/araos-zwo-asiair-plus-rk3568/pull/7",
       "author": "joeytroy",
       "base": "master",
       "mergedAt": "2026-08-19T05:00:49Z",
@@ -45247,10 +45247,10 @@
       "summaryHash": "095b73a2751ed37fbc97322e4d9f0a98449b761d"
     },
     {
-      "repo": "open-astro/rk-flashtool",
+      "repo": "open-astro/araos-zwo-asiair-plus-rk3568",
       "number": 6,
       "title": "Resolve latest release tag instead of hardcoding v1.1",
-      "url": "https://github.com/open-astro/rk-flashtool/pull/6",
+      "url": "https://github.com/open-astro/araos-zwo-asiair-plus-rk3568/pull/6",
       "author": "joeytroy",
       "base": "master",
       "mergedAt": "2026-08-19T04:42:01Z",
@@ -45263,10 +45263,10 @@
       "summaryHash": "502650d4c90adc6f227303738bbee465fafa6eb4"
     },
     {
-      "repo": "open-astro/rk-flashtool",
+      "repo": "open-astro/araos-zwo-asiair-plus-rk3568",
       "number": 5,
       "title": "OpenAstro system layer, fleet WiFi conf, and AirPlus boot jingle",
-      "url": "https://github.com/open-astro/rk-flashtool/pull/5",
+      "url": "https://github.com/open-astro/araos-zwo-asiair-plus-rk3568/pull/5",
       "author": "joeytroy",
       "base": "master",
       "mergedAt": "2026-08-19T04:07:33Z",
@@ -45317,10 +45317,10 @@
       "summaryHash": "d4307afbc874216ee3cd87d1fbbd816dfea0cb79"
     },
     {
-      "repo": "open-astro/openastro-raspberrypi",
+      "repo": "open-astro/araos-raspberrypi",
       "number": 6,
       "title": "AlpacaBridge 3.5.1 + concurrent AP+STA on dedicated ap0",
-      "url": "https://github.com/open-astro/openastro-raspberrypi/pull/6",
+      "url": "https://github.com/open-astro/araos-raspberrypi/pull/6",
       "author": "joeytroy",
       "base": "master",
       "mergedAt": "2026-08-18T04:12:08Z",
@@ -45387,10 +45387,10 @@
       "summaryHash": "af33458dfd9bb7e649e89a08d9216b31b8206847"
     },
     {
-      "repo": "open-astro/openastro-orangepi4pro",
+      "repo": "open-astro/araos-orangepi-4pro-a733",
       "number": 9,
       "title": "Preinstall AlpacaBridge 3.4.0; make wpasupplicant explicit",
-      "url": "https://github.com/open-astro/openastro-orangepi4pro/pull/9",
+      "url": "https://github.com/open-astro/araos-orangepi-4pro-a733/pull/9",
       "author": "joeytroy",
       "base": "master",
       "mergedAt": "2026-08-17T03:00:12Z",
@@ -45702,10 +45702,10 @@
       "summaryHash": "96de95c184f8d555197d192cae935453292d5dc5"
     },
     {
-      "repo": "open-astro/rk-flashtool",
+      "repo": "open-astro/araos-zwo-asiair-plus-rk3568",
       "number": 3,
       "title": "Add the standard OpenAstro system layer to the ASIAIR image",
-      "url": "https://github.com/open-astro/rk-flashtool/pull/3",
+      "url": "https://github.com/open-astro/araos-zwo-asiair-plus-rk3568/pull/3",
       "author": "joeytroy",
       "base": "master",
       "mergedAt": "2026-08-12T04:10:05Z",
@@ -45752,10 +45752,10 @@
       "summaryHash": "b672b63a9a546797a62388bccde319f2bcde9742"
     },
     {
-      "repo": "open-astro/rk-flashtool",
+      "repo": "open-astro/araos-zwo-asiair-plus-rk3568",
       "number": 4,
       "title": "Add label-gated Claude PR review workflow",
-      "url": "https://github.com/open-astro/rk-flashtool/pull/4",
+      "url": "https://github.com/open-astro/araos-zwo-asiair-plus-rk3568/pull/4",
       "author": "joeytroy",
       "base": "master",
       "mergedAt": "2026-08-12T01:58:16Z",
@@ -45926,10 +45926,10 @@
       "summaryHash": "62d0204f2d7754e9d6893d522e32e9a6cef4f837"
     },
     {
-      "repo": "open-astro/openastro-raspberrypi",
+      "repo": "open-astro/araos-raspberrypi",
       "number": 5,
       "title": "Preinstall AlpacaBridge from apt.openastro.net",
-      "url": "https://github.com/open-astro/openastro-raspberrypi/pull/5",
+      "url": "https://github.com/open-astro/araos-raspberrypi/pull/5",
       "author": "joeytroy",
       "base": "master",
       "mergedAt": "2026-08-09T23:03:59Z",
@@ -45942,10 +45942,10 @@
       "summaryHash": "67b0e5170e7f4209dfcd469b55e314572bf60a9a"
     },
     {
-      "repo": "open-astro/openastro-orangepi4pro",
+      "repo": "open-astro/araos-orangepi-4pro-a733",
       "number": 8,
       "title": "NM-managed ethernet + preinstall AlpacaBridge",
-      "url": "https://github.com/open-astro/openastro-orangepi4pro/pull/8",
+      "url": "https://github.com/open-astro/araos-orangepi-4pro-a733/pull/8",
       "author": "joeytroy",
       "base": "master",
       "mergedAt": "2026-08-09T23:02:32Z",
@@ -45958,10 +45958,10 @@
       "summaryHash": "c402b583285985f0c523683160da9ac68e61c77c"
     },
     {
-      "repo": "open-astro/openastro-raspberrypi",
+      "repo": "open-astro/araos-raspberrypi",
       "number": 4,
       "title": "AP hardening: disable WiFi powersave and scan MAC randomization",
-      "url": "https://github.com/open-astro/openastro-raspberrypi/pull/4",
+      "url": "https://github.com/open-astro/araos-raspberrypi/pull/4",
       "author": "joeytroy",
       "base": "master",
       "mergedAt": "2026-08-09T22:57:12Z",
@@ -45974,10 +45974,10 @@
       "summaryHash": "961847604bbe24450ed230ba403857fa5a29e362"
     },
     {
-      "repo": "open-astro/openastro-orangepi4pro",
+      "repo": "open-astro/araos-orangepi-4pro-a733",
       "number": 7,
       "title": "AP hardening: disable WiFi powersave and scan MAC randomization",
-      "url": "https://github.com/open-astro/openastro-orangepi4pro/pull/7",
+      "url": "https://github.com/open-astro/araos-orangepi-4pro-a733/pull/7",
       "author": "joeytroy",
       "base": "master",
       "mergedAt": "2026-08-09T22:57:05Z",
@@ -45990,10 +45990,10 @@
       "summaryHash": "961847604bbe24450ed230ba403857fa5a29e362"
     },
     {
-      "repo": "open-astro/rk-flashtool",
+      "repo": "open-astro/araos-zwo-asiair-plus-rk3568",
       "number": 2,
       "title": "Replace em and en dashes with plain hyphens",
-      "url": "https://github.com/open-astro/rk-flashtool/pull/2",
+      "url": "https://github.com/open-astro/araos-zwo-asiair-plus-rk3568/pull/2",
       "author": "joeytroy",
       "base": "master",
       "mergedAt": "2026-08-09T22:51:48Z",
@@ -46006,10 +46006,10 @@
       "summaryHash": "1f146b20fc2e7b898b5d317ce8f75f3e602b1a2a"
     },
     {
-      "repo": "open-astro/openastro-orangepi4pro",
+      "repo": "open-astro/araos-orangepi-4pro-a733",
       "number": 6,
       "title": "Replace em dashes with plain hyphens",
-      "url": "https://github.com/open-astro/openastro-orangepi4pro/pull/6",
+      "url": "https://github.com/open-astro/araos-orangepi-4pro-a733/pull/6",
       "author": "joeytroy",
       "base": "master",
       "mergedAt": "2026-08-09T22:34:26Z",
@@ -46022,10 +46022,10 @@
       "summaryHash": "096adb57464b3a5ae816dc68a4f94da013c7812d"
     },
     {
-      "repo": "open-astro/openastro-raspberrypi",
+      "repo": "open-astro/araos-raspberrypi",
       "number": 3,
       "title": "Replace em dashes with plain hyphens",
-      "url": "https://github.com/open-astro/openastro-raspberrypi/pull/3",
+      "url": "https://github.com/open-astro/araos-raspberrypi/pull/3",
       "author": "joeytroy",
       "base": "master",
       "mergedAt": "2026-08-09T22:33:24Z",
@@ -46038,10 +46038,10 @@
       "summaryHash": "096adb57464b3a5ae816dc68a4f94da013c7812d"
     },
     {
-      "repo": "open-astro/openastro-raspberrypi",
+      "repo": "open-astro/araos-raspberrypi",
       "number": 2,
       "title": "Rebase image on Raspberry Pi OS Trixie (Debian 13)",
-      "url": "https://github.com/open-astro/openastro-raspberrypi/pull/2",
+      "url": "https://github.com/open-astro/araos-raspberrypi/pull/2",
       "author": "joeytroy",
       "base": "master",
       "mergedAt": "2026-08-09T22:29:25Z",
@@ -46054,10 +46054,10 @@
       "summaryHash": "167c81062b3c85ca53ed3fe6b00a15bea56d71da"
     },
     {
-      "repo": "open-astro/openastro-raspberrypi",
+      "repo": "open-astro/araos-raspberrypi",
       "number": 1,
       "title": "Build workdir on disk (/var/tmp), not tmpfs /tmp",
-      "url": "https://github.com/open-astro/openastro-raspberrypi/pull/1",
+      "url": "https://github.com/open-astro/araos-raspberrypi/pull/1",
       "author": "joeytroy",
       "base": "master",
       "mergedAt": "2026-08-09T22:20:15Z",
@@ -46070,10 +46070,10 @@
       "summaryHash": "507e0ae33deab38790437d8052505bc4de944ded"
     },
     {
-      "repo": "open-astro/openastro-orangepi4pro",
+      "repo": "open-astro/araos-orangepi-4pro-a733",
       "number": 5,
       "title": "Migrate WiFi AP from hostapd to NetworkManager (5 GHz default)",
-      "url": "https://github.com/open-astro/openastro-orangepi4pro/pull/5",
+      "url": "https://github.com/open-astro/araos-orangepi-4pro-a733/pull/5",
       "author": "joeytroy",
       "base": "master",
       "mergedAt": "2026-08-09T22:11:25Z",
@@ -46184,10 +46184,10 @@
       "summaryHash": "c0cda853d48dce52267dae75ed9a5fc55043f31e"
     },
     {
-      "repo": "open-astro/openastro-orangepi4pro",
+      "repo": "open-astro/araos-orangepi-4pro-a733",
       "number": 4,
       "title": "README: restore original OpenAstro logo",
-      "url": "https://github.com/open-astro/openastro-orangepi4pro/pull/4",
+      "url": "https://github.com/open-astro/araos-orangepi-4pro-a733/pull/4",
       "author": "joeytroy",
       "base": "master",
       "mergedAt": "2026-08-08T19:26:55Z",
@@ -46200,10 +46200,10 @@
       "summaryHash": "6bd4d139d45cf9b4666ca24b21516b3a0b61d51b"
     },
     {
-      "repo": "open-astro/openastro-orangepi4pro",
+      "repo": "open-astro/araos-orangepi-4pro-a733",
       "number": 3,
       "title": "Add kernel build inputs under hardware/",
-      "url": "https://github.com/open-astro/openastro-orangepi4pro/pull/3",
+      "url": "https://github.com/open-astro/araos-orangepi-4pro-a733/pull/3",
       "author": "joeytroy",
       "base": "master",
       "mergedAt": "2026-08-08T19:24:47Z",
@@ -46216,10 +46216,10 @@
       "summaryHash": "a5160203da23732bbe876944fcc45be25c674d7f"
     },
     {
-      "repo": "open-astro/openastro-orangepi4pro",
+      "repo": "open-astro/araos-orangepi-4pro-a733",
       "number": 2,
       "title": "README: validated status, custom kernel docs, logo fix",
-      "url": "https://github.com/open-astro/openastro-orangepi4pro/pull/2",
+      "url": "https://github.com/open-astro/araos-orangepi-4pro-a733/pull/2",
       "author": "joeytroy",
       "base": "master",
       "mergedAt": "2026-08-08T19:20:49Z",
@@ -46232,10 +46232,10 @@
       "summaryHash": "478350e8161f858e304435a10acd27cc1edfdf8e"
     },
     {
-      "repo": "open-astro/openastro-orangepi4pro",
+      "repo": "open-astro/araos-orangepi-4pro-a733",
       "number": 1,
       "title": "Bake ZWO HID udev rule into the image",
-      "url": "https://github.com/open-astro/openastro-orangepi4pro/pull/1",
+      "url": "https://github.com/open-astro/araos-orangepi-4pro-a733/pull/1",
       "author": "joeytroy",
       "base": "master",
       "mergedAt": "2026-08-08T19:19:33Z",
@@ -59230,10 +59230,10 @@
       "summaryHash": "0d4dc6dbb928d9783fa6f62e8c56edddf3a44f30"
     },
     {
-      "repo": "open-astro/rk-flashtool",
+      "repo": "open-astro/araos-zwo-asiair-plus-rk3568",
       "number": 1,
       "title": "Add WiFi hotspot setup and fix installer reliability",
-      "url": "https://github.com/open-astro/rk-flashtool/pull/1",
+      "url": "https://github.com/open-astro/araos-zwo-asiair-plus-rk3568/pull/1",
       "author": "joeytroy",
       "base": "master",
       "mergedAt": "2026-05-31T23:03:47Z",
