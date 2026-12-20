@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T21:53:35.497Z",
+  "generatedAt": "2026-12-20T22:52:46.512Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,54 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3858,
+      "title": "Add the Sky-Watcher SynLink dew heater and sensor Switch",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3858",
+      "author": "joeytroy",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-20T22:41:01Z",
+      "additions": 1929,
+      "deletions": 21,
+      "changedFiles": 40,
+      "labels": [],
+      "summary": "AlpacaBridge can now control the Sky-Watcher SynLink controller's two dew heaters (0 to 100%) and read its supply voltage, an optional temperature probe and the processor temperature from NINA or any other Alpaca client. Before this, SynLink owners had no way to use these features from their astronomy software. The install package also sets the permissions the heaters need, and only acts on a SynLink. Note that the heaters keep running at their last setting after a disconnect or when the server stops, so users should turn them to zero first if they want them off.",
+      "category": "feature",
+      "summaryHash": "71ac75b342dcd50ec952dd20c2545a95e054a8ac"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3859,
+      "title": "Pace the Jackery switch loss storm's ticker on status queries",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3859",
+      "author": "joeytroy",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-20T22:19:34Z",
+      "additions": 31,
+      "deletions": 5,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "Test-only fix for an automated stress test of the Jackery power station's switch, which kept failing on quiet machines (issue #3810). The test's simulated clock ran ahead of the simulated device, so the connection timed out before any battery reading could arrive. Now the clock waits for the device to catch up in that one test. No product behavior changes.",
+      "category": "tests",
+      "summaryHash": "57019c6cfcec14ee8c20f9f4dd0bf41e226564dd"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3861,
+      "title": "Re-validate the Jackery Explorer 1000 v2 on ConformU for 7.0",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3861",
+      "author": "joeytroy",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-20T22:02:54Z",
+      "additions": 365,
+      "deletions": 354,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "The Jackery Explorer 1000 v2 power station support was re-checked against the official ASCOM compatibility test on the 7.0 beta, and both its safety monitor and its switch passed with no errors. The old test reports were replaced with the new ones. Hands-on checks also showed the unit connects fine even with its screen and wireless icon off, and the notes were updated to say so. The supported-drivers list was also corrected to show the SVBONY SV241 Pro power box under switches instead of cameras. No code changed.",
+      "category": "docs",
+      "summaryHash": "779208c988c3526c61a26afb34bd748137a75d06"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3860,
