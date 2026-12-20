@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T04:07:05.359Z",
+  "generatedAt": "2026-12-20T05:05:53.604Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,70 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3846,
+      "title": "Hold a getter between a latched link loss and its re-check (#3808)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3846",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-20T04:52:22Z",
+      "additions": 261,
+      "deletions": 105,
+      "changedFiles": 18,
+      "labels": [],
+      "summary": "This adds tests for a rare timing problem in five serial-connected devices (QHY and iOptron filter wheels, the iOptron focuser, Gemini flat panels and the WandererAstro rotator): if a cable is pulled and the user quickly disconnects and reconnects, the old lost connection must not shut down the new one. Until now no test could catch the moment where this matters, so a broken safety check could slip through unnoticed. The code gains a small test-only hook that does nothing in normal use, and seven known gaps in the project's test-quality checks are now closed. There is no change in how the devices behave.",
+      "category": "tests",
+      "summaryHash": "fa5a8de2f3b8ee9808fa3e23698e86cad512b847"
+    },
+    {
+      "repo": "open-astro/araos-zwo-asiair-plus-rk3568",
+      "number": 15,
+      "title": "jailbreak: stop the subnet scan only on a high-confidence ASIAIR",
+      "url": "https://github.com/open-astro/araos-zwo-asiair-plus-rk3568/pull/15",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-20T04:40:46Z",
+      "additions": 5,
+      "deletions": 1,
+      "changedFiles": 1,
+      "labels": [],
+      "summary": "The tool that searches the local network for an ASIAIR now only stops early when it is very sure it has found one. Before, a different device that only loosely looked like an ASIAIR could end the search too soon and the real ASIAIR on another network would be missed. Weaker matches are still found and listed, and the search still stops early when it finds a clear ASIAIR.",
+      "category": "fix",
+      "summaryHash": "f9f7bc96b0cc9953751e6440baf28eb9cde0ba9a"
+    },
+    {
+      "repo": "open-astro/araos-zwo-asiair-plus-rk3568",
+      "number": 13,
+      "title": "Port user-facing script fixes from mainline-6.18 to master",
+      "url": "https://github.com/open-astro/araos-zwo-asiair-plus-rk3568/pull/13",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-20T04:36:47Z",
+      "additions": 148,
+      "deletions": 19,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "This brings five user-facing fixes from a development branch to the main release that users actually install. The full-flash script now sets up the WiFi hotspot so a freshly flashed unit is reachable, and it unpacks the image wherever there is enough disk space. The backup script will no longer overwrite an existing backup, avoids leaving a half-finished backup that looks complete, and refuses to back up a unit that isn't running stock software unless told to. The restore script now reports clearer errors and also restores the stock kernel when a backup of it exists. The network scan skips virtual networks such as Docker and checks the main home network first, and the recovery guide explains a misleading read-back result. This change was not tried on real hardware, only against stand-ins.",
+      "category": "fix",
+      "summaryHash": "e1fcaa85fb9280491abce2db73326a526dfe27b5"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3844,
+      "title": "ZWO mount: one bound for every write of the Dec offset (#3832)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3844",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-20T04:23:56Z",
+      "additions": 48,
+      "deletions": 4,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "The ZWO mount driver keeps a correction between the mount's own Declination reading and the value it reports. Three different places adjusted that correction, and each applied a different limit. Now all three use the same limit of plus or minus 90 degrees. This changes nothing in normal use and only matters in an unusual case where the mount ignores several syncs in a row. Two new tests cover that case.",
+      "category": "fix",
+      "summaryHash": "7a1e801b6abbed28f86f87c0edcf4998d2af92ba"
+    },
     {
       "repo": "open-astro/araos-raspberrypi",
       "number": 9,
