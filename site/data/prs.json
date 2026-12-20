@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T00:10:11.463Z",
+  "generatedAt": "2026-12-20T01:09:00.737Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/astap",
@@ -17,6 +17,38 @@
     "open-astro/rk-flashtool"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3829,
+      "title": "ci: drop unused compiler cache entries before each save (#3827)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3829",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-20T00:58:39Z",
+      "additions": 36,
+      "deletions": 5,
+      "changedFiles": 6,
+      "labels": [],
+      "summary": "Internal build-system change with no effect on the product. Before saving its build shortcuts, each automated build now throws away the parts it did not use, so each branch's saved set is about 1.5 GB instead of 5.6 GB. Cleanup of old saved sets also now runs after builds on the stable release branches, not just the main one. Together these keep the main and stable branches within GitHub's 10 GB storage limit, so main no longer loses its saved data and hits time limits that had been knocking changes out of the merge queue.",
+      "category": "ci",
+      "summaryHash": "64d7b322a70465e5b3e248ea668148b660b3b3a6"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3826,
+      "title": "OnStep 7.0: refuse a late coordinate reply read as the :GU# status (backport #3813)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3826",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-20T00:30:07Z",
+      "additions": 82,
+      "deletions": 3,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "This fixes a safety bug in the 7.0 release line for OnStep telescope mounts, copying a fix already made on the main branch. Sometimes a slow answer to an earlier position question arrived late and was mistaken for the mount's status report, which made the software say the mount had stopped while it was actually still moving. The driver now recognizes and rejects answers that look like positions or speeds and simply asks for the status again. New tests confirm the mount is still reported as moving, but the fix has not been tested on a real telescope yet.",
+      "category": "fix",
+      "summaryHash": "06debedecb31283784707b2444c0a194bfe9fbe6"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3823,
