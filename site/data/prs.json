@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T13:32:00.182Z",
+  "generatedAt": "2026-12-21T17:27:42.273Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3896,
+      "title": "Fix SynLink PWM udev rule invalid substitution error",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3896",
+      "author": "joeytroy",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-21T17:18:53Z",
+      "additions": 4,
+      "deletions": 1,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "Fixes a small setup rule for the Sky-Watcher SynLink's two dew heater outputs that logged an error on every boot. The heaters already worked, but the false error cluttered the system log and could mislead anyone troubleshooting. The change only alters how the rule is written so the system no longer misreads it. It passes the system's rule checker, but hasn't yet been tested on a real SynLink.",
+      "category": "fix",
+      "summaryHash": "9eaffe67b118d19d51dce27dcf736bdd846b3348"
+    },
+    {
+      "repo": "open-astro/araos-skywatcher-synlink-rk3566",
+      "number": 3,
+      "title": "AlpacaBridge 7.0.0 Beta 4 image + install from GitHub releases",
+      "url": "https://github.com/open-astro/araos-skywatcher-synlink-rk3566/pull/3",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-21T16:48:36Z",
+      "additions": 210,
+      "deletions": 24,
+      "changedFiles": 8,
+      "labels": [],
+      "summary": "Prepares the first public pre-release of AraOS for the Sky-Watcher SynLink. The system image now includes AlpacaBridge 7.0.0 Beta 4, which can control the SynLink's dew heaters and read its input voltage and temperature probe. The installer now downloads the newest published release from GitHub by default, instead of requiring users to build the images themselves. It checks each download for corruption and reuses it on later runs, even offline. The full setup was tested on a real SynLink, and the known boot-log error from the dew heater rule is tracked separately in AlpacaBridge.",
+      "category": "feature",
+      "summaryHash": "f66f73bb2f6f53453c9589e10554a9404ea9a8de"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3882,
