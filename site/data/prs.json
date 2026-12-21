@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T03:37:17.167Z",
+  "generatedAt": "2026-12-21T04:36:22.685Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,40 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3863,
+      "title": "Find a QHY or Player One camera replugged before any call failed (#3688)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3863",
+      "author": "joeytroy",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-21T04:27:45Z",
+      "additions": 682,
+      "deletions": 24,
+      "changedFiles": 25,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "QHY and Player One cameras (and the QHY filter wheel) now correctly show as disconnected if they were unplugged and plugged back in while nothing was talking to them. Before, the camera kept showing as connected while its calls failed or quietly did nothing, and the user had to disconnect and reconnect by hand. Now, when something goes wrong, the software checks whether the USB device was swapped out, marks the camera as lost, and a single Connect brings it back. One limit, stated in the PR: replugging any other device from the same maker, such as a Player One filter wheel, can also trigger this. The check only runs after something has already gone wrong.",
+      "category": "fix",
+      "summaryHash": "b105919a4e90b2365ad097867185851c856e0ee4"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3875,
+      "title": "Backport the ccache eviction and the 40-minute shard limit to stable/7.0 (#3827, #3802)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3875",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-21T03:59:49Z",
+      "additions": 123,
+      "deletions": 39,
+      "changedFiles": 24,
+      "labels": [],
+      "summary": "This is an internal build-system change for the 7.0 stable branch that copies two fixes already made on the main branch. Builds on the stable branch now clear out stale saved build data, so they no longer push out the main branch's saved data and slow its builds. Slow first-time test runs also get 40 minutes instead of 30, so they stop being cut off. It also includes small fixes to test helpers that made some tests flaky, and nothing users run is changed.",
+      "category": "ci",
+      "summaryHash": "fe5f644032a6b4c83c1151dfd277b7e5943be86a"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3872,
