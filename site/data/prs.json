@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T23:52:02.901Z",
+  "generatedAt": "2026-12-21T02:08:29.033Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,40 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3867,
+      "title": "OnStep: correct the first Alt/Az slew after a boot with one more GOTO",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3867",
+      "author": "kern2011",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-21T01:38:34Z",
+      "additions": 817,
+      "deletions": 40,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "For OnStep telescope mounts, the first move to a position given in altitude and azimuth after the controller powers up or resets now ends up where it was asked to go. Before, that first move could quietly finish about 0.15 to 0.2 degrees off, with no error. Now the software checks where the mount stopped and, if it is noticeably off, sends one extra correcting move. It reports the mount as still moving until that correction finishes, and it reports an error if the mount refuses the correction or does not answer. Later moves, and any move the user stops or replaces, are left alone, and the change comes with fourteen new tests.",
+      "category": "fix",
+      "summaryHash": "bcdc935907484f6401be1140d325b6a73ce563f0"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3869,
+      "title": "attacheddevices: mark configured Player One and ToupTek cameras",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3869",
+      "author": "joeytroy",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-21T01:02:51Z",
+      "additions": 100,
+      "deletions": 6,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "The list of cameras the server can see now correctly marks Player One and ToupTek cameras that are already set up, so a setup screen no longer offers them a second time. Before, the server recognised a set-up camera only by its serial number, and only ZWO camera settings store one. Now these two brands are matched by their position in the camera list, which is how their drivers pick a camera anyway. The catch is that if cameras are unplugged and the list order changes, the wrong camera could be marked, which is the same limit the drivers already have.",
+      "category": "fix",
+      "summaryHash": "27609c375976887a82d321e99b3424ba343203d0"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3864,
