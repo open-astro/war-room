@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T05:35:52.734Z",
+  "generatedAt": "2026-12-21T06:34:51.782Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3879,
+      "title": "Merge stable/7.0 into main",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3879",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-21T06:29:00Z",
+      "additions": 1584,
+      "deletions": 121,
+      "changedFiles": 45,
+      "labels": [],
+      "summary": "This brings eight recent fixes from the 7.0 beta branch into the main development line so the two stay in step. Most of the fixes are new to main: QHY and Player One cameras that are unplugged and plugged back in are now noticed and reported as disconnected, iOptron mounts get a short start-up grace period, and OnStep mounts correct the first sky-tracking slew after a reboot. The rest (Wi-Fi scan errors shown as readable text, image settings changes keeping the last picture, ZWO cameras refusing gain changes mid-exposure, and build speed-ups) were already on main and only needed their overlapping edits reconciled by hand. Main's own version number is left unchanged.",
+      "category": "fix",
+      "summaryHash": "aaf6b7bbf26af3e972d5b3e5a06be490ed428936"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3877,
