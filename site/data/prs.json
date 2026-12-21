@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T02:08:29.033Z",
+  "generatedAt": "2026-12-21T02:37:50.336Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,54 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3870,
+      "title": "Fix WiFi scan errors shown as HTML on stable/7.0 (#3834)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3870",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-21T02:36:48Z",
+      "additions": 19,
+      "deletions": 2,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "On the 7.0 release line, when a WiFi network scan fails, the error message in the web page is now shown as plain text. Before this fix, the page could read parts of the message as page layout, which could hide text or add stray content. The same fix was already on the main development line; this brings it to 7.0, with a matching test and a change that makes browsers load the updated page script.",
+      "category": "fix",
+      "summaryHash": "f4be555b2b050a12132e1f3283e8e3ba64da03ce"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3873,
+      "title": "Merge stable/7.0 into main",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3873",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-21T02:35:46Z",
+      "additions": 3967,
+      "deletions": 1766,
+      "changedFiles": 80,
+      "labels": [],
+      "summary": "This brings ten fixes and additions from the 7.0 release line into the main development line, so the two lines stay in step. Included are the new Sky-Watcher SynLink power switch support, Jackery Explorer 1000 v2 and Celestron Smart DewHeater 2x support, better handling of iOptron focusers, OnStep mounts and ToupTek cameras and filter wheels, clearer reporting when a disconnect is still pending at a timeout or server stop, and correct linking of configured Player One and ToupTek cameras in the attached-devices list. Where the two lines had changed the same files, the merge kept main's version number and test layout and moved two new tests over by hand. Most of the merged change could not be checked line by line here because much of it was trimmed, but what is visible matches the description.",
+      "category": "chore",
+      "summaryHash": "97e143936ba9155f1c24c94053275bf4cbc1f999"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3874,
+      "title": "Fix ZWO Gain, Offset and FastReadout writes while exposing (7.0)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3874",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-21T02:16:07Z",
+      "additions": 118,
+      "deletions": 17,
+      "changedFiles": 7,
+      "labels": [],
+      "summary": "On the 7.0 release line, ZWO cameras now refuse changes to gain, offset and readout speed while a picture is being taken, instead of letting the change affect a frame partway through. This matches how the other camera brands already behave, so every 7.0 image is taken with a single set of settings. Two things for users to know: software that changed these settings during an exposure will now get an error and must set them before or after the exposure, and a change made right after cancelling an exposure may wait up to 5 seconds for the camera to stop. Cooler settings can still be changed during an exposure.",
+      "category": "fix",
+      "summaryHash": "037faa7d33339db3713be7066f77e946e203cca3"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3867,
