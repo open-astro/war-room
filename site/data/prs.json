@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T02:37:50.336Z",
+  "generatedAt": "2026-12-21T03:37:17.167Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3872,
+      "title": "Cameras: IsPulseGuiding throws NotConnected while disconnected on stable/7.0 (#3831)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3872",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-21T03:28:07Z",
+      "additions": 43,
+      "deletions": 34,
+      "changedFiles": 17,
+      "labels": [],
+      "summary": "On the 7.0 stable release, several camera drivers (ZWO, QHY, Player One/iOptron iCAM, ToupTek/Altair and GPhoto) now report a clear \"not connected\" error when asked whether a guide pulse is running while the camera is disconnected. Before, they quietly answered \"no\", which broke the project's rule that disconnected devices always say they are not connected. This brings over a fix already made on the main branch, and adds an automatic check across all cameras and telescopes so the problem cannot come back. Behaviour while a camera is connected is unchanged.",
+      "category": "fix",
+      "summaryHash": "c119e62ddf0e77e9b1a8ee53123193866a7a827e"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3866,
+      "title": "iOptron: 2 s start grace for the pre-motion guard (Fixes #3386)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3866",
+      "author": "joeytroy",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-21T03:08:20Z",
+      "additions": 57,
+      "deletions": 47,
+      "changedFiles": 7,
+      "labels": [],
+      "summary": "For iOptron mounts, a slew, park or find-home command that the mount ignores now stops showing as \"moving\" after 2 seconds instead of 5. Tests on one mount model showed it reports motion well within 2 seconds, so the shorter wait still leaves a safety margin. Other iOptron models were not measured, so there is a small risk that a slow mount could be wrongly treated as already stopped. The release notes also mention a separate 5-second wait for the sensor-based find-home on some models: if the mount ignores that command, it can still show as moving for about 10 seconds before reporting an error.",
+      "category": "fix",
+      "summaryHash": "e81b39d958ce3c05b9aecdb943704182b4b730fc"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3870,
