@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T17:27:42.273Z",
+  "generatedAt": "2026-12-21T18:27:15.389Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3899,
+      "title": "Name open issues in the three partial Adoption rows (#3894)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3899",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-21T18:25:45Z",
+      "additions": 6,
+      "deletions": 3,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "An automatic check that runs on a schedule failed because three partly finished items in the project's driver-progress tracking pages pointed only to tasks that had already been closed. This change adds a new open task to each of those items: one shared task for the QHY and Player One cameras, and one for the iOptron telescope mount. The scheduled check now passes, and each item has an open task for the work it still lists. This is a documentation-only change, and how the software behaves is unchanged.",
+      "category": "docs",
+      "summaryHash": "6e724f4c2e082ba770963c679add41833e1c665e"
+    },
+    {
+      "repo": "open-astro/araos-skywatcher-synlink-rk3566",
+      "number": 4,
+      "title": "README: show only the two Maskrom pads to short",
+      "url": "https://github.com/open-astro/araos-skywatcher-synlink-rk3566/pull/4",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-21T17:56:11Z",
+      "additions": 3,
+      "deletions": 2,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "The setup guide's photo for the step where you short two pads on the SynLink board to put it into recovery mode now marks only the two pads to connect. The old photo circled three different spots, which could be misread as 'connect all three.' The old photo stays in the hardware notes as a reference. The description says no images changed, but this change does add a new photo; only the instructions and the picture are different, and no scripts changed.",
+      "category": "docs",
+      "summaryHash": "9da13a36d83f6005f0f8bcb843ab553810061c3f"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3896,
