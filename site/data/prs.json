@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T12:30:49.039Z",
+  "generatedAt": "2026-12-21T13:32:00.182Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -20,6 +20,22 @@
   "prs": [
     {
       "repo": "open-astro/AlpacaBridge",
+      "number": 3882,
+      "title": "Merge stable/7.0 into main",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3882",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-21T12:31:19Z",
+      "additions": 208,
+      "deletions": 1,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "This brings the release notes for the 7.0.0 beta 4 test version into the main development line, so it stays in step with the 7.0 release line. Only two documents change: the new beta 4 release notes and the 'last updated' date on the supported hardware list. The main line keeps its own version number (6.0.1). Internal housekeeping with no change to the software itself.",
+      "category": "chore",
+      "summaryHash": "5766424f8ac60703256909824d3986fa771e3afd"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
       "number": 3881,
       "title": "Release 7.0.0-beta.4",
       "url": "https://github.com/open-astro/AlpacaBridge/pull/3881",
@@ -30,9 +46,9 @@
       "deletions": 3,
       "changedFiles": 4,
       "labels": [],
-      "summary": null,
-      "category": null,
-      "summaryHash": null
+      "summary": "This publishes AlpacaBridge 7.0.0 beta 4, so people who opted in to test versions can get the latest fixes before the final 7.0 release. The plain-language release notes describe new dew heater control on the Sky-Watcher SynLink and several fixes found on real telescopes, mostly for cameras and OnStep mounts. They also flag two changes that may surprise users. ZWO cameras now refuse setting changes during an exposure, and disconnecting a slow device can now report an error. The pull request itself only updates the version number, dates and notes. The fixes it describes were made in earlier changes.",
+      "category": "chore",
+      "summaryHash": "3c55d05cb2ad77a9767764c2c2293aa1dcdf097e"
     },
     {
       "repo": "open-astro/AlpacaBridge",
