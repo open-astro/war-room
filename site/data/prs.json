@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T18:27:15.389Z",
+  "generatedAt": "2026-12-21T23:23:36.578Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3900,
+      "title": "Wait for the SynLink power-on poll to park before the lost-poll test steps the clock",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3900",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-21T22:44:58Z",
+      "additions": 5,
+      "deletions": 0,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "This is an internal test fix with no change to how the software behaves for users. One automated check for the Sky-Watcher SynLink switch could fail at random on busy build machines because it started fast-forwarding its simulated clock before the background sensor check was ready. The test now waits for that sensor check first, so correct changes should no longer be held up by this false failure. The author reports 1,200 out of 1,200 passing runs after the fix, compared with 433 failures in 600 runs before it.",
+      "category": "tests",
+      "summaryHash": "7de7c8bf08f05348b4fa674b8317b35b9c9d76b9"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3899,
