@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T04:36:22.685Z",
+  "generatedAt": "2026-12-21T05:35:52.734Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,58 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3877,
+      "title": "Land stable/X.Y PRs through a merge queue, as on main",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3877",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-21T05:33:52Z",
+      "additions": 54,
+      "deletions": 32,
+      "changedFiles": 6,
+      "labels": [],
+      "summary": "Fixes for the 6.0 and 7.0 release branches now go through an automatic merge queue, the same way changes to the main branch already do. Before this, each time one approved fix merged, the other waiting fixes went out of date and had to repeat about 35 minutes of tests and the review. One fix was approved five times in four hours for this reason. The queue setting itself was changed directly in GitHub, so this change only updates the team's docs and automation instructions to match. Any future release branch gets the queue only if someone adds it to that setting by hand.",
+      "category": "ci",
+      "summaryHash": "2e2f578ae756ad6c2f1f97ef1a8fdcc1fc99e8f9"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3871,
+      "title": "Keep the last camera image when a client writes geometry (7.0)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3871",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-21T04:46:53Z",
+      "additions": 121,
+      "deletions": 31,
+      "changedFiles": 10,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "In the 7.0 release, ZWO, Player One, iOptron, ToupTek and Altair cameras no longer throw away the last captured image when a program changes the frame size, binning or position for the next shot. Some programs set up the next frame before they download the current image, and those images were being lost. This brings over a fix that is already in the main branch, and adds a check that now runs on every supported camera type. Changing these settings while an exposure is still running is still refused.",
+      "category": "fix",
+      "summaryHash": "b7ac29d387764da57fb82253eec08e6cd73d3f25"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3876,
+      "title": "Allsky: keep the star positions across a client's Disconnect and Connect (#3865)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3876",
+      "author": "df1nrr",
+      "base": "main",
+      "mergedAt": "2026-12-21T04:37:15Z",
+      "additions": 72,
+      "deletions": 8,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The Allsky camera driver now remembers recent star positions when a program disconnects and reconnects, so cloud cover readings come back soon after a reconnect. Before, every reconnect wiped that memory. A program like OpenAstroAra, which reconnects about every 2 minutes, never got a cloud reading all night, because the driver needs a frame at least 5 minutes old to compare against. Star positions are still cleared if the camera itself is lost, and positions older than 2 hours are no longer used, so old data cannot make a clear sky look cloudy. On a test setup, this cut reconnects from 97 to 6 in one night.",
+      "category": "fix",
+      "summaryHash": "c1976a7575f46d20c6d60d1982a922df75844032"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3863,
