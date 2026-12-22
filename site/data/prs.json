@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T08:17:46.912Z",
+  "generatedAt": "2026-12-22T09:16:53.929Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,54 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3938,
+      "title": "Give the iOptron pre-motion guard its own start stamp (#3898)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3938",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-22T09:06:21Z",
+      "additions": 361,
+      "deletions": 126,
+      "changedFiles": 7,
+      "labels": [],
+      "summary": "Fixes a bug with iOptron telescope mounts where nudging the mount by hand during an automatic move (going to a target, parking or finding home) could make the software think that move had already finished. It could then accept small guiding corrections while the telescope was still swinging. The software now tracks \"has the mount really started and stopped moving?\" separately from the \"moving\" status it shows to connected apps. That status is also more accurate in several cases, such as when the mount flips from one side to the other partway through a move the software started.",
+      "category": "fix",
+      "summaryHash": "4ea737a1e639f09dbfc6cdc35dc587606fcd89cb"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3937,
+      "title": "One scripted OnStep fake for the telescope tests (#3883)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3937",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-22T08:39:23Z",
+      "additions": 818,
+      "deletions": 978,
+      "changedFiles": 11,
+      "labels": [],
+      "summary": "Internal test cleanup with no change to how the product behaves. The tests for OnStep telescope controllers each used their own simulated controller, and these disagreed about how a real one responds. They now share a single simulated controller based on the documented behavior, with its known differences from real hardware written down. Some of those inaccurate replies are left for a follow-up.",
+      "category": "tests",
+      "summaryHash": "03af2e1116caab234767665963addc9be568f399"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3936,
+      "title": "Move the remaining SynScan and Celestron handset fakes onto the shared handset headers (#3885)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3936",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-22T08:31:29Z",
+      "additions": 226,
+      "deletions": 445,
+      "changedFiles": 13,
+      "labels": [],
+      "summary": "Internal test cleanup with no change to how the product behaves. The last five test files that had their own simulated SynScan or Celestron hand controller now use the shared simulated version for each brand. The separate copies gave conflicting answers, which could have hidden real bugs, and removing them also cuts about 219 lines of code.",
+      "category": "tests",
+      "summaryHash": "6960d9607ab885a11fe43592f14711caf806a1a3"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3933,
