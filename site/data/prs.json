@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T23:23:36.578Z",
+  "generatedAt": "2026-12-22T00:22:37.960Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3901,
+      "title": "Refresh the OnStepX command reference to b5ec2dc8 (#3890)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3901",
+      "author": "kern2011",
+      "base": "main",
+      "mergedAt": "2026-12-21T23:33:05Z",
+      "additions": 53,
+      "deletions": 44,
+      "changedFiles": 6,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The project keeps a copy of the official command manual for OnStep telescope mounts, and this update brings that copy in line with the latest upstream version. The only new content is a note on how long weather readings stay valid, covering commands that AlpacaBridge does not send. Because the note shifted later lines down, the line-number pointers in the code's comments were corrected to match. Only documentation, comments and version records changed, so nothing behaves differently for users.",
+      "category": "docs",
+      "summaryHash": "9ed67341ccab97e605670c038e66e94ed2b86a04"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3900,
