@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T00:22:37.960Z",
+  "generatedAt": "2026-12-22T03:21:09.071Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3902,
+      "title": "Test-seam fields: one struct of hooks per driver, OnStep telescope and QHY camera (#3887)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3902",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-22T02:28:34Z",
+      "additions": 586,
+      "deletions": 740,
+      "changedFiles": 19,
+      "labels": [],
+      "summary": "This is an internal cleanup of how automated tests hook into two device drivers, the OnStep telescope mount and the QHY camera; nothing changes for people using the software. The many separate test-only controls are now gathered in one place per driver, which makes new ones simpler to add. If a test points at the wrong kind of driver, it now fails with a clear error instead of silently doing nothing. The remaining drivers are left for a later change, and this one was not tried on real hardware because device behavior is not meant to change.",
+      "category": "refactor",
+      "summaryHash": "e98c7b91285aaa9c2b0a4e041c31466b1d576c2f"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3901,
