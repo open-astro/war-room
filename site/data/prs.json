@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T17:11:49.917Z",
+  "generatedAt": "2026-12-22T18:10:43.791Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,54 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3959,
+      "title": "Fix the ZWO EFW Position during a move and close test gaps",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3959",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-22T18:08:16Z",
+      "additions": 526,
+      "deletions": 17,
+      "changedFiles": 15,
+      "labels": [],
+      "summary": "The ZWO filter wheel now reports a filter position only once it has actually reached the requested slot, so imaging software can no longer be misled into starting an exposure while the wheel is still passing another filter. If a move has not finished after 30 seconds, it is reported as an error until the next move or a reconnect. The change also fixes a ZWO mount test that could crash at random and adds missing tests for three other devices. An open question about how ZWO mounts report lunar and solar tracking speeds remains, because it needs a check on a real mount.",
+      "category": "fix",
+      "summaryHash": "ba413116dd83101e9b895a2a187966d2a737ca0e"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3893,
+      "title": "Find a pulled QHY camera from an idle wheel and narrow the mid-move crash (#3526, #3878)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3893",
+      "author": "joeytroy",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-22T17:42:01Z",
+      "additions": 994,
+      "deletions": 104,
+      "changedFiles": 19,
+      "labels": [],
+      "summary": "If a QHY camera with a built-in filter wheel is unplugged while the wheel is idle, the software now notices within about a second instead of only at the next filter change. It also checks the wheel less often during a move, which makes a server crash less likely if the camera is unplugged at that moment. That crash is reduced, not fixed: it still happened in the one real-hardware test of unplugging mid-move, and the author says only QHY can fully close the gap. Unplugging a second QHY device, such as a guide camera, is also not mistaken for losing the main camera.",
+      "category": "fix",
+      "summaryHash": "1151b0f09fb0ee5e5c8c150ac0f68aab2488e170"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3957,
+      "title": "Serve real readings only from the power box switches",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3957",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-22T17:32:33Z",
+      "additions": 648,
+      "deletions": 225,
+      "changedFiles": 23,
+      "labels": [],
+      "summary": "Power and dew heater boxes from WandererAstro, Gemini and Celestron now report an error for a missing sensor instead of a made-up number such as -127 °C or 0 %. This matters because software that logs, raises alarms or controls heating could have acted on those false values. The WandererAstro and Gemini boxes also now show what the device itself reports shortly after a setting is changed, rather than repeating the requested value for the whole session. The temperature range listed for the Sky-Watcher SynLink probe was corrected too; none of this has been tested on real hardware yet.",
+      "category": "fix",
+      "summaryHash": "2594394b7df7e58c13d82c06f5fe513c9da413b1"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3952,
