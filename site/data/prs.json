@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T15:54:41.729Z",
+  "generatedAt": "2026-12-22T16:12:12.831Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3953,
+      "title": "Fix camera sensor name, frame origin, modes and limits",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3953",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-22T16:10:23Z",
+      "additions": 1001,
+      "deletions": 363,
+      "changedFiles": 27,
+      "labels": [],
+      "summary": "Telescope cameras connected through AlpacaBridge now give astronomy software more accurate information about themselves, and say \"unknown\" or report an error instead of passing along a misleading value. For example, several brands no longer report the camera's model as its sensor name, and the iOptron guide camera no longer reports fixed sensitivity figures that ignored its gain setting. The update also fixes images that started one pixel off on ToupTek and Altair cameras, clears out leftover settings when some cameras reconnect, and makes QHY cameras retry and report a failed attempt to turn off cooling. This matters because imaging software saves these details with each picture and relies on them for calibration, colour and guiding.",
+      "category": "fix",
+      "summaryHash": "005f61f188f255bcad64f7560a54bd89d30d617e"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3950,
