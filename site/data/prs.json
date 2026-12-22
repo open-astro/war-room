@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T04:20:04.588Z",
+  "generatedAt": "2026-12-22T05:19:29.248Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3928,
+      "title": "Move the Sky-Watcher test hooks to test-seam fields (ISSUE#3888 - 2)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3928",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-22T04:56:01Z",
+      "additions": 298,
+      "deletions": 637,
+      "changedFiles": 13,
+      "labels": [],
+      "summary": "This is an internal cleanup of how the automated tests control the Sky-Watcher telescope driver, with no change for people using the telescope. The special test-only controls, previously about 20 separate pieces, are now grouped in one place, so new ones are easier to add and using them on the wrong brand of device gives a clear error. One small side effect is that an error raised by certain test controls during disconnect or shutdown is now ignored instead of being passed on or crashing the program. The automated tests passed, but it was not tried on real hardware.",
+      "category": "refactor",
+      "summaryHash": "d2dfc714e0894010213a4770430cfbe9ca59ba41"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3927,
+      "title": "Move the ZWO test hooks to test-seam fields (ISSUE#3888 - 7)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3927",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-22T04:54:58Z",
+      "additions": 310,
+      "deletions": 370,
+      "changedFiles": 20,
+      "labels": [],
+      "summary": "This is an internal cleanup of how the automated tests control the ZWO telescope mount, filter wheel and camera drivers, with no change for people using those devices. The test-only controls for each device are now grouped in one place, matching the approach already used for other brands, so new ones are easier to add and using them on the wrong brand of device gives a clear error. Errors raised by a few of the telescope's test controls during shutdown are now ignored, where some could previously crash the program. The automated tests passed, but it was not tried on real hardware.",
+      "category": "refactor",
+      "summaryHash": "04f7f3b66a06421ea775a601a1f8ed428819c831"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3926,
