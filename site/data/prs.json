@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T12:14:43.636Z",
+  "generatedAt": "2026-12-22T14:13:23.247Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,54 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3948,
+      "title": "Correct 14 doc claims that do not match the code",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3948",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-22T14:05:22Z",
+      "additions": 120,
+      "deletions": 91,
+      "changedFiles": 13,
+      "labels": [],
+      "summary": "The setup and help pages were corrected in 14 places where they did not match how the software really behaves, some of which could have led users to cut power to their gear or lose their mount's pointing setup. The biggest changes are in the power port guide, which now explains which ports are on or off after each board starts up and warns against a checking command that could switch off connected equipment. Only documentation and descriptive text changed, not the software itself, and the new power port instructions have not been tried on real hardware.",
+      "category": "docs",
+      "summaryHash": "5f4ee7a3994e71ece1be8759f45657fa1235d746"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3946,
+      "title": "Read the QHY SDK release log from qhyccd.cn",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3946",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-22T13:58:52Z",
+      "additions": 4,
+      "deletions": 2,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "The project's weekly check for new vendor software can once again spot new releases from the camera maker QHY. QHY had removed the web page the check relied on, so new versions would have gone unnoticed; it now reads the same release log from QHY's Chinese site. This is an internal tooling fix, and nothing changes in the product itself.",
+      "category": "fix",
+      "summaryHash": "38f2a3b1b087910e83358748287c439738c19628"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3947,
+      "title": "Update OSV-Scanner to 2.8.0",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3947",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-22T13:46:14Z",
+      "additions": 5,
+      "deletions": 3,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "This is an internal update that moves the tool used for daily security scans to its latest version, 2.8.0. The old and new versions gave the same findings in a side-by-side comparison, so the team should not see previously dismissed alerts come back. The product itself is not affected, and the scheduled scan had not yet been run with the new version when this was merged.",
+      "category": "ci",
+      "summaryHash": "94113e0cdb07b7cf066753131bc3f10ed69acf33"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2252,
@@ -6513,7 +6561,7 @@
       "number": 3347,
       "title": "ci: bump anthropics/claude-code-action from 1.0.290 to 1.0.295 in the github-actions group",
       "url": "https://github.com/open-astro/AlpacaBridge/pull/3347",
-      "author": "app/dependabot",
+      "author": "dependabot",
       "base": "main",
       "mergedAt": "2026-12-08T12:00:24Z",
       "additions": 1,
