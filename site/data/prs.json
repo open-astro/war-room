@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T19:10:26.069Z",
+  "generatedAt": "2026-12-22T20:10:02.470Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3965,
+      "title": "Answer NotConnected to a ToupTek thermal read during Disconnect",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3965",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-22T20:07:30Z",
+      "additions": 58,
+      "deletions": 8,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "If an app asks a ToupTek or Altair camera for its temperature or cooler power while the camera is disconnecting, it is now correctly told the camera is not connected. Before, it could get a misleading error about an exposure being in progress, a side effect of an earlier fix that also made an automated test fail at random. The change also makes an unrelated server shutdown test more reliable on slow machines. It was tested with a simulated camera, not on real hardware.",
+      "category": "fix",
+      "summaryHash": "5913bca382252efd1d226d3a769f578c355fac84"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3963,
+      "title": "Make the allsky test wait a 300 s bound for the sanitizer nightly (#3942)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3963",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-22T19:32:09Z",
+      "additions": 7,
+      "deletions": 1,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "This is a test-only change with no effect on users. One all-sky camera test was failing in the nightly checks because the slow test machine could not process a very large image within 30 seconds, so the limit is now 300 seconds. Normal test runs should not take longer, though a test that truly gets stuck will take longer to be reported. The fix worked in a simulated slow environment, but had not yet been run on the type of machine where the failure occurred.",
+      "category": "tests",
+      "summaryHash": "207f53bed475596706f9db6891666bbea369dfa6"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3961,
