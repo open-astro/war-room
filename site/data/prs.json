@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T03:21:09.071Z",
+  "generatedAt": "2026-12-22T04:20:04.588Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,40 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3926,
+      "title": "Update the INDI OnStep baseline to 5ee0c37a (#3889)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3926",
+      "author": "kern2011",
+      "base": "main",
+      "mergedAt": "2026-12-22T03:54:36Z",
+      "additions": 3,
+      "deletions": 1,
+      "changedFiles": 2,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This is a bookkeeping update with no change to how the software behaves. Our OnStep telescope support was originally based on another open source project, INDI, and we track that project's changes in case we need the same fixes. The team compared INDI's latest changes, mostly about how a telescope's \"go home\" move ends, and concluded that our version already handles this or doesn't need it. The tracking marker now points to the newer INDI version, so future comparisons start from the right place.",
+      "category": "chore",
+      "summaryHash": "3614c23a9038893ab4750d40c1cbbe08b075054d"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3925,
+      "title": "Move the iOptron test hooks to test-seam fields (ISSUE#3888 - 1)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3925",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-22T03:46:27Z",
+      "additions": 292,
+      "deletions": 479,
+      "changedFiles": 22,
+      "labels": [],
+      "summary": "This is an internal cleanup of how the automated tests plug into the code for iOptron telescopes, filter wheels and guide cameras; users should see no difference. The test-only connection points are now grouped in one consistent place per device, matching what was already done for OnStep and QHY equipment. This makes new ones easier to add, and using one with the wrong type of device now causes a clear error instead of sometimes being silently ignored. Three new tests check for that error, and other manufacturers' devices will follow in separate updates.",
+      "category": "refactor",
+      "summaryHash": "3dc73208031718c90fd27d9ccbe9963e29f4cbdf"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3902,
