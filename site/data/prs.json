@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T20:10:02.470Z",
+  "generatedAt": "2026-12-22T21:29:29.784Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2253,
+      "title": "Make the polar align live number follow the knob, and read it exactly",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2253",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-22T21:20:42Z",
+      "additions": 3079,
+      "deletions": 303,
+      "changedFiles": 55,
+      "labels": [],
+      "summary": "When users turn the knobs to line their telescope mount up with the sky's pole, the live error number now responds to each new photo instead of trailing by up to 15 seconds, and it is calculated more accurately when starting far from the pole. This matters because a late or wrong number leads people to turn the knob too far. The app also keeps the live picture visible and up to date, refreshes its status after a lost connection, and no longer shows a red error card when a photo is merely blurred by a turning knob. It has been tested on a simulator but not yet under real stars.",
+      "category": "fix",
+      "summaryHash": "1ce0fddda7ebfae2717d4ba2c697bc2b002dcebb"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3965,
