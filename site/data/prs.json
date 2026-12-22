@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T11:15:13.635Z",
+  "generatedAt": "2026-12-22T12:14:43.636Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2252,
+      "title": "Keep the camera cold and autofocus working through the night",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2252",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-22T11:16:05Z",
+      "additions": 3870,
+      "deletions": 204,
+      "changedFiles": 92,
+      "labels": [],
+      "summary": "If the camera's cooler stops during the night, the app now tries to switch it back on (up to three times) and holds the next picture until the sensor is cold again. If the cooler stays off, the plan pauses and asks the user to check it, rather than carrying on with warm, lower-quality frames. Autofocus now takes longer shots when few stars are visible and no longer runs while the telescope is parked, and several false \"degraded\" device warnings and a connection crash are fixed. The cooler fix is based on logs from the night of December 21 and has not yet been tried on a real camera.",
+      "category": "fix",
+      "summaryHash": "6a40d70ff6e4ae2c1890f81cd492ecfab0fd18c0"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3941,
