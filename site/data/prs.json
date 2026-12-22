@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T10:15:56.997Z",
+  "generatedAt": "2026-12-22T11:15:13.635Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3941,
+      "title": "Split the OnStep telescope snapshot tests by behaviour (#3886)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3941",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-22T10:54:46Z",
+      "additions": 6743,
+      "deletions": 6077,
+      "changedFiles": 24,
+      "labels": [],
+      "summary": "This is purely internal test housekeeping, with no change to how AlpacaBridge controls telescopes. One very large file holding 197 automated checks for the OnStep telescope mount was split into 13 smaller files, each covering one behaviour such as tracking speed, parking or safe slewing. The shared setup code moved into common files, and a small duplicated helper was merged into one. The author reports that no checks were added, removed or renamed, and the goal is to make the tests easier to read and reduce clashes when several people add to them at once.",
+      "category": "tests",
+      "summaryHash": "0471623ba0c63010eee58c6bfd924a921b6d2353"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3940,
