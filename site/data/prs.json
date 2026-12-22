@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T16:12:12.831Z",
+  "generatedAt": "2026-12-22T17:11:49.917Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3952,
+      "title": "Keep WandererAstro rotator angle signed and bound cable travel",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3952",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-22T16:43:06Z",
+      "additions": 999,
+      "deletions": 333,
+      "changedFiles": 30,
+      "labels": [],
+      "summary": "The WandererAstro camera rotator now keeps track of which direction it has turned and how far, so it no longer ends up pointing at the wrong angle after several turns. Each move is also kept within about half a turn either side of the zero point, so cables cannot wind up; the trade-off is that some moves now take the long way round and last longer. The matching filter wheel no longer reports that it has arrived while it is still moving, which prevents photos being taken through the wrong filter. If the software cannot start monitoring a WandererAstro device, the connection or move now fails cleanly.",
+      "category": "fix",
+      "summaryHash": "94c5fe309d28bf78e8a2e7f2f98e0883c7452612"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3951,
+      "title": "Fix guide pulse end and missed camera stops on ZWO, QHY and SVBONY",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3951",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-22T16:28:17Z",
+      "additions": 1077,
+      "deletions": 199,
+      "changedFiles": 25,
+      "labels": [],
+      "summary": "ZWO and QHY cameras now report that a guiding nudge (a small correction to the telescope's aim) is finished only when it has really ended, so the mount is not pushed for too long without anyone knowing. If a ZWO camera refuses to switch a nudge off, the software keeps retrying and reports the problem. On QHY cameras, stopping an exposure at an awkward moment should no longer start an image read that never finishes, though the team's notes say a very tiny timing gap remains and the new time limit has not been checked on real hardware. SVBONY cameras that have been unplugged or closed are now reported as disconnected.",
+      "category": "fix",
+      "summaryHash": "0e2dbe2b7a08b792cc8e3d931c22b37cea760778"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3953,
