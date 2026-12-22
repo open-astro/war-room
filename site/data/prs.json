@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T18:10:43.791Z",
+  "generatedAt": "2026-12-22T19:10:26.069Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,54 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3961,
+      "title": "Make a server stop final and refuse commands after a Disconnect",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3961",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-22T18:47:26Z",
+      "additions": 1244,
+      "deletions": 434,
+      "changedFiles": 37,
+      "labels": [],
+      "summary": "Shutting down the telescope server now reliably finishes within seconds, even if someone has just asked for a restart or a slow client is still downloading an image. This matters because a server that hangs can be killed by the operating system before it tells the motors to stop. For equipment controlled through another Alpaca server, commands still waiting when a user disconnects are now refused instead of being sent late, while stop commands still go through. One side effect is that an image download still running about 2 seconds into a stop or restart is cut off; the changes were tested with simulated devices, not real hardware.",
+      "category": "fix",
+      "summaryHash": "b98aabdab55198a3df21cca7854f3f194d5b39a6"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3960,
+      "title": "Fix focuser moves, stops and connects, Jackery scan, DSLR bulb",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3960",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-22T18:23:34Z",
+      "additions": 810,
+      "deletions": 86,
+      "changedFiles": 31,
+      "labels": [],
+      "summary": "This fixes eight equipment control problems, mostly in focusers from Astroasis, QHY, Celestron and OnStep. The most serious could send an Astroasis focuser to position 0 if a move overlapped with a disconnect, or cause a Celestron focuser to ignore a stop request. Focusers and the OnStep rotator now report more accurately when they are moving, disconnecting cancels a pending OnStep connection, and the search for Jackery power stations no longer runs past its time limit. DSLR cameras now get a command to close the shutter if opening it fails during a long exposure, and users are told to switch the dial to M when the camera's current mode offers no exposure control.",
+      "category": "fix",
+      "summaryHash": "c5cddd39b23a86b9181891da22811a8e49397b6d"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3955,
+      "title": "Fix stalled image downloads and stale camera temperatures",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3955",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-22T18:11:46Z",
+      "additions": 942,
+      "deletions": 47,
+      "changedFiles": 29,
+      "labels": [],
+      "summary": "Stopping an exposure, disconnecting or removing a camera, or shutting down the server no longer gets stuck behind a stalled image download from a camera on another Alpaca server. These actions could previously wait up to 5 minutes; the download now ends within about a second, while slow but working downloads still get their full time. Separately, ToupTek, Altair and QHY cameras no longer keep showing an old temperature throughout a long exposure: once the last reading is more than 10 seconds old, they report an error instead, so a failed cooler no longer looks cold. The changes were tested with simulated devices, not real cameras.",
+      "category": "fix",
+      "summaryHash": "373caac1ec3c339f6d80ba5e2e149830e4c1dd4f"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3959,
