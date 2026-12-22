@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T15:13:09.227Z",
+  "generatedAt": "2026-12-22T15:54:41.729Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3950,
+      "title": "Fix WeeWX units and pressure, and count OpenWeather snow",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3950",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-22T15:26:54Z",
+      "additions": 604,
+      "deletions": 133,
+      "changedFiles": 16,
+      "labels": [],
+      "summary": "Weather readings used to decide whether the sky is safe for a telescope are now more accurate. Data from WeeWX weather stations is converted using the units the station reports, instead of always being treated as US units, and air pressure is now the actual value at the site rather than the sea-level figure. For OpenWeather, falling snow now counts as precipitation instead of showing as zero, and an older, slow reply can no longer overwrite newer data from either source. Some WeeWX setups will notice a change: readings with missing or unrecognized units now give an error (humidity may omit its unit), and stations that only report sea-level pressure will no longer show a pressure value.",
+      "category": "fix",
+      "summaryHash": "a1f1e3468d73ae78225affe3f55b27514f325929"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3949,
