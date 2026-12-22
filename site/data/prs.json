@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T14:13:23.247Z",
+  "generatedAt": "2026-12-22T15:13:09.227Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3949,
+      "title": "Fail closed when the allsky camera freezes at night",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3949",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-22T14:47:40Z",
+      "additions": 618,
+      "deletions": 152,
+      "changedFiles": 19,
+      "labels": [],
+      "summary": "If the all-sky camera that watches for clouds freezes at night, the safety monitor now reports conditions as unsafe, so the observatory roof can stay closed. Previously, the frozen camera's reading simply disappeared after 15 minutes and the monitor went back to saying \"safe\". Daylight, when the camera normally has no cloud reading, is now recognised separately and does not trigger the alarm, although an all-sky camera relayed from another bridge will still count as unsafe by day. Disconnecting from a slow camera now takes about a second instead of waiting for a full timeout, and asking for a fresh reading no longer makes the user's software wait for the image to download.",
+      "category": "fix",
+      "summaryHash": "609566001352bc80ae2acf151cb5839c64295d94"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3948,
