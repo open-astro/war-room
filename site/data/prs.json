@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T07:55:27.677Z",
+  "generatedAt": "2026-12-23T08:11:13.169Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3990,
+      "title": "Stop a running Rainbow Astro MoveAxis at Disconnect (#3904)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3990",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-23T08:10:31Z",
+      "additions": 333,
+      "deletions": 34,
+      "changedFiles": 11,
+      "labels": [],
+      "summary": "Telescopes on Rainbow Astro mounts now stop moving when the controlling app disconnects, the device is removed, or the service shuts down during a manual move. Previously the mount could keep turning with nothing left to stop it, risking the telescope hitting its pier. If the mount doesn't confirm it is still responding, the software stops it at the next connection instead; automatic moves to a target, parking and homing are deliberately left to finish. The change was tested only against a simulated mount, not real hardware, and this mount's support has not yet been in a release.",
+      "category": "fix",
+      "summaryHash": "a0ba2c065f7b163870c2d4e8c6efdaf30dd48c52"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3962,
