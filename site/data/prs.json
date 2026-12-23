@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T10:10:02.968Z",
+  "generatedAt": "2026-12-23T11:09:21.331Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3985,
+      "title": "Find an idle camera pull or replug that no failing call reports (#3897)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3985",
+      "author": "joeytroy",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-23T10:52:57Z",
+      "additions": 399,
+      "deletions": 31,
+      "changedFiles": 16,
+      "labels": [],
+      "summary": "The software now notices when an idle QHY camera without a cooler is unplugged, or when an idle Player One camera is unplugged and plugged back in. Before this, the camera could keep showing as connected even though the link was dead, so users had no sign that they needed to reconnect. Some cases are still caught late, mainly when another device of the same brand is plugged in. The description says this was not tested on real cameras and should not be merged until such a test passes; it does not show that the test took place.",
+      "category": "fix",
+      "summaryHash": "15c2118e83a07cc3856f5a12c0d2b86394dc2b85"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3968,
+      "title": "Report failed pulses, parks, homes and stops on mounts",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3968",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-23T10:39:52Z",
+      "additions": 842,
+      "deletions": 115,
+      "changedFiles": 41,
+      "labels": [],
+      "summary": "Several telescope mounts could report that a move had finished when it had actually failed, so astronomy apps might carry on with a mount that never moved or was still moving. Failed guiding nudges (Celestron NexStar, ZWO AM, Sky-Watcher) and attempts to park or find home that stop short (iOptron, plus finding home on ZWO AM) now show up as errors. After an emergency stop, iOptron, Bisque and OnStep mounts keep reporting that they are moving until the stop is confirmed. It also fixes a mix-up on Bisque and ZWO AM mounts when a park request arrives during an unpark; testing used simulated mounts only, not real hardware.",
+      "category": "fix",
+      "summaryHash": "3eafe118468efe3453764ad0b31ebc7bb646a5f2"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3964,
