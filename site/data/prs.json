@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T09:10:38.928Z",
+  "generatedAt": "2026-12-23T10:10:02.968Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3964,
+      "title": "Keep a second mount entry off the link of the one in use",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3964",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-23T09:25:40Z",
+      "additions": 778,
+      "deletions": 482,
+      "changedFiles": 47,
+      "labels": [],
+      "summary": "If you have two iOptron, Celestron NexStar or SynScan telescope mounts of the same brand set up, connecting, disconnecting or removing one can no longer cut off or send commands to the other. Previously they shared one connection behind the scenes, so you could lose control of a mount while it was moving, which is a safety risk. Only one mount of each of these brands can still be connected at a time, but a second attempt is now refused with a clear message, so you must disconnect the first mount before switching. This was tested with simulated mounts only, not on real hardware.",
+      "category": "fix",
+      "summaryHash": "5f9bab69becf4605b85f66c7b36d1fa32b80609c"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3994,
+      "title": "Fix a ZWO Sync test that fails at times in CI",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3994",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-23T09:12:29Z",
+      "additions": 11,
+      "deletions": 2,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "This is an internal change to tests only, with no effect on how the product behaves. Two tests for ZWO telescope mounts could fail at random on a busy machine because they moved their simulated clock forward too early, and one such failure had blocked an unrelated change from being merged. The tests now wait for the right moment first, so a failure is more likely to point to a real problem.",
+      "category": "tests",
+      "summaryHash": "1f116d5edf3c1c803b2d0fb6e01c4801aaf42402"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3993,
