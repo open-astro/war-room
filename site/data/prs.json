@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T23:08:09.076Z",
+  "generatedAt": "2026-12-23T00:07:27.783Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,72 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3975,
+      "title": "Record the passing QHY cable-pull rig run (#3878)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3975",
+      "author": "joeytroy",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-22T23:42:43Z",
+      "additions": 6,
+      "deletions": 3,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "The documentation no longer warns users against unplugging a QHY camera while its built-in filter wheel is turning, because the earlier crash fix has now been tested on a real camera. The server survived all 15 cable pulls, 10 of them during a filter change, though only 2 or 3 of those hit the exact moment that used to cause the crash. Using two QHY cameras at once has still not been tested on real equipment. This is a documentation-only change.",
+      "category": "docs",
+      "summaryHash": "2b99d3662cbe88634eca545b6471570f48ec1a7b"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3974,
+      "title": "Cancel focuser and rotator moves that a Halt overtakes",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3974",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-22T23:34:48Z",
+      "additions": 1630,
+      "deletions": 304,
+      "changedFiles": 33,
+      "labels": [],
+      "summary": "Pressing stop on PrimaLuceLab, iOptron iFR and ZWO focusers and rotators now reliably wins: a move still waiting to be sent is cancelled instead of starting after the stop, which could have wound up cables. A cancelled move reports an error and has to be sent again. Rotator angles now stay consistent when the direction is reversed, and reconnecting to an iOptron or PrimaLuceLab unit that is still closing its connection now waits instead of failing. The project's notes say at least part of the iOptron rotator work has not been checked on real hardware.",
+      "category": "fix",
+      "summaryHash": "dc38c2a3eebecae032e819b07471bce3697649ed"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3966,
+      "title": "Fix camera cooler, reconnect and set point defects (#3922)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3966",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-22T23:34:48Z",
+      "additions": 901,
+      "deletions": 71,
+      "changedFiles": 37,
+      "labels": [],
+      "summary": "Changing the cooler settings on ToupTek, Altair and QHY cameras no longer risks disturbing a photo in progress: the change is held and sent once the exposure finishes. ToupTek and Altair cameras also now report zero cooler power when the cooler is off and reject impossibly low target temperatures. Several ToupTek, Altair, Player One and QHY devices also recover more cleanly after a cable problem or a disconnect during connection. A few related items from the same issue were deliberately left unchanged, some of them awaiting a maintainer decision or hardware testing.",
+      "category": "fix",
+      "summaryHash": "ef70a34ddf1a74ca6d037658345e5431045f63d1"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3972,
+      "title": "fix(allsky): read the wall clock again at each poll (#3970)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3972",
+      "author": "df1nrr",
+      "base": "main",
+      "mergedAt": "2026-12-22T23:22:46Z",
+      "additions": 79,
+      "deletions": 21,
+      "changedFiles": 6,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The all-sky camera's cloud cover reading, which is only given at night, now keeps up when the computer's clock is corrected while the camera is connected. Previously the time was read only once at connection, so a small computer that started up with the wrong time could keep believing it was daytime and give no cloud reading in the dark. The clock is now rechecked every time the camera is polled, and large jumps are logged. Automated tests pass, but the fix has not yet been run on the equipment where the problem was seen.",
+      "category": "fix",
+      "summaryHash": "db61852f20f08cc1c61a2f08ca33fbe87e50c8b5"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3971,
