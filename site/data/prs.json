@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T14:07:02.463Z",
+  "generatedAt": "2026-12-23T15:06:48.376Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3984,
+      "title": "Fix telescope site, rate, settle and pulse contract answers",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3984",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-23T14:06:21Z",
+      "additions": 1587,
+      "deletions": 473,
+      "changedFiles": 58,
+      "labels": [],
+      "summary": "Telescope mounts from different brands now give imaging and guiding programs more consistent and honest answers. Several mounts now say they are still moving until the chosen settling time has passed, so a camera should not start while the mount is still steadying itself, and that settling time is capped at 5 minutes. Mounts also refuse small guiding nudges when star tracking is off, and some now report an error instead of guessing when they do not know their location. Software Bisque mounts accept only the nine movement speeds they can actually run, so programs that request other speeds will now get an error.",
+      "category": "fix",
+      "summaryHash": "ad3db285d728287fa77b9a7a85bf7b6d6a0f0f63"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3988,
