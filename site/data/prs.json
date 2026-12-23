@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T15:06:48.376Z",
+  "generatedAt": "2026-12-23T15:48:53.257Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4000,
+      "title": "Correct the stable-branch steps in the PR and release skills",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4000",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-23T15:33:02Z",
+      "additions": 73,
+      "deletions": 43,
+      "changedFiles": 6,
+      "labels": [],
+      "summary": "This corrects the written instructions that AI agents follow when checking pull requests and preparing releases; nothing in the AlpacaBridge product itself changes. Previously, a fix aimed at a stable release branch was compared with the main development branch, which gave wrong results and risked pulling unreleased work into a stable version. The release instructions now also tell the agent to ask a maintainer to set up the merge queue and protections for each new stable branch, then confirm they are in place before continuing. The check that a stable branch is protected now looks at the rules actually in force on that branch, because the old check could pass for an unprotected one.",
+      "category": "fix",
+      "summaryHash": "78811f37302886fd1ef4ed6cdf5a89b0730862c4"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3984,
