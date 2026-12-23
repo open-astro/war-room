@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T04:07:54.645Z",
+  "generatedAt": "2026-12-23T05:05:06.957Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3967,
+      "title": "Fix switch write races, value checks and long Descriptions (#3922)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3967",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-23T05:00:25Z",
+      "additions": 567,
+      "deletions": 183,
+      "changedFiles": 60,
+      "labels": [],
+      "summary": "Fixes a batch of small defects in the drivers that control heaters, power outputs and sensors at the telescope. When two apps change the same output at once, the value shown now matches what was actually set, temperatures below freezing no longer read as \"off\", and bad values get the correct error even when a device is disconnected. Many device descriptions were also shortened to the 64-character limit so they fit in image file headers, though the project's own notes say a few can still run longer in some situations. It was tested only with simulated devices, not real hardware.",
+      "category": "fix",
+      "summaryHash": "98de6ee39182d1e5c7f74cd449a35152ac46e2ac"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3982,
+      "title": "Merge stable/7.0 into main for the 7.0.0-beta.5 merge-down",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3982",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-23T04:25:39Z",
+      "additions": 5619,
+      "deletions": 901,
+      "changedFiles": 110,
+      "labels": [],
+      "summary": "Brings the fixes from the 7.0.0-beta.5 release into the main development version, whose own version number stays at 6.0.1. The server now copes better with slow or stalled connections and limits the memory used by large requests and images, and QHY cameras and filter wheels are handled more safely when unplugged mid-use. Two behaviour changes to know about: requests that have only partly arrived when the server is stopping are now dropped right away instead of getting up to two seconds, and some older cameras that don't use the standard PTP connection, such as Pentax K-series DSLRs, are no longer detected.",
+      "category": "chore",
+      "summaryHash": "a98f108b30ee6d25e3454ec5f47b2ed2639466e6"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2256,
