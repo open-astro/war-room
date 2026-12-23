@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T06:11:40.489Z",
+  "generatedAt": "2026-12-23T07:12:08.002Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2257,
+      "title": "Give every screen of the upright phone one clean look",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2257",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-23T07:06:37Z",
+      "additions": 7353,
+      "deletions": 1165,
+      "changedFiles": 75,
+      "labels": [],
+      "summary": "The app has a new, consistent design when a phone is held upright: a single bar at the bottom with a menu of every mode and page, matching pop-up panels, and the STOP button always in the same place. The Sky Map's framing controls no longer cover the camera box, Tonight's Best shows targets first instead of filters, and the app now asks for confirmation before moving the telescope mount from the Sky Map. It also fixes \"Add to queue\", which used to say settings were \"not loaded\" until the Plan panel had been opened once. Tablets, desktops and sideways phones keep their current layout, and the author notes it has not yet been tried under the stars or with a moving mount.",
+      "category": "feature",
+      "summaryHash": "e618f8f7a0bc283746316a10017824177d33c2e9"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3989,
+      "title": "Follow ASCOM for SensorDescription and IsPulseGuiding (#3922)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3989",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-23T06:37:25Z",
+      "additions": 526,
+      "deletions": 54,
+      "changedFiles": 40,
+      "labels": [],
+      "summary": "Weather devices and cameras now follow the ASCOM astronomy equipment standard more closely in two places. Astronomy apps can ask a weather device to describe its sensors without connecting first, although some weather sources still need to have connected once to learn which sensors they have. Cameras that cannot send guiding corrections to the mount now say the feature is not supported, instead of giving an answer that could be mistaken for \"the correction is finished\". Telescope drivers were not changed, and other items from the same issue remain open.",
+      "category": "fix",
+      "summaryHash": "005866ab8c9df0533ec1313c87f233b443e1a165"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3958,
