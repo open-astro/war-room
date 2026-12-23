@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T11:09:21.331Z",
+  "generatedAt": "2026-12-23T12:08:15.920Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3999,
+      "title": "Do not report a mount stopped when no stop was sent",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3999",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-23T12:04:55Z",
+      "additions": 374,
+      "deletions": 79,
+      "changedFiles": 22,
+      "labels": [],
+      "summary": "The software could tell users a telescope mount had stopped when the stop command had never actually reached it, because a very slowly moving mount looks like it is standing still. Now it only accepts that the mount has stopped once a stop command has really gone out. It tries up to three times and then reports an error if it still cannot confirm the stop. This matters because a telescope could otherwise keep turning while everyone believes it is parked or idle; the fix covers the mount brands that share this safety check, with extra changes for iOptron, OnStep and SynScan.",
+      "category": "fix",
+      "summaryHash": "e08895893a85cfe6478f0f72a2dd9cc995079ff6"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3998,
+      "title": "Wait for the port release in the lost-link mount tests",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3998",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-23T12:00:58Z",
+      "additions": 10,
+      "deletions": 3,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "This is an internal change to automated tests only; nothing changes for telescope users. Tests that simulate a pulled cable on iOptron, NexStar and SynScan mounts sometimes checked a split second too early, before the connection had fully closed, and one such false failure held up an unrelated change. The tests now wait for the connection to close before checking.",
+      "category": "tests",
+      "summaryHash": "e0a1031a9e5856d0ebc01ceb0a687af9ba152c95"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3985,
