@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T19:03:53.738Z",
+  "generatedAt": "2026-12-23T20:02:51.831Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4006,
+      "title": "Run ConformU's Alpaca protocol check for every fake device",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4006",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-23T19:31:41Z",
+      "additions": 467,
+      "deletions": 64,
+      "changedFiles": 20,
+      "labels": [],
+      "summary": "Every simulated telescope device in the project's automated checks now also goes through a second test, which confirms that the server follows the rules of Alpaca, the standard way astronomy software talks to equipment over a network. Nothing ran this test automatically before, and a single run by hand had turned up a fault nobody had noticed; now a change that breaks those rules will be flagged before it is merged. The team also corrected two simulated mounts that finished long moves in slightly the wrong place when sky tracking was off, and gave simulated covers more time to open and close. The drivers people use with real equipment are unchanged, and the results come from simulated devices only, not real hardware.",
+      "category": "ci",
+      "summaryHash": "d344dc04fd66720ff07c36cb6d2b478041e50bf5"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2260,
