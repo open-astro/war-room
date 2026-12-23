@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T08:11:13.169Z",
+  "generatedAt": "2026-12-23T09:10:38.928Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3993,
+      "title": "Fix two mount tests that fail at times in CI",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3993",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-23T08:28:49Z",
+      "additions": 97,
+      "deletions": 17,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "Two automated tests for telescope mounts (one for ZWO mounts, one for SynScan mounts) sometimes failed at random, which held up unrelated changes waiting to be merged. Both problems were in the tests themselves, not in the software that controls the mounts, and both are now corrected without loosening what the tests check. A new test also recreates the timing problem behind the ZWO failure on purpose. Nothing changes for users: the only edit to the mount software is a small hook used for testing.",
+      "category": "tests",
+      "summaryHash": "3fbb878fc4d2b0def163caaaa31494338e0de306"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 3990,
