@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T18:04:04.474Z",
+  "generatedAt": "2026-12-23T19:03:53.738Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,63 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2260,
+      "title": "build: Bump the pub group in /client/openastroara_client with 2 updates",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2260",
+      "author": "dependabot",
+      "base": "master",
+      "mergedAt": "2026-12-23T18:55:04Z",
+      "additions": 13,
+      "deletions": 12,
+      "changedFiles": 4,
+      "labels": [
+        "dependencies",
+        "dart"
+      ],
+      "summary": "Routine update of two third-party building blocks used by the client app: one that supplies its standard buttons, menus and other on-screen elements, and one that finds the right folders for storing files. None of the app's own code changed. The project's third-party license list was updated to match, with a note that the license terms are the same as before.",
+      "category": "chore",
+      "summaryHash": "f4e4b777db63623f88b318c570bc2cadb8436721"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2259,
+      "title": "build: Bump the nuget group with 1 update",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2259",
+      "author": "dependabot",
+      "base": "master",
+      "mergedAt": "2026-12-23T18:46:49Z",
+      "additions": 2,
+      "deletions": 2,
+      "changedFiles": 2,
+      "labels": [
+        "dependencies",
+        ".NET"
+      ],
+      "summary": "Routine update of one third-party component, Scalar, which provides browsable reference pages for the server's programming interface. Only the version number and the matching license list entry changed. The update came without release notes, so the PR does not say what is different in the new version.",
+      "category": "chore",
+      "summaryHash": "c897fdd0671f41ea1bc4de394ee06b9f9ff4859c"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2258,
+      "title": "ci: Bump the github-actions group with 2 updates",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2258",
+      "author": "dependabot",
+      "base": "master",
+      "mergedAt": "2026-12-23T18:16:38Z",
+      "additions": 2,
+      "deletions": 2,
+      "changedFiles": 1,
+      "labels": [
+        "dependencies",
+        "github_actions"
+      ],
+      "summary": "Updates the automated tool that scans the project's code for security problems. The new version fixes a security flaw in the scanner itself that could, in some circumstances, have exposed private access tokens given to it. This only affects behind-the-scenes checks, so nothing changes in the app for users.",
+      "category": "ci",
+      "summaryHash": "d58e23129dad701a3edf1b02b45b3b4df0febe8e"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4003,
