@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T15:48:53.257Z",
+  "generatedAt": "2026-12-23T17:04:53.870Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4004,
+      "title": "Follow a Rainbow Astro Dec jog through the pole",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4004",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-23T16:38:26Z",
+      "additions": 595,
+      "deletions": 33,
+      "changedFiles": 8,
+      "labels": [],
+      "summary": "On Rainbow Astro telescope mounts that don't report the angle of their north/south axis, manually moving the telescope across the celestial pole could leave the software with north and south reversed for later guiding and moves. The software now watches the reported position during such a move and for about 5 seconds after it stops, and corrects itself when it sees the pole being crossed. If the mount doesn't report its position after such a move, the next north/south command is refused rather than risk going the wrong way. This has only been tested against a simulated mount, not real hardware, and a related check on a real mount is still open.",
+      "category": "fix",
+      "summaryHash": "f627ddcc34233b704b877d26bf0c1a3ea1468eb8"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4005,
+      "title": "Require the exact name of a PUT form parameter",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4005",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-23T16:34:33Z",
+      "additions": 322,
+      "deletions": 32,
+      "changedFiles": 12,
+      "labels": [],
+      "summary": "Apps and scripts that send commands to telescope equipment through the server must now spell each setting's name exactly as the official Alpaca standard does, including upper and lower case. For example, \"Position\" works, but \"position\" is now rejected with an error that gives the correct name. This is a breaking change for any script that used the wrong case, but it brings the server in line with the standard and its official compliance checker. Requests that only read information, and the web interface, work as before.",
+      "category": "fix",
+      "summaryHash": "6d1e9461e98bc4848bb2dc4ce18242ac3428f2f3"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4000,
