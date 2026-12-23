@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T07:12:08.002Z",
+  "generatedAt": "2026-12-23T07:55:27.677Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3962,
+      "title": "Fix stale and late cover and flat panel states",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3962",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-23T07:24:22Z",
+      "additions": 811,
+      "deletions": 110,
+      "changedFiles": 23,
+      "labels": [],
+      "summary": "Telescope covers and flat-field light panels from Deep Sky Dad, WandererAstro, Gemini and PrimaLuceLab should now report what they are actually doing, instead of an old, wrong or delayed status. For example, moving a cover by hand or from other software after a finished move no longer shows up as an error, and checking a Gemini cover while it is moving gets an immediate answer rather than waiting for the move to end. PrimaLuceLab's GIOTTO panel now reports an error if it ignores a light command and its light doesn't match what was asked for. This matters because imaging software relies on these readings to decide whether it can take calibration images or start the night, so a wrong one can stop or spoil a session.",
+      "category": "fix",
+      "summaryHash": "a1e64c9b7afbb4014834a3a5aff6823cf5c80a9f"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2257,
