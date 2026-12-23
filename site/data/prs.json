@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T17:04:53.870Z",
+  "generatedAt": "2026-12-23T18:04:04.474Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4003,
+      "title": "Make load-sensitive tests wait for the thread they test",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4003",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-23T17:14:25Z",
+      "additions": 508,
+      "deletions": 338,
+      "changedFiles": 38,
+      "labels": [],
+      "summary": "This is an internal, test-only change: nothing in the software that runs at the telescope is different. Some automated checks for mounts, focusers and camera capture were failing at random when the test machine was busy, which could knock unrelated work out of the merge queue. The tests now wait until the simulated equipment has actually received its commands, or the background work has actually started, before checking results, so a failure should point to a real problem. The author notes that a few tests with very short time limits could still fail on an extremely overloaded machine.",
+      "category": "tests",
+      "summaryHash": "3ee8009fac9b20d46746c76578aa5761e1099a44"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4004,
