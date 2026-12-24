@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T14:49:49.275Z",
+  "generatedAt": "2026-12-24T15:49:36.656Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4036,
+      "title": "Fix six small stop and pier-side faults in four mount drivers",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4036",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-24T15:12:02Z",
+      "additions": 828,
+      "deletions": 193,
+      "changedFiles": 18,
+      "labels": [],
+      "summary": "Fixes several small faults in how four families of telescope mounts (Sky-Watcher, Rainbow Astro, OnStep and ZWO AM) stop, move and report which side of the mount the telescope is on. The most serious could move the mount the wrong way or cut off a movement someone had just started; now the most recent command decides what the mount does. The other mounts get smaller corrections: ZWO AM reports an error instead of guessing the telescope's side when its location is unknown, OnStep waits the usual settling time after flipping sides, and Rainbow Astro discards outdated position data if a position sync fails. The Sky-Watcher changes, which cover the most serious faults, were not visible in the trimmed diff, so that part relies on the description.",
+      "category": "fix",
+      "summaryHash": "853aa78d52a2ff3a3ffa37d46f1aba2571bcb6b8"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4040,
