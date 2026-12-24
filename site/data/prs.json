@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T03:57:26.671Z",
+  "generatedAt": "2026-12-24T04:56:39.313Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4026,
+      "title": "Wait for the stop check itself in the Bisque tests",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4026",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-24T04:13:44Z",
+      "additions": 116,
+      "deletions": 49,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "This is an internal, test-only change: nothing in how AlpacaBridge controls telescopes is different. Some automated tests for Bisque telescope mounts could fail at random because they moved their simulated clock forward before the check that the mount had really stopped was ready. The tests now wait for that specific check, so unrelated changes should no longer be blocked from merging by this false alarm, as happened with #4008. The testing guide was also updated, and a new test covers the improved waiting method.",
+      "category": "tests",
+      "summaryHash": "95b7f3565266956148fa0a343120db91277dea65"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4027,
