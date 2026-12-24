@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T10:52:32.081Z",
+  "generatedAt": "2026-12-24T13:50:29.341Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4037,
+      "title": "Follow CanPulseGuide and limit every jog in the Remote Alpaca driver",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4037",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-24T13:39:52Z",
+      "additions": 482,
+      "deletions": 77,
+      "changedFiles": 11,
+      "labels": [],
+      "summary": "When AlpacaBridge relays commands to a telescope or camera on another server, it now respects that device saying it cannot do pulse guiding (tiny corrective nudges used to stay on target). Guiding requests to such a device get a clear \"not supported\" answer, and the reported position of such a telescope now stays smooth when a custom tracking rate is set. It also closes a safety gap: if the other server refuses to stop a moving telescope axis after a reconnect, that axis now gets the normal 60-second limit instead of none. One breaking change to note: apps that ask whether such a telescope is currently guiding will now get an error instead of \"no\", and none of this has been tested on real hardware.",
+      "category": "fix",
+      "summaryHash": "0917628fec577838b0483440707a930cc191fbf8"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4035,
+      "title": "Keep a Bisque stop until it is verified, also after a Disconnect",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4035",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-24T13:14:29Z",
+      "additions": 1088,
+      "deletions": 94,
+      "changedFiles": 12,
+      "labels": [],
+      "summary": "For Paramount telescope mounts controlled through TheSkyX, AlpacaBridge now remembers a stop request until it confirms the mount has stopped or a new movement is accepted. Previously, disconnecting or sending a command that was refused could make it forget the stop, leaving the mount moving while possibly reporting that it was still. An unconfirmed stop is now sent again on the next connection, and the software keeps retrying instead of giving up after three attempts. Five other mount types have a similar problem when disconnecting; that is not fixed here and is tracked separately.",
+      "category": "fix",
+      "summaryHash": "8194d60eb728417011b511660d7fb066921bf0c4"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4030,
