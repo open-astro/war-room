@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T19:46:47.207Z",
+  "generatedAt": "2026-12-24T21:36:26.093Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2263,
+      "title": "Publish a ready-made server package with every release",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2263",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-24T21:15:56Z",
+      "additions": 1054,
+      "deletions": 190,
+      "changedFiles": 31,
+      "labels": [],
+      "summary": "Each new release of Ara Server, the program that runs on the telescope computer, will now come with a ready-made install package that has been tested on a clean system, so users no longer have to build it themselves. No release has been published yet, and the package is not yet available through the project's apt software repository. The change also closes a security gap: any device on the same network could previously install software on the telescope computer without logging in, and that feature is now off unless the owner turns it on. Testing the package also turned up two missing system components that it now installs automatically.",
+      "category": "feature",
+      "summaryHash": "5668aed0b7a1b73046e30a8807a6fdc0021f9000"
+    },
+    {
+      "repo": "open-astro/openastro-guider",
+      "number": 334,
+      "title": "Build and publish the .deb from a version tag",
+      "url": "https://github.com/open-astro/openastro-guider/pull/334",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-24T21:04:22Z",
+      "additions": 339,
+      "deletions": 10,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "Marking a new version of the guider now automatically builds the install package, tests it on a clean system and publishes it with release notes and a checksum. Until now this was done by hand on one machine that is currently offline, which is why users installing through the project's apt software repository still get version 2.2.0. The new process had not been run on GitHub itself when this was written, and the apt repository needs a change of its own before it can pick up these packages.",
+      "category": "ci",
+      "summaryHash": "629a941b13c48c05e471f5a0d97e3e45b433c32a"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4054,
