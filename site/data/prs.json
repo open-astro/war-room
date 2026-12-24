@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T13:50:29.341Z",
+  "generatedAt": "2026-12-24T14:49:49.275Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4040,
+      "title": "Make a SynScan park test wait for the refused slew to end",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4040",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-24T14:16:58Z",
+      "additions": 12,
+      "deletions": 0,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "This is a test-only change, so nothing is different for people using the software. An automated check for parking SynScan telescope mounts sometimes failed on slow machines because it tried to set the park position before a rejected move had completely finished. The check now waits for that move to end, which should stop this false alarm from blocking unrelated work from being merged.",
+      "category": "tests",
+      "summaryHash": "3cafb8b8282cccf33619abcfe3f5b41cbac6e9b4"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4038,
+      "title": "Make an iOptron pulse test wait for the verified stop",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4038",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-24T13:57:49Z",
+      "additions": 3,
+      "deletions": 1,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "This is a test-only change, so nothing is different for people using the software. An automated check for iOptron telescope mounts sometimes failed on slow machines because it sent a small guiding nudge before the mount was confirmed to have stopped, and the software correctly refused it. The check now waits for that confirmation instead of a fixed number of steps, which should stop this false alarm from holding up other work.",
+      "category": "tests",
+      "summaryHash": "b1d8140a7677cfc23c8caf80dcf30fa8da2b3a38"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4037,
