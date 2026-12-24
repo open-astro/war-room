@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T00:00:32.327Z",
+  "generatedAt": "2026-12-24T00:59:42.811Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,70 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4001,
+      "title": "Keep stopping a Bisque mount until a stop verifies",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4001",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-24T00:33:29Z",
+      "additions": 287,
+      "deletions": 12,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "When a Paramount telescope mount (controlled through TheSkyX) takes too long to move or park, the software now keeps telling it to stop until it has confirmed the mount is really standing still, or until a new movement takes over. Before, TheSkyX could report the move as finished while the mount was still moving, so the software gave up on stopping it and could show no error. While a stop is unconfirmed, the mount is still reported as moving. This was tested only against a simulated mount, not real hardware.",
+      "category": "fix",
+      "summaryHash": "980480205d707e2e79f2c9d197fe4fa6cbe54e80"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4010,
+      "title": "Fail a Sky-Watcher Park that stops short of the park position",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4010",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-24T00:30:20Z",
+      "additions": 137,
+      "deletions": 6,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "Sky-Watcher mounts now report \"parked\" only after the software has checked that the mount actually reached its park position. Previously, a mount that stalled or was stopped partway still showed as parked, which matters because an observatory might close its roof based on that answer. It now shows an error instead, and parking can simply be tried again. The same check was added to the automatic home search on mounts with home sensors, where stopping short used to throw off every later position; none of this has been tested on real hardware yet.",
+      "category": "fix",
+      "summaryHash": "2222f618a7e423874a71bcbe7168ee9099ef250d"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4002,
+      "title": "Serve only a site the iOptron mount took at Connect",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4002",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-24T00:30:20Z",
+      "additions": 114,
+      "deletions": 20,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "If an iOptron mount fails to accept the configured observing location when it connects, the software now asks the mount which location it actually has and uses that. Before, it could go on using the configured location for up to a minute, so safety limits and some pointing calculations were based on a place the mount did not have. If the mount's location cannot be read either, the affected value is treated as unknown until it can be read. Mounts that accept their location normally see no change, and this has not been tested on real hardware.",
+      "category": "fix",
+      "summaryHash": "e57bb85d13b5dbdc56c43e26f9aba0a0033652a1"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4008,
+      "title": "Turn iOptron tracking off again after an Alt/Az slew",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4008",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-24T00:03:09Z",
+      "additions": 796,
+      "deletions": 17,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "iOptron mounts now stay put after being sent to a fixed spot in the sky (a set height and compass direction). Previously the mount began following the stars on its own when it arrived, so it drifted off the target and the next move of this kind was refused. The software now turns that star-following off again, including when the move is cancelled or runs out of time. If the user switches star-following on or off during a move, their last choice is kept, and this now applies to ordinary moves to a star or other sky object too.",
+      "category": "fix",
+      "summaryHash": "e8a5d185d4ebef904e4527cc7ac401363102101e"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4007,
