@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T00:59:42.811Z",
+  "generatedAt": "2026-12-24T03:57:26.671Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4027,
+      "title": "Keep the Rainbow Astro settle time through a PulseGuide",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4027",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-24T03:56:34Z",
+      "additions": 112,
+      "deletions": 38,
+      "changedFiles": 14,
+      "labels": [],
+      "summary": "After a Rainbow Astro telescope mount finishes moving to a target, it now always waits out its full settling period, so a camera does not start before the mount is still. Previously, a small guiding nudge sent during that wait would cut it short; now the nudge is refused with an error until the wait is over. This makes the \"still moving\" status mean the same thing on every supported mount, though some other brands still accept the nudge while they keep waiting. The change has not been tried on real hardware.",
+      "category": "fix",
+      "summaryHash": "66f9d62795ca23fd1bb8610fe949ae8a01ab68cf"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4011,
+      "title": "Refresh rig ConformU reports on 7.0.0-beta.5",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4011",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-24T02:58:33Z",
+      "additions": 1175,
+      "deletions": 1169,
+      "changedFiles": 6,
+      "labels": [],
+      "summary": "This updates the published hardware test reports for two ZWO cameras, a ZWO focuser and the Sky-Watcher EQM-35 Pro mount, with no change to the software itself. All four devices passed the standard compatibility checks with no errors on the current 7.0 beta, replacing results from older versions. An earlier attempt on the mount stopped with an error after its motor board restarted; that problem is logged separately and is not fixed here.",
+      "category": "docs",
+      "summaryHash": "2171bab3475cb5ac025ce10f1004e6303fe3ce11"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4001,
