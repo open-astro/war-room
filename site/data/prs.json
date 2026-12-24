@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T04:56:39.313Z",
+  "generatedAt": "2026-12-24T05:56:03.331Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4028,
+      "title": "Stop a Remote Alpaca jog at removal and repeat a lost HaltCover",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4028",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-24T05:51:27Z",
+      "additions": 671,
+      "deletions": 88,
+      "changedFiles": 12,
+      "labels": [],
+      "summary": "When AlpacaBridge controls a telescope mount through another server, it now tells the mount to stop if the device is removed or the service shuts down while the mount is being moved manually; before, the mount could keep moving with nobody in control. Stop requests that get no answer, including those for a telescope's dust cover, are now sent up to three times, and if stopping the mount at the 60-second limit fails, the software remembers and tries again at the next opportunity. Starting a new movement, such as parking, also stops the manual one first. The trade-offs are that removal or shutdown can take up to 10 seconds longer if the other server is not responding, and the change has not been tested on real hardware.",
+      "category": "fix",
+      "summaryHash": "9ef694a7d32c527bc0a2159bf7e7cbf250ee2006"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4026,
