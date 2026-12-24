@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T18:47:12.211Z",
+  "generatedAt": "2026-12-24T19:46:47.207Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4054,
+      "title": "Let a Disconnect overtake the Connect of a lost device everywhere",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4054",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-24T19:42:20Z",
+      "additions": 839,
+      "deletions": 138,
+      "changedFiles": 54,
+      "labels": [],
+      "summary": "If a telescope device drops its connection and someone presses Connect and then quickly Disconnect, the device now shuts down cleanly instead of keeping leftovers from the lost session, such as an old error reason or a camera that was never fully released. The fix lives in the connection code shared by all devices, so it replaces separate repairs in several brands' drivers. It also makes ToupTek and Altair cameras report their cooler state correctly after a refused cooler command, and shortens an over-long description on the PrimaLuceLab rotator. It was not tested on real hardware, and the author noted some Player One and QHY test problems that were not investigated and were left for the automated checks to confirm.",
+      "category": "fix",
+      "summaryHash": "7f866a72878c077021015d6ac40201329fb3a8c0"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4053,
+      "title": "Make the fake mounts wait for commands that have no reply",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4053",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-24T19:28:07Z",
+      "additions": 774,
+      "deletions": 78,
+      "changedFiles": 17,
+      "labels": [],
+      "summary": "This is an internal change to the tests only; nothing changes for users. The simulated telescope mounts used in testing now wait until they have received every command before a test checks the result, which stops tests from failing at random on busy machines. A failed test run should now be more likely to point to a real problem. The wait covers only simulated devices that use a network connection, not those that imitate a serial cable.",
+      "category": "tests",
+      "summaryHash": "363ed9d946de9d12d9ba6dd2f20303e7275122d2"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4047,
