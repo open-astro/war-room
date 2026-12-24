@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T05:56:03.331Z",
+  "generatedAt": "2026-12-24T08:53:55.179Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4025,
+      "title": "Sky-Watcher direct: find a short board restart and stop RA after a failed start (#4009)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4025",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-24T08:22:20Z",
+      "additions": 206,
+      "deletions": 14,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "Fixes a problem where a Sky-Watcher telescope mount could keep turning while the software reported it was not tracking, after a power cut of just a few seconds. The software now notices that the mount's motor board has restarted and asks the user to reconnect, rather than carrying on with wrong positions. It also stops the mount if a start command fails, and turning tracking off now stops a mount that is still turning when it shouldn't be. The fix passed tests against a simulated mount but has not been tried on real hardware, and the author says a new compatibility test on the mount is needed before this version is promoted out of beta.",
+      "category": "fix",
+      "summaryHash": "f3dd800f1df9969ef2398ee95acea3c6ac98a1a0"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4028,
