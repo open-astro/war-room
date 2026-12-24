@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T21:36:26.093Z",
+  "generatedAt": "2026-12-24T23:43:16.888Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4055,
+      "title": "Make the ZWO lost-link tests stop when the link is lost",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4055",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-24T23:14:04Z",
+      "additions": 29,
+      "deletions": 28,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "This change only affects tests; the software that controls ZWO telescope mounts is untouched. Some automated checks that simulate losing the connection to the mount were failing at random, because they could end up waiting on a background task that had already shut itself down. The 14 places with this problem now stop waiting as soon as the software notices the lost connection. This should keep good changes from being held up by false failures.",
+      "category": "tests",
+      "summaryHash": "f3de1acc96d13c926d94c4ed7307f8604c540b30"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2263,
