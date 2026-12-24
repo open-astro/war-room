@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T20:02:51.831Z",
+  "generatedAt": "2026-12-24T00:00:32.327Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4007,
+      "title": "Wait for the driver before counting in three flaky test cases",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4007",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-23T23:25:50Z",
+      "additions": 13,
+      "deletions": 7,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "This is an internal, tests-only change; nothing in the product itself is different. Several automated tests were failing at random because they checked results too early or relied on a connection the server could legitimately drop. They now wait for the right moment, so a failed run should point to a real problem rather than bad luck. The title says three tests, but a closely related fourth one was adjusted as well.",
+      "category": "tests",
+      "summaryHash": "eef30aff2055530a9655f52670aca2a9003d0069"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 3995,
+      "title": "Fix the collected small defects in the telescope drivers (#3921)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/3995",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-23T23:12:02Z",
+      "additions": 5308,
+      "deletions": 1414,
+      "changedFiles": 93,
+      "labels": [],
+      "summary": "This fixes a collection of 29 reported small defects in the software that controls telescope mounts, covering Sky-Watcher, ZWO, iOptron, Celestron, SynScan, OnStep, Bisque and Rainbow Astro. On several mounts, a stop command that fails to get through is now sent again, and movements keep their safety time limits, which lowers the risk of a mount continuing to move when it should have stopped. Mounts also refuse to save a parking position while they are still moving, and apps get more accurate error messages. Some of these changes alter how the software responds to connected apps, so the release notes list the breaking changes and what to do after upgrading.",
+      "category": "fix",
+      "summaryHash": "d05751da27f388eb919426be8e6e89006661fc1c"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4006,
