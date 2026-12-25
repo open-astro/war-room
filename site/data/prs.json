@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T16:30:35.595Z",
+  "generatedAt": "2026-12-25T19:28:42.928Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-guider",
+      "number": 336,
+      "title": "Publish the guider's package only on apt",
+      "url": "https://github.com/open-astro/openastro-guider/pull/336",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-25T19:09:21Z",
+      "additions": 117,
+      "deletions": 168,
+      "changedFiles": 6,
+      "labels": [],
+      "summary": "New versions of the guider will now be published in only one place, the project's own apt package site, and no longer as a download on GitHub. Each release is still built, tested and installed on a clean system first, but that trial copy is thrown away and the apt site builds its own from the same tagged version. The matching change on the apt side has to be merged before the next release, or nothing will come out. The updated guide also makes clear that fixes for older versions are not published once a newer one is out; the new release process has not yet been run on GitHub itself.",
+      "category": "ci",
+      "summaryHash": "d6f0e4dcd51b7fff4cd00a1e44bc06e7eaf10cf9"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2270,
+      "title": "Keep the focus chart drawing when its dots change under the pointer",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2270",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-25T18:53:07Z",
+      "additions": 123,
+      "deletions": 0,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "The focus chart no longer loses its dots when you rest the mouse or a finger on it while a new autofocus run starts or the dots change. The label also no longer shows values for a dot that is gone. Two small side effects: dots now jump straight to their new positions instead of sliding, and a finger held on the screen loses its label when the dots change, until the next touch. New automated tests cover this, but it has not been tried on real hardware.",
+      "category": "fix",
+      "summaryHash": "29f4e5c48493ca606ec511725e3aefe781430db6"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2267,
