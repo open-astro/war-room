@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T13:32:46.435Z",
+  "generatedAt": "2026-12-25T15:31:33.249Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2266,
+      "title": "Keep the same server id across restarts and updates",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2266",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-25T15:20:36Z",
+      "additions": 548,
+      "deletions": 17,
+      "changedFiles": 17,
+      "labels": [],
+      "summary": "The telescope computer now keeps the same identity after a restart or software update, so the app can reconnect to the last-used rig by itself. Previously it got a new identity at every start, which could leave people on iPhones, iPads and some networks having to tap their rig again. If the software is copied to a different telescope computer, the copy gets its own identity so the app doesn't confuse the two. Some users may still need to tap once after updating, and neither the updated app nor a copied card on a second computer has been tested on real hardware yet.",
+      "category": "fix",
+      "summaryHash": "4e9a19398848c5f749ffd6f7fb585209f0378dbb"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4079,
