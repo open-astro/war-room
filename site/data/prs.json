@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T06:38:08.155Z",
+  "generatedAt": "2026-12-25T07:37:25.810Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,54 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4078,
+      "title": "Let the last Sky-Watcher Tracking write decide across a wait",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4078",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-25T07:20:56Z",
+      "additions": 1598,
+      "deletions": 109,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "For telescopes on Sky-Watcher mounts, the most recent request to turn star tracking on or off now always wins, even if it arrives while the mount is still finishing an earlier command. Previously a \"tracking off\" request could get lost and leave the mount moving, or the software could report tracking as on when the motor had actually stopped. Turning tracking off while the mount is parking or finding its home position no longer makes that move fail, and a stop or speed adjustment that failed can now be sent again. The main driver code was too large to be included in the diff we saw, so this summary relies largely on the description, the release notes and the updated documentation.",
+      "category": "fix",
+      "summaryHash": "9c69af45e97b39fca412b2f0858171738840345f"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4075,
+      "title": "Sky-Watcher: stop an RA burst that a failed Tracking=false leaves behind a Dec jog (#4070)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4075",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-25T07:12:48Z",
+      "additions": 51,
+      "deletions": 0,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "Fixes a rare case on Sky-Watcher mounts where one of the telescope's two motors could keep running slowly after a \"tracking off\" request failed. It happened only at certain very slow tracking speeds while the other motor was also being moved, and the unwanted motion lasted until that other move ended. The software now remembers the unfinished motion and sends another stop. The fix was tested on a simulated mount, not on real hardware.",
+      "category": "fix",
+      "summaryHash": "ee6fb82a74046db68a7d30e69a80e8f6bc100735"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4076,
+      "title": "Make the ZWO mount tests wait for the driver and the simulated mount",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4076",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-25T07:11:50Z",
+      "additions": 715,
+      "deletions": 511,
+      "changedFiles": 20,
+      "labels": [],
+      "summary": "This is an internal change to the automated tests, with no effect on users. Some tests for ZWO telescope mounts failed at random when the test computer was busy, which could block good changes from being merged. The tests now wait for the work to actually finish, allow more time for replies, and in some cases retry, so a failure should more reliably point to a real problem. A few simulated OnStep and iOptron devices used in testing got the same kind of cleanup.",
+      "category": "tests",
+      "summaryHash": "421f183afb44fb8517346efdb0cfe51ece514b03"
+    },
     {
       "repo": "open-astro/openastro-guider",
       "number": 335,
