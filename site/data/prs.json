@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T10:36:03.164Z",
+  "generatedAt": "2026-12-25T13:32:46.435Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4079,
+      "title": "Report no failure for a ZWO FindHome that the client stopped",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4079",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-25T12:54:40Z",
+      "additions": 404,
+      "deletions": 50,
+      "changedFiles": 16,
+      "labels": [],
+      "summary": "When someone deliberately stops a ZWO telescope mount while it is returning to its home position, the software no longer reports that as a failure. If the stop doesn't go through, or a request to point somewhere else is refused, it keeps watching the homing move and can still report a real problem. Network searches for ZWO, Sky-Watcher and iOptron mounts are also more reliable, because a brief system interruption no longer makes the search give up early and miss a mount that would have answered. The changes were tested with simulated mounts only, not on real hardware.",
+      "category": "fix",
+      "summaryHash": "a4265f24e0ac4ecc4c6a534fa60238c7465de7ca"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4080,
