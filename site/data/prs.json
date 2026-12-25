@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T21:38:42.672Z",
+  "generatedAt": "2026-12-25T22:26:11.192Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/araos-zwo-asiair-plus-rk3568",
+      "number": 17,
+      "title": "Bring the mainline Linux 6.18 kernel to master",
+      "url": "https://github.com/open-astro/araos-zwo-asiair-plus-rk3568/pull/17",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-25T21:48:15Z",
+      "additions": 14811,
+      "deletions": 1581,
+      "changedFiles": 36,
+      "labels": [],
+      "summary": "AraOS for the ASIAIR Plus now runs on a modern, standard Linux kernel (6.18) instead of the one ZWO shipped, while leaving the device's original startup software and storage layout in place. The update also covers USB, WiFi, Bluetooth and status light support, makes the system disk grow to its full size on first boot, and lets the device be found by name on the network. Although the description says the new USB-based installer is a separate change, it is included here too, along with the removal of the old jailbreak method. That new install route has not yet been tried from start to finish on a real ASIAIR Plus.",
+      "category": "feature",
+      "summaryHash": "4b5af53009f9163f10b0c78b0f04631f5f2a7808"
+    },
+    {
+      "repo": "open-astro/araos-zwo-asiair-plus-rk3568",
+      "number": 18,
+      "title": "Install over Maskrom + UMS boot-mode; remove the jailbreak",
+      "url": "https://github.com/open-astro/araos-zwo-asiair-plus-rk3568/pull/18",
+      "author": "joeytroy",
+      "base": "mainline-6.18",
+      "mergedAt": "2026-12-25T21:47:48Z",
+      "additions": 1117,
+      "deletions": 1461,
+      "changedFiles": 17,
+      "labels": [],
+      "summary": "Installing AraOS, backing up the device and restoring the original ZWO firmware now all happen over a USB cable, with no network connection, password or jailbreak needed. The trade-off is that users must open the case and briefly short two points on the storage chip to start the process, which the old method did not require. The scripts are written to handle both the 256 GB and 32 GB models, and the old jailbreak tool has been removed. The storage layout checks passed in simulation, but the full process has not yet been tested on a real ASIAIR Plus.",
+      "category": "feature",
+      "summaryHash": "c2bd49e76d9a08d444ec400505a7500726732582"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4084,
