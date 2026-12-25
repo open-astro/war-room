@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T00:42:22.174Z",
+  "generatedAt": "2026-12-25T01:41:56.918Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,54 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4060,
+      "title": "Stop RA when Tracking=false meets a Sky-Watcher rate burst (7.0, #4034)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4060",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-25T01:14:04Z",
+      "additions": 148,
+      "deletions": 23,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "Turning tracking off on a directly connected Sky-Watcher mount now reliably stops the mount in the 7.0 stable release. Previously, if the mount was set to a very slow drive speed that runs the motor in short bursts, a burst starting or ending at the wrong moment could make the request fail and leave the mount tracking. The same fix was already on the main development version and was brought to 7.0 as a deliberate exception. It was checked with automated tests but not on a real mount.",
+      "category": "fix",
+      "summaryHash": "e6e84471f9576cd35a673bc4a0f5f6fb54fb58a3"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4059,
+      "title": "Bring decision records 0009 and 0028 and the Park rule in line with the code",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4059",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-25T00:58:19Z",
+      "additions": 15,
+      "deletions": 10,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "This is a documentation-only update that brings the project's written design rules back in line with how the software already behaves. Most importantly, the rules now say clearly that a stop command is still sent when the connection to a device is having trouble, so nobody removes that safety behaviour by following outdated text. Two proposed design decisions, on Bluetooth support and on automatically detecting serial devices, are now marked as accepted.",
+      "category": "docs",
+      "summaryHash": "2d04cacea98ca85622a0a2428bb42f0a4f9659d8"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4056,
+      "title": "Stop a MoveAxis before a Park or slew on SynScan and NexStar",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4056",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-25T00:52:22Z",
+      "additions": 1567,
+      "deletions": 225,
+      "changedFiles": 18,
+      "labels": [],
+      "summary": "On SynScan and Celestron NexStar mounts, telling the telescope to park or move to a target while it is still being moved manually now stops the manual movement first. Before this, disconnecting at the wrong moment could leave the telescope moving with nothing left to stop it. If the stop command cannot be sent, the new movement is not started and the failure is reported. The NexStar driver also keeps better track of which parts of the mount may still be moving, and new shared tests check this situation across all mounts that have this kind of test.",
+      "category": "fix",
+      "summaryHash": "25f41cebb454a188fb7ff1f6516edf7e27aedb69"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4062,
