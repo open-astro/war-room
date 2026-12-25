@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T03:40:19.484Z",
+  "generatedAt": "2026-12-25T04:39:19.839Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,70 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4072,
+      "title": "SynScan tests: wait for the new MoveAxis cap body before the clock moves (7.0)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4072",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-25T04:34:56Z",
+      "additions": 6,
+      "deletions": 0,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "This is an internal, tests-only change on the 7.0 release branch. Two tests for SynScan telescope mounts could fail at random on a busy test machine because they moved a simulated clock forward too early. They now wait for the right moment first, matching a correction already made on the main branch. Nothing changes in how the software controls a mount.",
+      "category": "tests",
+      "summaryHash": "d2ae16c009a2f568f3b739b123bf2d7319c2befc"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4071,
+      "title": "ci(review): stop printing the full review session to the public log",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4071",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-25T04:27:33Z",
+      "additions": 2,
+      "deletions": 5,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "The automated bot that reviews code changes no longer prints its entire working session to a publicly visible log. That setting was switched on temporarily in October to track down a sign-in error, which has since gone away, but it had been left on. If a review fails in future, the log will show less detail unless the setting is turned back on. The product itself is not affected.",
+      "category": "ci",
+      "summaryHash": "4ead15a80b2c5457183f8fcd3d35463a9439ac09"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2264,
+      "title": "Use the phone's layouts for Simple Mode on tablets and computers",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2264",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-25T03:49:49Z",
+      "additions": 7223,
+      "deletions": 9334,
+      "changedFiles": 152,
+      "labels": [],
+      "summary": "Simple Mode now looks and works the same on phones, tablets and computers, so people no longer have to relearn it on each device. Tablets use the phone's upright or sideways layout depending on how they are held, computers always use the sideways one, and larger screens give everything more room. The old separate tablet and computer layout is gone, and several smaller problems were fixed along the way, such as rows that did not fit at large text sizes. The author started the app on a real tablet and a Mac, but has not tried it during a night of observing or with moving equipment.",
+      "category": "feature",
+      "summaryHash": "7169c59d24bd6ddb5bfd5f1edb655df0b1fbfeef"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4066,
+      "title": "Restore iOptron Tracking after a stop during a slew",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4066",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-25T03:45:38Z",
+      "additions": 649,
+      "deletions": 79,
+      "changedFiles": 8,
+      "labels": [],
+      "summary": "Fixes a problem with iOptron telescope mounts where stopping the telescope partway through a move could leave it no longer following the sky, after which the mount refused the next move to a sky target. The software now remembers whether the mount should be following the sky once the current move ends, and restores that when the move is stopped. It respects a choice the user made during the move, and leaves sky-following off after moves where it is meant to be off. It also fixes a related case where moving the mount by hand control during a small guiding correction could switch sky-following off.",
+      "category": "fix",
+      "summaryHash": "c14faab32a914af196234b3743170e0d496e0fbe"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4067,
