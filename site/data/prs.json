@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T01:41:56.918Z",
+  "generatedAt": "2026-12-25T03:40:19.484Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4067,
+      "title": "Keep a site value that a client writes during a device edit",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4067",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-25T03:19:40Z",
+      "additions": 734,
+      "deletions": 141,
+      "changedFiles": 15,
+      "labels": [],
+      "summary": "If an astronomy app sends a telescope's location (latitude, longitude or elevation) while someone is editing that telescope in the web page, the new location is no longer lost. Previously the edit could overwrite it, leaving the wrong site after a restart; now whichever value was written last is saved, and the app does not have to wait for the edit to finish. The change also stops a late update meant for a removed or replaced telescope from being saved to a different device, and keeps camera serial numbers or names learned during an edit unless the edit picks a different camera. One remaining gap: if the location arrives at the very end of an edit, it is saved correctly, but the running telescope connection uses the location from the edit form until the next restart.",
+      "category": "fix",
+      "summaryHash": "f26a73587a79802968ac19c07e65e40ce42b7511"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4063,
+      "title": "ci(codeql): drop findings in vendored files before the upload",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4063",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-25T02:45:06Z",
+      "additions": 33,
+      "deletions": 1,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "This is an internal change to the project's automated security scanning, with no effect on the product itself. The scanner was raising 13 high-severity alerts about third-party code that the project keeps unmodified, and those results are now filtered out before they are published, so the team sees only findings it can act on. The trade-off is that a genuine problem in that bundled third-party code would no longer appear on the scanning page, which matches the project's existing policy.",
+      "category": "ci",
+      "summaryHash": "f90afc0e63d52413f5432a7c6347ef361eeb63d8"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4060,
