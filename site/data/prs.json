@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T09:02:07.197Z",
+  "generatedAt": "2026-12-25T10:36:03.164Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4080,
+      "title": "Keep Slewing true while a Bisque Park or FindHome still runs",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4080",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-25T10:26:50Z",
+      "additions": 1076,
+      "deletions": 117,
+      "changedFiles": 8,
+      "labels": [],
+      "summary": "For telescope mounts controlled through Software Bisque's TheSkyX, AlpacaBridge now keeps reporting that the mount is moving until a park or a find-home move has really finished. Before, changing tracking, unparking, or sending a command that TheSkyX refused could make it look as if the mount had stopped, so an imaging app might start an exposure or another move too early. Commands left waiting while the connection drops and comes back are now refused instead of being sent late, though stop commands still go through. If a find-home move ends within a few seconds of a tracking or unpark command, the software now reports an error rather than assuming the mount reached home.",
+      "category": "fix",
+      "summaryHash": "393e7a97b4e6c7711ed036f799164618507e7a15"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4077,
