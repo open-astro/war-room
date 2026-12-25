@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T15:31:33.249Z",
+  "generatedAt": "2026-12-25T16:30:35.595Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2267,
+      "title": "Keep the rig's name when Avahi restarts",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2267",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-25T15:43:15Z",
+      "additions": 84,
+      "deletions": 2,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "The telescope computer now keeps its normal network name (openastro.local) instead of sometimes being renamed to something like openastro-2.local after a restart or a network address change, which stopped people from opening it by name. The cause was our own software answering network questions that belong to the operating system, which made it look like a second machine was using the same address. The app still finds the telescope computer the same way as before. Any computer that already has the wrong name needs one restart after the update to get its proper name back.",
+      "category": "fix",
+      "summaryHash": "bb69ae0873f37f7ae03a14664bbb0b7a3deb0f3a"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2265,
+      "title": "Stop the false guide camera alerts after AlpacaBridge restarts",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2265",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-25T15:43:15Z",
+      "additions": 349,
+      "deletions": 33,
+      "changedFiles": 13,
+      "labels": [],
+      "summary": "Restarting AlpacaBridge, the software that connects the guide camera (the small camera that helps keep the telescope on target), no longer sets off a string of false critical alerts when the camera comes back by itself within seconds. If no imaging run is active, the system now waits 40 seconds before warning anyone, so a camera that stays gone is still reported. It also notices much sooner that the camera is working again: about 5 seconds in a test on real equipment, down from about a minute. The case where the camera stays gone was checked only with automated tests, not on real equipment.",
+      "category": "fix",
+      "summaryHash": "1bb69a0fb29f1574f3f13115fcddbc76d120fc73"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2266,
