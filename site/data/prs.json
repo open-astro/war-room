@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T21:27:06.056Z",
+  "generatedAt": "2026-12-25T21:38:42.672Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4084,
+      "title": "Install the missing Ara parts from AlpacaBridge",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4084",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-25T21:38:21Z",
+      "additions": 2694,
+      "deletions": 50,
+      "changedFiles": 36,
+      "labels": [],
+      "summary": "AlpacaBridge can now install the other two pieces the Ara app needs, Ara Server and Ara Guider, on the small computer at the telescope, so the app can set up a new board without anyone opening a terminal. It checks and downloads everything before changing anything, and it won't start if the telescope is in use, disk space is low, or another update is running. When something goes wrong, it reports a specific reason, such as no internet or a wrong clock, and failed downloads in the existing software update now do the same. It only adds missing parts and does not update ones already installed, and there is no button for it in AlpacaBridge's own web page.",
+      "category": "feature",
+      "summaryHash": "0d95f485cea8c5b8284822885a3b648b2cbd0d50"
+    },
     {
       "repo": "open-astro/araos-skywatcher-synlink-rk3566",
       "number": 6,
