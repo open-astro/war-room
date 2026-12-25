@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T20:27:40.652Z",
+  "generatedAt": "2026-12-25T21:27:06.056Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,70 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/araos-skywatcher-synlink-rk3566",
+      "number": 6,
+      "title": "Write the beta source only once its key is there",
+      "url": "https://github.com/open-astro/araos-skywatcher-synlink-rk3566/pull/6",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-25T21:11:51Z",
+      "additions": 15,
+      "deletions": 14,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "Fixes a flaw in how the SynLink system image is built: if downloading a security key failed partway through, the finished image could have been left unable to check for software updates. The build now sets up the beta download source only after the key has arrived. It also moves the bundled AlpacaBridge (the telescope control server) to 7.0.0 Beta 5, because Beta 4 is no longer available to download. No image was built while the flaw was present, so no devices are affected; the fix was checked with a simulated build, not on real hardware.",
+      "category": "fix",
+      "summaryHash": "48c702c1d1136feac3eb89c4821beba8b5b84257"
+    },
+    {
+      "repo": "open-astro/araos-zwo-asiair-plus-rk3568",
+      "number": 16,
+      "title": "Grow the system disk to its full 7 GB on first boot",
+      "url": "https://github.com/open-astro/araos-zwo-asiair-plus-rk3568/pull/16",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-25T21:04:26Z",
+      "additions": 25,
+      "deletions": 4,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "ASIAIR Plus owners will be able to use their full 7 GB system disk instead of only 4 GB. New images will expand to fill the space on first boot, and the instructions now include a single command that does the same on already installed units without reinstalling. This worked in a virtual machine but has not yet been tried on a real ASIAIR.",
+      "category": "fix",
+      "summaryHash": "295a006d7ac3cdfd226368c851f2bb3098a0af1e"
+    },
+    {
+      "repo": "open-astro/araos-skywatcher-synlink-rk3566",
+      "number": 5,
+      "title": "Follow stable packages by default; betas only for AlpacaBridge",
+      "url": "https://github.com/open-astro/araos-skywatcher-synlink-rk3566/pull/5",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-25T21:04:22Z",
+      "additions": 86,
+      "deletions": 6,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "Fixes a mismatch on SynLink devices where the update page said \"Stable\" while the system was actually following beta versions, and choosing Stable did nothing. New images will get beta versions only for AlpacaBridge, which the board currently needs, while other programs such as Ara Server stay on finished releases. Owners of the 2026-12-21 image can correct theirs by following new steps in the instructions, without reinstalling. It was tested in a virtual machine but not yet on a real SynLink.",
+      "category": "fix",
+      "summaryHash": "9f9e87e4aa61c431023dceee3fc2d9d2acf10eba"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4083,
+      "title": "Refuse a software update while the rig is working",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4083",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-25T20:40:27Z",
+      "additions": 656,
+      "deletions": 29,
+      "changedFiles": 15,
+      "labels": [],
+      "summary": "AlpacaBridge now refuses to install a software update while a connected camera is taking an exposure or a connected telescope mount is moving, guiding or tracking. Previously there was only a written warning, so an update could restart the server and ruin a running exposure or drop the connection to the mount. The update page now names the busy device and says what to do, and the server checks again right before installing in case something has started in the meantime. It also refuses if it cannot tell what a connected camera or mount is doing; it has not yet been tried on a real telescope setup.",
+      "category": "feature",
+      "summaryHash": "2d34de88f19af29ca214ab31268dc6fac9d13ef0"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2273,
