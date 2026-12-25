@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T04:39:19.839Z",
+  "generatedAt": "2026-12-25T06:38:08.155Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-guider",
+      "number": 335,
+      "title": "Release 3.1.0",
+      "url": "https://github.com/open-astro/openastro-guider/pull/335",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-25T06:31:31Z",
+      "additions": 79,
+      "deletions": 1,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "This prepares version 3.1.0 of the guider, the first update to be published since 2.2.0, by setting the version number and adding release notes; it changes no program code, and merging it does not publish anything yet. The notes warn users that the guider's own web page and polar alignment tools are gone, with Ara now doing both jobs, and that they should check their guide settings once after updating because 2.2.0 can lose recent changes. They also describe the improvements since 2.2.0, such as fewer interruptions at night and better recovery when a camera or mount drops out. The update was tested with a simulated camera and mount, but this exact version has not been run on real equipment.",
+      "category": "chore",
+      "summaryHash": "023b3843b78bca3e6f66ead325a7050caeb80962"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4072,
