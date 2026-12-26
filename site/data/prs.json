@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T06:21:02.369Z",
+  "generatedAt": "2026-12-26T07:20:32.783Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4106,
+      "title": "Stop a SynScan or NexStar MoveAxis before a Park or Disconnect (7.0)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4106",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-26T06:36:52Z",
+      "additions": 1315,
+      "deletions": 119,
+      "changedFiles": 15,
+      "labels": [],
+      "summary": "Telescope mounts using the SynScan and Celestron NexStar drivers no longer keep moving on their own after the controlling app disconnects. If someone is manually moving the mount and then disconnects, the software now tells it to stop first, and on SynScan mounts a stop that gets no answer is sent again at the next connection. When a park or a move to a new target interrupts a manual move, the manual move is now stopped before the new one begins, and its safety time limit stays active until then. This brings the fix to the 7.0 stable release for these two mount types, with other brands to follow in a separate change.",
+      "category": "fix",
+      "summaryHash": "f5eb457550cdbeef9aa0aea95a2bdc3cc9db4a4c"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4105,
