@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T21:09:45.063Z",
+  "generatedAt": "2026-12-26T22:09:02.282Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,54 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2315,
+      "title": "Give the safety monitor its own narrow role in the Sequencer, and drop two unused mediators",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2315",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-26T21:56:30Z",
+      "additions": 455,
+      "deletions": 1145,
+      "changedFiles": 41,
+      "labels": [],
+      "summary": "This is an internal cleanup of how the part of the app that runs an observing plan checks the safety monitor, the device that says whether conditions are safe for the gear. It now gets one clear answer (not connected, unsafe or safe) instead of having to combine two separate ones, so it cannot read \"safe\" when no monitor is connected. Unused weather station and flat panel code was also removed. Users should see no change in behavior; it was tested with a simulated monitor, not on real hardware.",
+      "category": "refactor",
+      "summaryHash": "b50ee3861e4d69900ca8721a8db52733c7c56f4c"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2314,
+      "title": "Declare the three frame events once, and teach the generator lists and nested records",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2314",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-26T21:52:19Z",
+      "additions": 763,
+      "deletions": 94,
+      "changedFiles": 28,
+      "labels": [],
+      "summary": "This is an internal change to how the telescope computer tells the app about image events: a photo was saved, its stars were analyzed, or a stored preview was cleared. The contents of these three messages are now defined in one place that both sides share, so a mismatch is caught by tests instead of slipping through unnoticed. The messages themselves stay the same and users will see no difference. Most of the app's other event messages still need the same treatment.",
+      "category": "refactor",
+      "summaryHash": "01eed7deb9a73f33973e86d1f2ed3ba660864551"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2313,
+      "title": "Say why the rig refuses a filter change, a camera or the cancel of a focus routine",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2313",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-26T21:25:12Z",
+      "additions": 662,
+      "deletions": 92,
+      "changedFiles": 31,
+      "labels": [],
+      "summary": "When the system refuses to change a filter, connect a camera or cancel a focus routine, the app now explains why in plain words, in English or Brazilian Portuguese. Examples include the guiding system already using that camera, or no autofocus running to cancel. Previously, Portuguese-speaking users saw the system's raw English message in these cases. Only the messages change, not how the equipment behaves, and some buttons and labels in the standard view are still English only.",
+      "category": "feature",
+      "summaryHash": "e2363429ac9cd026b026adef2d47ef4f0de8740e"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2305,
