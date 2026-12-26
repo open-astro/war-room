@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T07:20:32.783Z",
+  "generatedAt": "2026-12-26T08:19:49.963Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,58 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4107,
+      "title": "fix(mounts): refuse Sync while GOTO or landing check is pending",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4107",
+      "author": "iceyy-y",
+      "base": "main",
+      "mergedAt": "2026-12-26T07:58:11Z",
+      "additions": 122,
+      "deletions": 0,
+      "changedFiles": 7,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Telescopes using the OnStep, Celestron NexStar and Bisque drivers no longer report a failed move when an app corrects the mount's position (a \"sync\") just after it arrives at a target. The drivers now refuse a sync until the move and its final position check are finished, because an early one could make a good move look like a miss. Apps that already wait for the telescope to report it has stopped moving will see no difference. This has not been tested on real hardware.",
+      "category": "fix",
+      "summaryHash": "2d7e4bd0fa7b2b4bbb14a7e7489022827897133c"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4104,
+      "title": "Update the installed Ara parts from the app, with a way back",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4104",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-26T07:27:32Z",
+      "additions": 3315,
+      "deletions": 360,
+      "changedFiles": 31,
+      "labels": [],
+      "summary": "The Ara app can now trigger an update of all the installed Ara parts (AlpacaBridge, Ara Server and Ara Guider) in one go, where before someone had to update Ara Server and Ara Guider by typing commands. The update first checks that the telescope is not in use and saves the settings. If a new version does not work or the power is cut partway, it is designed to put the old versions and settings back. The description says it had not yet been tried on a real board, and AlpacaBridge's own web page is unchanged.",
+      "category": "feature",
+      "summaryHash": "bb8fe4e3032d121f77a1a8d046b1bb70d02583d7"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4108,
+      "title": "Fix OnStep switch home: Slewing during the search, fail at a limit switch, report the sensor search",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4108",
+      "author": "kern2011",
+      "base": "main",
+      "mergedAt": "2026-12-26T07:26:07Z",
+      "additions": 361,
+      "deletions": 42,
+      "changedFiles": 6,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "OnStep telescopes that find their home position using physical switches now correctly show as moving while they search, instead of appearing to have stopped after about a second. On the newer OnStepX controllers, if a safety limit switch stops the search, the failure is reported right away rather than after a long wait (about 25 minutes on the test controller), or being mistaken for a successful return home. Apps can also now tell that a mount uses home switches, but only once such a search has been seen since connecting.",
+      "category": "fix",
+      "summaryHash": "ed21ffb1492ee5b89df8b35d2418e666faa8f875"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4106,
