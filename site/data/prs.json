@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T14:15:01.686Z",
+  "generatedAt": "2026-12-26T16:13:20.384Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2302,
+      "title": "Say the wizard's equipment and guiding pages in Brazilian Portuguese",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2302",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-26T16:12:20Z",
+      "additions": 3722,
+      "deletions": 353,
+      "changedFiles": 31,
+      "labels": [],
+      "summary": "The equipment and guiding steps of the setup wizard are now available in Brazilian Portuguese, so new users in Brazil no longer drop into English partway through setup. Numbers the app displays on these pages use a decimal comma, though numbers people type still need a point. It also fixes notes and error messages being cut off when large text is used, and replaces a raw network error with a plain explanation when the device list can't be read. The translations were written by an AI model and the author asks for a Brazilian Portuguese speaker to read them; two small parts of the wizard are still in English.",
+      "category": "feature",
+      "summaryHash": "7a6e68ba313273fde964f3fd00bb6cd0ec605229"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4116,
+      "title": "Fix P1 and P2 bugs on the stable branch first",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4116",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-26T16:08:10Z",
+      "additions": 46,
+      "deletions": 38,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "This changes the team's written rules for where bug fixes go while a release is in beta; the software itself is unchanged. Bugs in the two highest priority levels are now fixed directly in the upcoming release, even if they are old, and then carried over to the main development version. Previously, older bugs were fixed in the main version first, so any fix the beta needed had to be written, tested and reviewed twice. The expected trade-off is that the beta will receive more fixes than before, and any device driver changed in it needs a compliance check before the final release.",
+      "category": "docs",
+      "summaryHash": "ab25a948779a496eef8fbc1bfb86a5124b9e908a"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4111,
