@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T12:16:34.842Z",
+  "generatedAt": "2026-12-26T13:16:05.632Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,54 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2298,
+      "title": "Say frame, target and time left on the plan's line, and what an Emergency Stop is doing",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2298",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-26T13:11:37Z",
+      "additions": 2027,
+      "deletions": 159,
+      "changedFiles": 33,
+      "labels": [],
+      "summary": "While a plan runs, the app now shows which picture is being taken, of what target, and how long is left (for example, \"Frame 4 of 30 · M 31 · 42 s left\"), with a countdown that moves every second instead of freezing and jumping. Pressing Emergency Stop now shows that the stop is on its way, and if it fails, the message has a \"Send again\" button so a person can retry with one press. The app also waits up to 5 minutes for the telescope computer to answer instead of 3, so it no longer reports a failure while a stop is still in progress. What the Emergency Stop actually stops has not changed.",
+      "category": "feature",
+      "summaryHash": "0be533f752c680b7495061c0a74880111eafbb97"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2294,
+      "title": "Show a restart that waits, with Cancel, and let it wait for all work on the rig",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2294",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-26T13:00:46Z",
+      "additions": 1181,
+      "deletions": 131,
+      "changedFiles": 28,
+      "labels": [],
+      "summary": "When someone chooses \"Restart when idle\" for the telescope computer's software, the app now shows that the restart is waiting and offers a Cancel button, so a forgotten restart is less likely to come as a surprise during the night. The restart also now waits for all work on the equipment, including single exposures, guiding, telescope moves and software installs; before, it could interrupt these and lose a picture. If new work begins just as the restart is about to happen, it goes back to waiting and can be cancelled again. A telescope that is only tracking the sky does not hold up the restart.",
+      "category": "feature",
+      "summaryHash": "54f4c3d35dc7d0b035631f6a00481a43eb68afef"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2299,
+      "title": "Say \"paused\" and \"skipped\" only when it is true",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2299",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-26T12:30:35Z",
+      "additions": 733,
+      "deletions": 105,
+      "changedFiles": 19,
+      "labels": [],
+      "summary": "The system now says a run is \"paused\" only once it is ready to be resumed, so pressing Resume right away no longer risks skipping the step that points the telescope back at its target. It also no longer claims a target was skipped when nothing was running, and the message shown during a pause is no longer an outdated one from the previous step. Two smaller fixes stop device readings from staying briefly out of date after a command, and stop a filter calibration from waiting endlessly for someone to change a filter by hand. An unreliable guiding test was repaired as well.",
+      "category": "fix",
+      "summaryHash": "a45de8951c88aa1bb63e2992a552d5acfaca642c"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2297,
