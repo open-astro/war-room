@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T16:13:20.384Z",
+  "generatedAt": "2026-12-26T17:12:48.072Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,72 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2304,
+      "title": "Give Night done one main button, and make the guide camera's Delete red",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2304",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-26T16:39:28Z",
+      "additions": 534,
+      "deletions": 65,
+      "changedFiles": 10,
+      "labels": [],
+      "summary": "When a night's plan finishes in the Simple view, the app now highlights one clear next step: \"Take flats\" (calibration images that must be shot before the telescope is packed away) if they are missing, otherwise \"New plan\". The buttons now normally stay in view at the bottom of the panel, and \"Take flats\" can no longer pop up under your finger where \"New plan\" was. It also fixes a bug where one finished calibration run made every later night say its calibration was done, even with flats missing. The button that confirms deleting the guide camera's stored calibration files is now red instead of blue, in both the Simple and Standard views.",
+      "category": "fix",
+      "summaryHash": "72734ec33ed5a1db1d6e2380341f0f47fdbacbad"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2303,
+      "title": "Show the dome, filter wheel and rotator as they are when a plan's command ends",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2303",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-26T16:26:01Z",
+      "additions": 694,
+      "deletions": 67,
+      "changedFiles": 14,
+      "labels": [],
+      "summary": "Observing plans no longer fail because the software was looking at an out-of-date reading of the equipment. Previously a plan could stop with an error saying the dome shutter was closed when it had actually opened, and images could be labelled with the wrong filter; the dome, filter wheel and rotator now show their true state as soon as a plan's command finishes. It also fixes domes turning to north, which could wait for minutes and then fail even though they had arrived, and a focuser status that could linger after a refused move. This was tested with simulated devices only, not real hardware.",
+      "category": "fix",
+      "summaryHash": "bb4be692b47b0025cedf7e15c70713ddc03922ae"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4112,
+      "title": "Fix OnStep limit switch open: refuse PulseGuide, name the switch in slew refusals and GOTO stops",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4112",
+      "author": "kern2011",
+      "base": "main",
+      "mergedAt": "2026-12-26T16:19:55Z",
+      "additions": 246,
+      "deletions": 7,
+      "changedFiles": 5,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Telescope mounts running OnStepX now give a clear explanation when a limit switch (a safety sensor that stops the mount moving too far) gets in the way. Small guiding corrections are refused with an error naming the switch, where before they were accepted but did nothing. Refused moves also mention the switch, and a move that is cut short now reports the limit or fault that was seen, even if it cleared before the mount came to rest. Mounts on the older OnStep 4.x software behave as before.",
+      "category": "fix",
+      "summaryHash": "b2e47ddca5511378ec750f29ca4d8d6a8219213c"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4117,
+      "title": "Bisque: keep a stop the driver owes across a Disconnect (7.0, #4012)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4117",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-26T16:15:12Z",
+      "additions": 411,
+      "deletions": 45,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "Fixes a problem where a Bisque telescope mount could keep moving after it was supposed to stop, because disconnecting made the software forget the stop. The stop is now remembered and is sent and checked first at the next connection, though it is lost if the service itself restarts. In addition, if a new move is refused while the mount is already moving, the original move now carries on correctly instead of possibly reporting a false error on arrival. This is a smaller version, for the 7.0 release, of a fix already in the main version, and it has not been tested on real hardware.",
+      "category": "fix",
+      "summaryHash": "ba8005ae9817d6916035243b09822a45b9db1559"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2302,
