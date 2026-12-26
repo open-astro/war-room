@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T18:11:55.299Z",
+  "generatedAt": "2026-12-26T19:11:18.333Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,54 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4118,
+      "title": "fix(telescopes): keep a stop that no check verified for the next Connect on 7.0 (#4029)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4118",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-26T19:09:23Z",
+      "additions": 998,
+      "deletions": 93,
+      "changedFiles": 24,
+      "labels": [],
+      "summary": "On the 7.0 stable version, telescope mounts from five product lines (Celestron NexStar, SynScan, iOptron, OnStep and ZWO AM) could keep moving after a stop command if the controlling app disconnected before the stop was confirmed. The software now remembers any unconfirmed stop, sends it first at the next connection and checks that it worked. Stopping a mount that is already at rest is not carried over, so it won't interrupt a move someone else has started since. The description lists a few rarer cases that are still not covered, and two unreliable automated tests were also fixed.",
+      "category": "fix",
+      "summaryHash": "347b367d32da3c3d4103eb89601a2967620ba298"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2308,
+      "title": "Fail the Set Switch Value step when its switch or port is not there",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2308",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-26T18:58:30Z",
+      "additions": 1003,
+      "deletions": 1256,
+      "changedFiles": 38,
+      "labels": [],
+      "summary": "In an observing plan, the step that sets a switch or power box output (for example, power for a dew heater) could be marked as finished even when the switch was missing and nothing had happened. In some cases it could even change the wrong output. The step now either sets exactly the output it names or fails with a reason, and the plan editor's switch and output lists follow the same rule. The author notes this was tested with simulated switches only, not real hardware.",
+      "category": "fix",
+      "summaryHash": "9b81b92f7a97a92d7bc225b1cba757cf7d31e281"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2307,
+      "title": "Say Standard's focus pages in Brazilian Portuguese",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2307",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-26T18:25:36Z",
+      "additions": 3442,
+      "deletions": 414,
+      "changedFiles": 25,
+      "labels": [],
+      "summary": "The focus pages in the app's Standard view are now translated into Brazilian Portuguese, where users previously saw a mix of Portuguese and English. Focus numbers also use a decimal comma in Portuguese, in both the Standard and Simple views. The update fixes several layout problems too, such as cut-off or overlapping labels on narrow screens and with large text, some of which also affected English. The translations were written by an AI model, and the author says a Brazilian Portuguese speaker must review them.",
+      "category": "feature",
+      "summaryHash": "97af4043b4734801231447b4db012ab7d000bc8e"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2306,
