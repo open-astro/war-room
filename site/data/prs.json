@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T01:24:25.438Z",
+  "generatedAt": "2026-12-26T01:49:17.091Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,40 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2279,
+      "title": "Make 0.9 the first release line",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2279",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-26T01:32:06Z",
+      "additions": 169,
+      "deletions": 59,
+      "changedFiles": 18,
+      "labels": [],
+      "summary": "The project's first public release will now be version 0.9 (starting with a beta) instead of 1.0, and the release tools, app and guides have been updated to agree on that. Version 1.0 is being held back until the update system works, and it will only happen when a maintainer deliberately chooses it. The app will no longer label a 0.9 release as an early \"alpha\", and the help for the low disk space warning now correctly says the limit can be changed and where to do it. This does not publish a release; it only clears the way for one.",
+      "category": "chore",
+      "summaryHash": "fcf08f400932f688d8f6e6ff02a2d8667c9c6e2b"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4089,
+      "title": "fix(remotealpaca): retry focuser/rotator Halt and dome AbortSlew on no reply",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4089",
+      "author": "iceyy-y",
+      "base": "main",
+      "mergedAt": "2026-12-26T01:31:38Z",
+      "additions": 159,
+      "deletions": 25,
+      "changedFiles": 9,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "When AlpacaBridge controls a focuser, rotator or observatory dome through another server, a \"stop\" command is now sent up to three times if no usable reply comes back. Previously it was sent only once, so a single lost network message could leave the equipment moving. If all three tries fail, the user still gets an error, after up to about 6 seconds instead of 5. The change passed automated tests for these remote devices but has not been tried on real hardware.",
+      "category": "fix",
+      "summaryHash": "5605637a32bfe0f001b376216f5480e91bbdd059"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2281,
