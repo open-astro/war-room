@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T13:16:05.632Z",
+  "generatedAt": "2026-12-26T14:15:01.686Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4111,
+      "title": "Send an unverified stop again at the next Connect on seven mounts",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4111",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-26T13:31:33Z",
+      "additions": 2262,
+      "deletions": 271,
+      "changedFiles": 54,
+      "labels": [],
+      "summary": "Telescope mounts should no longer keep moving after being told to stop just because the controlling app disconnected before the stop was confirmed. The software now remembers any unconfirmed stop, sends it first the next time someone connects, and reports the mount as still moving until it is actually at rest. The reminder is dropped once the stop is confirmed or the mount accepts a new move, so later movements are not interrupted by mistake. This covers seven mount types: Celestron NexStar, SynScan, iOptron, OnStep, Rainbow Astro, ZWO AM and, for manual axis moves only, Bisque.",
+      "category": "fix",
+      "summaryHash": "8d5309a87d70904122ce575abd0777fa10ffaa6f"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2298,
