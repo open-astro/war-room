@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T09:18:46.342Z",
+  "generatedAt": "2026-12-26T11:17:15.963Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,54 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2290,
+      "title": "Say in the app's own words why the rig refused",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2290",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-26T11:08:59Z",
+      "additions": 1580,
+      "deletions": 343,
+      "changedFiles": 46,
+      "labels": [],
+      "summary": "When the telescope setup refuses a command, the app now explains why in its own words, in English or Brazilian Portuguese, on many more screens than before. People get specific reasons, such as a full disk rather than a missing one, or which other routine is already running, instead of raw error text or a generic \"check the connection\" message. It also fixes a bug where a refused filter focus calibration could look like it was still running and block autofocus until the telescope computer's software was restarted. Some other commands still use the older style of message, so the wider effort stays open.",
+      "category": "feature",
+      "summaryHash": "27acee64a7e8870f4850ead25be504a63a109fcc"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2301,
+      "title": "Start the polar align test clock at the time of the test's sky",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2301",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-26T11:08:59Z",
+      "additions": 22,
+      "deletions": 12,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "This is a tests-only change; nothing in the app itself is different. Some polar alignment tests used a clock set to a fixed date while their simulated sky followed the real time, so one of them failed for more than half of each day. The clock now starts at the current time, so the result no longer depends on the hour and unrelated work is no longer blocked from merging, as happened to #2290.",
+      "category": "tests",
+      "summaryHash": "1d1378efdd49d3f9b9aac9c0520bcc709530a8f2"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4110,
+      "title": "Merge stable/7.0 into main",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4110",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-26T10:23:31Z",
+      "additions": 2528,
+      "deletions": 744,
+      "changedFiles": 41,
+      "labels": [],
+      "summary": "This brings fixes made in the 7.0 beta into the main version of AlpacaBridge, the software that connects telescope equipment. The software now notices when an idle QHY or Player One camera is unplugged and when a Sky-Watcher mount's motor board briefly restarts, and it closes a gap where a Sky-Watcher mount could keep moving after a failed request to stop tracking. For Bisque mounts, a refused command no longer makes the software lose track of a movement still in progress; that part was rewritten to fit the main version, and the author asks for a careful read. Eight other beta changes were already covered on main, so main keeps its own versions of those.",
+      "category": "fix",
+      "summaryHash": "a17733769b45025e39095c5d11f833c9bfb8925d"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4109,
