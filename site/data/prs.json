@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T11:17:15.963Z",
+  "generatedAt": "2026-12-26T12:16:34.842Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,54 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2297,
+      "title": "Say the Stop Mount window, the morning message and the bedtime check in Brazilian Portuguese",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2297",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-26T12:12:43Z",
+      "additions": 1987,
+      "deletions": 164,
+      "changedFiles": 22,
+      "labels": [],
+      "summary": "People using the app in Brazilian Portuguese now see several important messages in their own language instead of English: the warning and window shown when the telescope mount is stopped, the position check that follows, the morning message about how the night went, and the \"Before you sleep\" check. Numbers in the position check also use the Brazilian decimal comma. Messages that come from the telescope computer itself, such as check results and the reason a run stopped, still appear as that computer words them. The English wording is unchanged, and the author notes that a native speaker has not yet reviewed the translations.",
+      "category": "feature",
+      "summaryHash": "eced05633ab6f98a3415228b32cec074becca581"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2296,
+      "title": "Update the SBC from Settings, and say which side is older",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2296",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-26T11:52:32Z",
+      "additions": 5703,
+      "deletions": 559,
+      "changedFiles": 59,
+      "labels": [],
+      "summary": "Settings now has a \"Software & updates\" page that shows which versions are installed and offers a single button to update the telescope computer, with no terminal needed. Updates won't start while the telescope is in use, settings are saved first, and the old versions are restored where possible if something goes wrong. Devices also stop raising false \"lost connection\" warnings during an update, and the app now says whether it or the telescope computer is the older one. The button can't update Ara itself until a newer version of the companion AlpacaBridge software is released; until then it can at most update AlpacaBridge.",
+      "category": "feature",
+      "summaryHash": "8766af3db75dd52ce845889bdd98c873f94ea75e"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2282,
+      "title": "Show the sky on Linux again: give it a Wayland subsurface of its own",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2282",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-26T11:52:32Z",
+      "additions": 147,
+      "deletions": 55,
+      "changedFiles": 9,
+      "labels": [],
+      "summary": "The sky map is visible again on Linux. It had gone blank after an update to Flutter, the toolkit the app is built with, because the rest of the app was being drawn on top of it; the sky now has its own layer above. The fix was checked by hand on one Ubuntu computer with Intel graphics, but not on the KDE desktop or with NVIDIA graphics, which the author says should be tried before a release. The Linux build instructions also now list two required packages that were missing.",
+      "category": "fix",
+      "summaryHash": "8ca61af28cc3c58db1da69d2410fe59712ec0ee5"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2290,
