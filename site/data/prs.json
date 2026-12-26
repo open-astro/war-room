@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T05:22:22.422Z",
+  "generatedAt": "2026-12-26T06:21:02.369Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,40 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4105,
+      "title": "fix(gemini): raise NotConnected when link ends during calibrator read",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4105",
+      "author": "iceyy-y",
+      "base": "main",
+      "mergedAt": "2026-12-26T06:08:53Z",
+      "additions": 118,
+      "deletions": 4,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "If a Gemini Rev2 or Pro flat panel (the light used for taking calibration images) loses its connection while an app is checking on its light, the app is now told the panel is not connected. Before, the app could be told the light command had finished, and might then take a calibration image with the light in an unknown state. New automated tests cover this case, but the fix has not been tried on real hardware.",
+      "category": "fix",
+      "summaryHash": "0e4a792f268e80e66c133f50cc4562e288c3655c"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2292,
+      "title": "Keep STOP on the screen in Simple, and say what the shutter does",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2292",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-26T05:37:37Z",
+      "additions": 1771,
+      "deletions": 221,
+      "changedFiles": 30,
+      "labels": [],
+      "summary": "In the app's Simple look, the STOP button now stays in the same place on screen even when the picture fills it, so an emergency stop no longer needs an extra tap first on a phone or tablet held upright. Before the first picture, the on-screen hint now says what the shutter button will do in the current mode, such as start guiding or start the plan, instead of always saying it takes a frame. The update also fixes \"Start anyway\" doing nothing when starting a plan on a phone held upright, a fault found by a new automated test that walks through a whole night's setup.",
+      "category": "fix",
+      "summaryHash": "9e3015300c2b102518df97442d5c7ae4693a64bf"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4099,
