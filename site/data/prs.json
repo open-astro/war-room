@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T17:12:48.072Z",
+  "generatedAt": "2026-12-26T18:11:55.299Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2306,
+      "title": "Say when the dome or the flat panel did not move",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2306",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-26T17:30:33Z",
+      "additions": 2134,
+      "deletions": 592,
+      "changedFiles": 24,
+      "labels": [],
+      "summary": "The app now tells you when the observatory dome or the flat panel's cover did not move after you asked it to, even if you have already closed that window. Before, it stayed silent, and a closed dome or cover in front of the telescope could cost a whole night. The dome's Stop button now also works from the moment a move is requested, and false \"couldn't move\" warnings for the rotator on slow connections are fixed. One quirk: sending the dome to a position it is already in shows the same \"Couldn't move the dome\" message.",
+      "category": "fix",
+      "summaryHash": "91d7a5eb5d3096bb85ae82a3e60430337c69b638"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2304,
