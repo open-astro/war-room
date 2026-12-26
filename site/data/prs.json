@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T03:23:01.368Z",
+  "generatedAt": "2026-12-26T04:21:57.131Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2283,
+      "title": "Add Guide Stats: a guiding session's numbers and graphs, in both looks",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2283",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-26T03:59:11Z",
+      "additions": 5197,
+      "deletions": 112,
+      "changedFiles": 43,
+      "labels": [],
+      "summary": "The app has a new Guide Stats page that shows how accurately the telescope tracked the sky during a session, with key numbers, graphs and a plain sentence on what stands out. Users can look at the current session, earlier sessions or earlier nights, or zoom in on part of one, so they can work out why stars came out egg-shaped without copying log files to another computer. It works in both the Simple and Standard looks and on phones, and refreshes every 30 seconds while guiding is running; the software on the telescope's computer must be updated too. It also fixes an older fault where a session could borrow the wrong image scale from the one before it, and the author notes the page has not yet been tried on real telescope hardware.",
+      "category": "feature",
+      "summaryHash": "d882a89ae3646e4bf1d6173fd3c2b261b575a13a"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2287,
