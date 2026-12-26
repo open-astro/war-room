@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T19:11:18.333Z",
+  "generatedAt": "2026-12-26T20:11:17.822Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2309,
+      "title": "Remove equipment code from NINA that nothing uses",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2309",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-26T19:44:54Z",
+      "additions": 5,
+      "deletions": 3167,
+      "changedFiles": 48,
+      "labels": [],
+      "summary": "This is an internal cleanup that removes about 3,100 lines of leftover code inherited from NINA, the Windows desktop astronomy program that Ara's telescope-side software was built from. The deleted parts, such as links to desktop planetarium programs and old device definitions, were not used by anything in Ara, so nothing should change for users. It also drops five third-party packages, leaving less code to build, read and review. This is the first part of a larger cleanup, and it was checked with the automated tests but not on real telescope hardware.",
+      "category": "chore",
+      "summaryHash": "cc4dfa6c179d92b8719e499790850e49d486e907"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4118,
