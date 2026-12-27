@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T05:06:05.207Z",
+  "generatedAt": "2026-12-27T06:05:38.627Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,54 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2333,
+      "title": "Start the Linux app in a clean Ubuntu container on each client pull request (#1202)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2333",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-27T06:01:19Z",
+      "additions": 949,
+      "deletions": 19,
+      "changedFiles": 14,
+      "labels": [],
+      "summary": "Every pull request that touches the app now triggers an automatic check that starts the Linux version on a clean Ubuntu 24.04 system and confirms it stays running and actually draws the sky. Until now the Linux app was built but never started, so a missing component, a crash at launch or a blank sky could go unnoticed. This is internal testing only: the special start mode it uses is left out of the app people download, and a separate check confirms that. Fedora and Arch Linux are not covered yet.",
+      "category": "ci",
+      "summaryHash": "b9bbc6ddde92584439ac55df27c920f33b99a535"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2323,
+      "title": "Keep the colours of Simple's buttons, icons and tiles when the device turns, and make stop and delete red",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2323",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-27T05:33:57Z",
+      "additions": 2597,
+      "deletions": 822,
+      "changedFiles": 52,
+      "labels": [],
+      "summary": "In the app's Simple look, buttons, icons, tiles and sliders now keep the same colours whether the device is held upright or sideways. Each panel has one blue main button for the next step, and the other buttons are grey with a thin outline so they are easier to see; before, the main button was green upright and blue sideways. Several buttons that confirm a removal or reset, or stop the equipment, are now red, and a few of those changes also apply to the Standard look.",
+      "category": "feature",
+      "summaryHash": "cd114fbaf295403446c991c00b7efaa12c31715b"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2332,
+      "title": "Close the dome in bad weather, once the mount is parked (#1901)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2332",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-27T05:17:23Z",
+      "additions": 3386,
+      "deletions": 74,
+      "changedFiles": 43,
+      "labels": [],
+      "summary": "When the weather turns unsafe, the \"Pause + park + close dome\" action now really closes the dome; before, it only paused the plan and parked the telescope, so rain could fall on the equipment. The dome closes only once the telescope mount confirms it is parked, and a critical alert tells the person if the dome could not be closed. The app never opens the dome itself: when it is safe again, someone must open it before the plan can continue. A weather sensor that stops responding after reporting unsafe conditions no longer counts as safe, and ending the night normally still does not close the dome.",
+      "category": "fix",
+      "summaryHash": "ab31f273d55520fc286cf4bb5c5be2255f4a71e6"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4137,
