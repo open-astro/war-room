@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T10:29:02.222Z",
+  "generatedAt": "2026-12-27T11:28:22.886Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2339,
+      "title": "Start the Linux app on Fedora and Arch in CI too, and prove the sky's fallbacks (#1202)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2339",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-27T10:47:46Z",
+      "additions": 324,
+      "deletions": 53,
+      "changedFiles": 11,
+      "labels": [],
+      "summary": "The project's automatic checks now start the Linux app on clean Fedora and Arch systems as well as Ubuntu, so a missing package, a crash or a blank sky on any of the three shows up as a failed check on the pull request. The checks also confirm that the app picks the right backup way of drawing the sky when a computer has no usable graphics card, and that it respects a user's own setting. Drawing with a real graphics card is still not tested automatically, because the test machines don't have one. The app itself does not change.",
+      "category": "ci",
+      "summaryHash": "85d23626128e12c1bac51f86bca6cd28eb974e8f"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2338,
