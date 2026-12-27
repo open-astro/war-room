@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T22:09:02.282Z",
+  "generatedAt": "2026-12-27T00:10:15.494Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,70 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2319,
+      "title": "Correct five races in the server that a busy machine showed, and steady the tests that failed by chance",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2319",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-26T23:55:55Z",
+      "additions": 965,
+      "deletions": 430,
+      "changedFiles": 64,
+      "labels": [],
+      "summary": "Fixes five timing problems in the telescope server that could show up when the computer was busy. Stopping the Polar Aligner could hang, a newly added star database could go unnoticed, a run could stay paused under a clear sky after the guide star was lost, and the server could crash while shutting down. It also steadies dozens of automated tests that were failing by chance, so a failed test is more likely to point to a real problem.",
+      "category": "fix",
+      "summaryHash": "167731566e4dc41ddb8afd070651e50a992bc065"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2317,
+      "title": "Correct eight older server faults: warm-up, dome, guider restart, Guiding step, lost devices and plan steps",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2317",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-26T23:31:19Z",
+      "additions": 565,
+      "deletions": 172,
+      "changedFiles": 32,
+      "labels": [],
+      "summary": "Corrects eight smaller faults where the app gave wrong information or acted at the wrong time. Among them: domes without a shutter no longer show an error, the camera warm-up no longer ends too early, a failed guider restart is reported right away instead of after almost four minutes, and imported NINA plans show the right number of steps. Guiding also can't be started while the Checklist's Guiding step is running, and the app explains why. A ninth item, a time limit for certain automatic actions after a cancel, was left out because the right limit isn't clear yet.",
+      "category": "fix",
+      "summaryHash": "992b039b4a29608a554cb609451db7fda431f5ff"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4121,
+      "title": "test: fix three telescope tests that fail on a busy CI machine",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4121",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-26T23:21:16Z",
+      "additions": 31,
+      "deletions": 17,
+      "changedFiles": 6,
+      "labels": [],
+      "summary": "Mostly internal: steadies three automated tests for Celestron and Sky-Watcher telescope mounts, two of which had been failing at random on busy test machines and could hold up other work. There is one small change to the product itself: disconnecting a Celestron mount now cancels a movement in progress slightly earlier. This was not tested on real hardware.",
+      "category": "tests",
+      "summaryHash": "774f6c4f08475f115789f202de1e0b5b7c9548b2"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2316,
+      "title": "Finish the Brazilian Portuguese clean-up: Checklist, device cards, import, zero and one word per device",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2316",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-26T23:11:33Z",
+      "additions": 4350,
+      "deletions": 593,
+      "changedFiles": 58,
+      "labels": [],
+      "summary": "Brazilian Portuguese users will now see much more of the app in their language, including the Checklist, device cards, the Switch page and profile import. Each device now has one consistent name, counts of zero read correctly, and more figures use a decimal comma. Devices set to Portuguese from Portugal now show everything in English instead of a mix, unless Brazilian Portuguese is also in their language list. It also corrects two misleading messages in both languages and stops buttons running off the edge on small phones; some other pages are still only in English.",
+      "category": "fix",
+      "summaryHash": "b7e320af3994f2489e958cb75c871463c4855942"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2315,
