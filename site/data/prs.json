@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T11:28:22.886Z",
+  "generatedAt": "2026-12-27T12:27:38.297Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2340,
+      "title": "Pack the Linux app for Ubuntu, Fedora and Arch, and try each package in CI (#1203)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2340",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-27T11:56:04Z",
+      "additions": 756,
+      "deletions": 131,
+      "changedFiles": 20,
+      "labels": [],
+      "summary": "The Linux version of the observatory control app can now be built as proper installable packages for Ubuntu, Fedora and Arch, plus a plain archive, instead of only a loose folder. Installing a package also brings in everything the app needs, including the sound support without which the safety alarm would be silent, and adds a menu entry and a launch command. Every proposed change to the app now triggers an automatic check that installs each package on a clean system and starts the app from it, though that check would not notice if one particular sound component went missing. Nothing is published for download yet, so for now people still have to build the packages themselves.",
+      "category": "feature",
+      "summaryHash": "843fbb92444c9ffc1a7c84636c96b6d6ccc19e26"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2339,
