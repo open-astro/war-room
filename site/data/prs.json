@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T21:03:32.966Z",
+  "generatedAt": "2026-12-27T22:21:08.410Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2351,
+      "title": "Keep the Linux app open when an alarm has no sound, and close it without a crash of the sky (#1204)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2351",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-27T22:09:34Z",
+      "additions": 1496,
+      "deletions": 122,
+      "changedFiles": 41,
+      "labels": [],
+      "summary": "On Linux computers missing certain sound components, the first alarm used to close the whole app; now the alarm stays on screen and explains why it is silent and what to install. The same explanation appears in the notification settings before any alarm rings, and other devices now also say when an alarm sound fails to play. The app also shuts down its sky display more forcefully on exit, which should stop the crash reports seen with NVIDIA graphics cards, though this still needs confirming on a real card. The rest is better automated checks, more patient download retries when building the server package, and corrected documentation.",
+      "category": "fix",
+      "summaryHash": "4f6cf9f266b288b57b57a21fd067e5f6ec16f450"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2349,
+      "title": "Keep the guide camera and its darks right when a dark build ends early (#2321)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2349",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-27T21:35:52Z",
+      "additions": 1199,
+      "deletions": 148,
+      "changedFiles": 49,
+      "labels": [],
+      "summary": "If building the guide camera's dark frames (reference images used to clean up its pictures) stops early or fails, the app now keeps trying to restore the camera's original settings and darks, instead of leaving it on the wrong setting. If the guiding software does not support the chosen exposure time, the app now picks the closest one it does support, updates the profile and tells the user, where before the choice was silently lost. A new build can also replace one left running from earlier, or clearly explain why it cannot on older versions of the guiding software. Several messages are clearer, and exposure times now display correctly with older guiding software.",
+      "category": "fix",
+      "summaryHash": "b24b0b14d69740f6fbe18ba2a13b05f6f3bdf30a"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2348,
