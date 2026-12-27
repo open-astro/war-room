@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T15:26:18.696Z",
+  "generatedAt": "2026-12-27T16:25:43.105Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,70 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2336,
+      "title": "Judge each Polar Align turn by its photo before the motor starts again, and notice a stalled way Home (#2067)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2336",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-27T16:03:33Z",
+      "additions": 2009,
+      "deletions": 59,
+      "changedFiles": 40,
+      "labels": [],
+      "summary": "Polar Align, which helps point the telescope mount's axis at the celestial pole, now checks a photo after each motor turn before moving again. If the mount turned the wrong way, by the wrong amount, or around the wrong axis, the run stops after that one turn and tells the user what happened. It also notices within about 12 to 17 seconds when a mount stands still on its way to its home position, instead of waiting for minutes, and it shortens later turns if an earlier one ran too far. In some setups where the camera points close to the pole, a single turn can't be judged from the photos, so the check still happens only at the end.",
+      "category": "feature",
+      "summaryHash": "6e2929891966580c83d9ddfbeb4759c32dd19b3b"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4154,
+      "title": "fix(touptek): complete an AFW connect while the wheel still turns (#4153)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4154",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-27T16:00:13Z",
+      "additions": 169,
+      "deletions": 58,
+      "changedFiles": 8,
+      "labels": [],
+      "summary": "ToupTek filter wheels now connect in about 1 second, even if the wheel is still turning after being switched on. Before, connecting waited up to 6 seconds for the wheel to stop, which was too long for some programs and could make slower wheels fail to connect. A filter change requested while the wheel is still turning is held and sent once it settles. A stuck wheel will now show as connected at first, with an error appearing about 15 seconds later; the change has not yet been tested on a real wheel.",
+      "category": "fix",
+      "summaryHash": "d14c7fdc5b58cb3b2a0679ec1015aa8eefc91e68"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2341,
+      "title": "Build guide darks from any page into one record, and choose the exposures and binning (#2321)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2341",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-27T15:48:06Z",
+      "additions": 6407,
+      "deletions": 762,
+      "changedFiles": 70,
+      "labels": [],
+      "summary": "Guide darks, the reference images used to clean up the guide camera's picture, can now be built from any page in the app and are tracked in one shared record. Before, darks built from the Calibration page or the guider settings were not recorded, so the Checklist asked for them again. Users can now choose which exposures and binning (how camera pixels are grouped) to cover, see why existing darks don't match, and stop a build partway through. If a build is stopped or fails, the app tries to restore the previous darks and settings, though with the project's standard install packages a dropped connection can still lose the old darks, and the app says so.",
+      "category": "feature",
+      "summaryHash": "f4b0ba583dc3118d6f51108fbe37ca6267594f23"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4144,
+      "title": "fix(mounts): refuse a zero PulseGuide on a jogging ZWO axis, and review follow-ups (#4115)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4144",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-27T15:41:41Z",
+      "additions": 178,
+      "deletions": 17,
+      "changedFiles": 20,
+      "labels": [],
+      "summary": "ZWO AM telescope mounts now return an error if a program sends a zero-length guiding nudge to an axis that is already being moved by hand control commands. Before, the request was accepted but did nothing; the new behavior matches how Bisque mounts already respond. The rest of the change is follow-up from earlier reviews: new tests for several mount brands, clearer code comments and updated developer notes. It has not been tested on real hardware.",
+      "category": "fix",
+      "summaryHash": "bea55acfb37111f81fa8735600afdb99d90823b4"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4152,
