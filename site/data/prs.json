@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T22:21:08.410Z",
+  "generatedAt": "2026-12-27T23:20:25.317Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,72 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2353,
+      "title": "Give the guide camera free when its live view ended, and say why a plan stays paused (#1871)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2353",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-27T23:16:08Z",
+      "additions": 490,
+      "deletions": 80,
+      "changedFiles": 17,
+      "labels": [],
+      "summary": "When a guide camera drops out and comes back, the app now says plainly why an observing plan is still paused and what to do, instead of wrongly promising it will carry on by itself. The guide camera is also released once its live view has ended, so other jobs that need it, such as taking guide dark frames, are no longer refused. In the app, the Stop button appears right away and the hint text is no longer cut off. This was tested only with a simulated guider, not by unplugging a real camera, so the related issue stays open.",
+      "category": "fix",
+      "summaryHash": "9bf40a724afdfe89938521b40771ca7937e7c713"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4158,
+      "title": "fix(onstep): harden the switch-home watch and the synchronous slew wait",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4158",
+      "author": "kern2011",
+      "base": "main",
+      "mergedAt": "2026-12-27T23:00:19Z",
+      "additions": 349,
+      "deletions": 34,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This fixes several edge cases where telescopes using OnStep controllers reported the wrong state or were stopped for no good reason while returning to their home position. A homing move started from the hand controller is no longer cut short by the software, and a motor fault during homing on newer OnStepX controllers is reported at once instead of after up to 20 minutes. Older OnStep 4.x mounts now correctly show as moving while they search for home. On some older OnStepX versions, the mount also no longer claims to be at home after a homing move was aborted or failed because of a motor fault.",
+      "category": "fix",
+      "summaryHash": "4cb4ea8ac931c93f90605b431fd983f0bbe756e9"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2352,
+      "title": "Calibrate an off-axis guider again after the camera was turned by hand, and ask only when it is needed (#2344)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2352",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-27T22:53:56Z",
+      "additions": 759,
+      "deletions": 49,
+      "changedFiles": 38,
+      "labels": [],
+      "summary": "When someone turns the camera by hand during a plan, guiders that share the camera's light path (off-axis guiders) now recalibrate before guiding resumes, because the old calibration is wrong after the turn. The app also asks for a turn only when it is needed: a target whose angle was never set no longer triggers the request, though mosaics still do. Old angle readings from an earlier target or night are now discarded, so they can't wrongly say the camera is on target. The recalibration has not yet been tried on real equipment, so the related issue stays open.",
+      "category": "fix",
+      "summaryHash": "9d99e4cd29f0b1bb18d9775c32852741071829eb"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2354,
+      "title": "Let the tests that swap the process-wide Notifier take turns",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2354",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-27T22:45:29Z",
+      "additions": 56,
+      "deletions": 10,
+      "changedFiles": 8,
+      "labels": [],
+      "summary": "This is an internal change to the automated tests only; nothing changes for users. Some tests that check notifications could run at the same moment and pick up each other's messages, which appears to have caused a random failure in the automated checks. Those tests now take turns. The original failure could not be reproduced, so the cause was worked out from the timing in the logs.",
+      "category": "tests",
+      "summaryHash": "351b350b9847fc124bf0a304fdc541950e6d46c5"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2351,
