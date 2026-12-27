@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T04:07:04.234Z",
+  "generatedAt": "2026-12-27T05:06:05.207Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,70 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4137,
+      "title": "fix(telescope): refuse a PulseGuide in the settle time on every mount (#4113)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4137",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-27T04:57:56Z",
+      "additions": 122,
+      "deletions": 64,
+      "changedFiles": 16,
+      "labels": [],
+      "summary": "Four more telescope mount brands (Bisque, iOptron, OnStep and ZWO AM) now refuse small guiding nudges during the short pause after a move, while the mount is still settling. The other mounts already did this, so guiding software now gets the same answer from every mount driver. Guiding software that sends nudges too early will now get an error on these four mounts if a settling time is set, and must wait until the mount reports it has stopped moving. This was tested with simulated mounts only, not real hardware.",
+      "category": "fix",
+      "summaryHash": "13b9e6e70c9eb606cdaf65648fdaa0e72c0053ec"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2331,
+      "title": "Show an exclamation mark on every red fault dot",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2331",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-27T04:43:38Z",
+      "additions": 136,
+      "deletions": 16,
+      "changedFiles": 8,
+      "labels": [],
+      "summary": "Red fault dots in the app are now slightly larger and carry an exclamation mark, so a device problem can be spotted by shape and not just by color. For people with red-green color blindness, the red \"fault\" dot and the green \"healthy\" dot looked almost the same. The change covers both the Simple and Standard looks, including the lists of diagnostics and run events. The color problem was confirmed by calculation; no color-blind person has checked the result yet.",
+      "category": "feature",
+      "summaryHash": "2713682f0538e01094ab9e786aba285b7084e771"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4136,
+      "title": "fix(touptek,altair): bind a camera to its serial number, not its list position (#4124)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4136",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-27T04:43:28Z",
+      "additions": 1201,
+      "deletions": 118,
+      "changedFiles": 46,
+      "labels": [],
+      "summary": "ToupTek and Altair cameras are now recognized by their serial number instead of their position in a list, which could change after a restart or a move to a different USB port. Before this, the main camera and the guide camera could silently swap places. The serial number is saved the first time a camera connects, and if that camera is later missing, the connection fails with a message naming it. Cameras that report no usable serial number still rely on list position, and the ToupTek camera heater and fan control follows the same approach when set to a specific camera.",
+      "category": "fix",
+      "summaryHash": "c58d691d4a13dc23ce963d4bb9136a9832bf77b9"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2328,
+      "title": "Run one plan at a time: refuse a second one by the name of the first, and let Ara's own flats give way",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2328",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-27T04:27:13Z",
+      "additions": 2265,
+      "deletions": 226,
+      "changedFiles": 44,
+      "labels": [],
+      "summary": "Only one observing plan can now run at a time. Previously a second plan could start alongside the first, with both controlling the same telescope and camera, which could ruin a night's work. If someone tries to start a second plan, the app now says which plan is still active and opens it so they can pause or stop it. Calibration images that Ara starts by itself after a night give way to a plan a person starts, and the Simple view also gets several fixes so that Start always applies to the user's own list.",
+      "category": "fix",
+      "summaryHash": "41d813e1db413b37fb4d4a246c3f47c7d513f0a2"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2330,
