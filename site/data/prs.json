@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T09:29:00.816Z",
+  "generatedAt": "2026-12-27T10:29:02.222Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2338,
+      "title": "Start the Linux app on a computer with no password store (#1202)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2338",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-27T09:32:18Z",
+      "additions": 109,
+      "deletions": 12,
+      "changedFiles": 9,
+      "labels": [],
+      "summary": "The Linux app now starts on computers that have no password store (the system service that keeps saved passwords), such as those running small desktops like sway or Hyprland; before, it crashed at launch. It also no longer freezes at startup when that store is locked or slow, because the Linux app has stopped contacting it altogether. Nothing is lost, since the app no longer saves server addresses, though a list saved by an old version may stay in a user's keyring until they delete it. A second fix stops the whole app from closing over add-on errors that were already being handled, and the automated Linux startup check now covers both problems.",
+      "category": "fix",
+      "summaryHash": "3b7bcff264e63c5a61a4720d0b334497085c9132"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4141,
