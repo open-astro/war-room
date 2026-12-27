@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T16:25:43.105Z",
+  "generatedAt": "2026-12-27T16:39:35.707Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4155,
+      "title": "Fix OnStep switch home: AtHome after an aborted or limit-stopped search on OnStepX before 10.30f",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4155",
+      "author": "kern2011",
+      "base": "main",
+      "mergedAt": "2026-12-27T16:28:31Z",
+      "additions": 240,
+      "deletions": 2,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Telescope mounts running older OnStepX firmware (before 10.30f) could wrongly report that they were in their home position when a search for home had been cancelled or cut short by a limit switch. That false reading also meant that asking the mount to go home again did nothing, and later pointing could be off. AlpacaBridge now reports the mount as not at home in these cases and lets users send it home again, which restores normal reporting once it finishes. The fix passed automated tests but has not been tried on a real mount, and it does not catch a search cancelled from a hand controller without the software seeing it.",
+      "category": "fix",
+      "summaryHash": "fb18e0a57d4eeaa56d8182210a36263fd895624e"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2336,
