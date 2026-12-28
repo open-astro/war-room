@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T09:23:51.763Z",
+  "generatedAt": "2026-12-28T10:22:53.560Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4222,
+      "title": "test(telescopes): match the mutation baselines to the code and settle the new survivors (#4190)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4222",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-28T09:31:31Z",
+      "additions": 203,
+      "deletions": 1332,
+      "changedFiles": 11,
+      "labels": [],
+      "summary": "This is a tests-only change; nothing about how telescope mounts behave is different. It cleans up the weekly check that looks for gaps in the project's tests, removing 130 outdated exceptions and recording nine new ones with written reasons, so the check should fail only when there is a real gap. It also adds or extends tests for stopping a moving mount, covering cases such as a mount that ignores the first stop command or a connection that drops partway through. The full weekly check has not been run on these changes yet, and it may still flag gaps in areas this work did not examine.",
+      "category": "tests",
+      "summaryHash": "a3b99cc8815935eaa6fd62fcb186387ebc299055"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4214,
