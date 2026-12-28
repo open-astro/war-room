@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T01:20:59.871Z",
+  "generatedAt": "2026-12-28T02:20:16.219Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,90 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4165,
+      "title": "test: stop the QHY, getter-time and Q-Focuser tests from failing at random (stable/7.0)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4165",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-28T02:17:20Z",
+      "additions": 297,
+      "deletions": 146,
+      "changedFiles": 25,
+      "labels": [],
+      "summary": "This is an internal, test-only change for the upcoming 7.0 release; nothing changes for users. Several automated tests were failing at random because the test machine was busy or because two tests running side by side got in each other's way, and those false alarms were blocking other work from being merged. The affected tests now retry when a slow machine is the likely cause, and simulated devices no longer get mixed up between tests. One trade-off the author notes is that a response that is only occasionally slow could now slip through.",
+      "category": "tests",
+      "summaryHash": "6007a540cc93675990a98ee5fafef89f06d53209"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4162,
+      "title": "ci: mark and close stale issues, counting mentions as activity",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4162",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-28T02:16:59Z",
+      "additions": 409,
+      "deletions": 34,
+      "changedFiles": 6,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Issues in the AlpacaBridge tracker with no activity for 30 days will now be labelled stale, with a comment telling the reporter the closing date, and closed 30 days later if nothing happens. This is now live for issues, where before it was only a trial run with a 90-day limit. Being mentioned in a pull request or another issue now counts as activity, so issues someone is working on are not closed by mistake. High-priority and on-hold issues, among a few others, are exempt, and the similar rule for pull requests is still only a trial.",
+      "category": "ci",
+      "summaryHash": "56dbc47b6ed37cbab4e4bedc10e4b76013661845"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2365,
+      "title": "ci: mark and close stale issues, counting mentions as activity",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2365",
+      "author": "diegopereiran",
+      "base": "master",
+      "mergedAt": "2026-12-28T02:05:29Z",
+      "additions": 437,
+      "deletions": 1,
+      "changedFiles": 8,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The OpenAstro Ara issue tracker now has an automatic daily cleanup, which it did not have before. Issues with no activity for 30 days are labelled stale, with a comment giving the closing date, and are closed 30 days later if nothing happens. A mention in a pull request or another issue counts as activity, and high-priority issues and those being tested are among the exemptions. A trial run found about 20 open issues that would be marked straight away; pull requests are not affected.",
+      "category": "ci",
+      "summaryHash": "7ec8841585a243073f85a4a61a3024f279b6d27b"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4159,
+      "title": "Fix five tests that fail at random in CI",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4159",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-28T01:38:45Z",
+      "additions": 277,
+      "deletions": 146,
+      "changedFiles": 26,
+      "labels": [],
+      "summary": "This is internal work to make the automated checks on the main version more trustworthy; nothing changes for users. Five tests were failing at random because of busy test machines, tests interfering with each other, or flaws in how the tests were set up, rather than faults in the product. Those causes were addressed, and the same timing fix was applied to similar tests for many other devices. The only change to the product's own code is a small hook used for testing Bisque telescope mounts, which does nothing in normal use.",
+      "category": "tests",
+      "summaryHash": "0813cb7333264db4d8da990f7179ca1e5b4c3464"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4161,
+      "title": "Merge stable/7.0 into main (after 7.0.0-beta.6)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4161",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-28T01:20:35Z",
+      "additions": 455,
+      "deletions": 113,
+      "changedFiles": 25,
+      "labels": [],
+      "summary": "This brings fixes already made for the 7.0 release into the main version of AlpacaBridge. Connecting to a ToupTek filter wheel no longer waits for the wheel to stop turning, and the list of attached devices is better at matching ToupTek cameras to their saved settings, even if the cameras are detected in a different order. It also brings over test updates for NexStar and iOptron telescope mounts. The combined filter wheel behaviour has only been tested on a simulated wheel, not real hardware.",
+      "category": "fix",
+      "summaryHash": "c9f2b4483b5b31524e2415d2987b19f92bf9d320"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2364,
