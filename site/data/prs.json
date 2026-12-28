@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T00:20:29.921Z",
+  "generatedAt": "2026-12-28T01:08:03.050Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4160,
+      "title": "test(celestron): settle the 85 new survivors of the weekly mutation run",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4160",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-28T00:35:57Z",
+      "additions": 1068,
+      "deletions": 446,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "This is a tests-only change for the Celestron telescope mount driver; nothing changes in the software users run. A weekly check that deliberately introduces small errors to see if the tests notice had found 85 that slipped through, many of them in the code that stops, parks or homes a mount. The team added 22 new tests and strengthened one, which now catch 36 of those errors. The other 49 were accepted with written reasons: most make no difference a test could see, 7 were already caught by existing tests, and 6 remain as known gaps.",
+      "category": "tests",
+      "summaryHash": "e2b2a44c74bb88b38c25c480730cda54d1386847"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2359,
