@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T16:23:42.881Z",
+  "generatedAt": "2026-12-28T19:03:34.638Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2380,
+      "title": "Give the Sequencer a narrow focuser role, and never act on a made-up position (#1545)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2380",
+      "author": "pauleyj",
+      "base": "master",
+      "mergedAt": "2026-12-28T18:31:02Z",
+      "additions": 711,
+      "deletions": 919,
+      "changedFiles": 53,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "When the telescope's focuser (the motor that sharpens the image) doesn't report its position or temperature, the software now treats that as \"unknown\" instead of assuming it is at zero. Previously, autofocus could take its pictures at the far end of the focuser's travel and leave it there, and a temperature-based move could also drive it to zero, ruining focus without any warning. Now autofocus won't start without a known position, temperature-based moves are refused if there is no temperature reading, and filter calibration marks a filter as failed if its best position is unknown. The change also replaces the older, broader focuser code with a simpler version, as part of a wider effort to do the same for each type of device.",
+      "category": "fix",
+      "summaryHash": "9e42b9504b225ab01a09282467c92cdbcb2d7ca7"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2376,
