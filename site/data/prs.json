@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T03:19:26.600Z",
+  "generatedAt": "2026-12-28T04:18:49.511Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,70 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4130,
+      "title": "Update the ToupTek SDK to 20261205 for the newer AFW wheel (7.0, #4119)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4130",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-28T04:05:36Z",
+      "additions": 183,
+      "deletions": 90,
+      "changedFiles": 14,
+      "labels": [],
+      "summary": "AlpacaBridge now ships a newer version of ToupTek's own device software, which adds support for the latest ToupTek filter wheel that previously could not connect at all. It also keeps a new type of ToupTek accessory from being mistaken for a camera. An older wheel, two cameras, a focuser and a thermal switch passed hardware checks, but the description still lists the check on the newer wheel itself as not done, even though it says not to merge before the hardware checks. ToupTek labels this version a beta, and it runs all ToupTek devices plus two rebadged SVBONY cameras, so a fault in it could affect any of them.",
+      "category": "feature",
+      "summaryHash": "d778fc1567298fec516c9c1800fc4b3da923547f"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4164,
+      "title": "fix(telescopes): report a stop that is not verified the same way on each mount (#4146)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4164",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-28T04:04:25Z",
+      "additions": 366,
+      "deletions": 137,
+      "changedFiles": 25,
+      "labels": [],
+      "summary": "Telescope mounts now report problems with stopping in the same way across the supported brands. Previously, on three mount types (OnStep, Rainbow Astro and ZWO AM), if the check that the mount had really stopped could not start, the problem was only logged, so an app could believe the mount was at rest when nothing had confirmed it. Apps now get an error in that case, see a lost connection reported first, and no longer have the original failure hidden by a later one. This was tested against simulated mounts only, not real hardware.",
+      "category": "fix",
+      "summaryHash": "749c57d23409008cca0154af946ee8058e54d17d"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2342,
+      "title": "Check that the mount really stopped after each Polar Align turn, and send a lost stop again (#2067)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2342",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-28T03:45:59Z",
+      "additions": 12526,
+      "deletions": 1113,
+      "changedFiles": 135,
+      "labels": [],
+      "summary": "Polar Align now checks that the mount has really stopped after each turn and resends the stop command if it was lost, because a motor left running could drive the telescope into its tripod. If the mount still won't stop, the run ends, and the app advises cutting the power when the final stop can't be confirmed. Pressing Stop Mount now also pauses a running imaging plan immediately, and the mount stays put until the user presses Resume. Users may notice a short wait of up to about 35 seconds after connecting the mount before Polar Align starts moving it; a trial on real equipment is still to come.",
+      "category": "fix",
+      "summaryHash": "d72bc28cb9c57957e475fb32df1652e2825f1193"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4189,
+      "title": "docs(conformu): refresh the EQM-35 Pro direct, ZWO camera and EAFN reports for 7.0 (#3451)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4189",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-28T03:25:36Z",
+      "additions": 1175,
+      "deletions": 1172,
+      "changedFiles": 6,
+      "labels": [],
+      "summary": "This updates the published hardware test reports for the Sky-Watcher EQM-35 Pro mount, two ZWO cameras (ASI120MM Mini and ASI533MC Pro) and the ZWO EAFN focuser, so they reflect the current 7.0 code rather than an earlier beta. All four devices passed with no errors or issues. Only documentation and reports changed, so nothing is different for users. The two camera reports will be refreshed again with a separate upcoming change to how exposures are stopped.",
+      "category": "docs",
+      "summaryHash": "8ffba2f2dd410f6e00c97621d46432b98ede9a5c"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4167,
