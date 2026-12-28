@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T20:20:10.237Z",
+  "generatedAt": "2026-12-28T21:19:30.299Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2382,
+      "title": "Calibrate an off-axis guider again after any turn of the camera (#2361)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2382",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-28T21:10:22Z",
+      "additions": 984,
+      "deletions": 77,
+      "changedFiles": 28,
+      "labels": [],
+      "summary": "For telescopes whose guiding camera turns together with the main camera (an off-axis guider), Ara now notices when the camera has been rotated, even by hand or across a server restart, and recalibrates the guider the next time guiding starts. Before, it only noticed turns that a plan had asked for, so guiding could push the wrong way and ruin images unless someone remembered to recalibrate. It also fixes a related fault where asking for a new calibration while guiding was already running reported success without calibrating anything. If no camera angle was known when the guider last calibrated, expect one extra calibration; the change has not yet been tried on a real off-axis setup without a motorized rotator.",
+      "category": "fix",
+      "summaryHash": "ed4d749a885e85c9cfae5a1d024dc08558595dce"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2383,
