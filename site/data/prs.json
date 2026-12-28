@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T05:36:06.901Z",
+  "generatedAt": "2026-12-28T06:28:39.524Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,40 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4199,
+      "title": "test(ioptron): wait for the stop check before the fake clock advances (7.0, #3617)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4199",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-28T06:27:12Z",
+      "additions": 124,
+      "deletions": 84,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "This changes tests only; nothing in how the software controls telescopes is different. On the 7.0 release branch, the tests that check whether an iOptron mount really stopped after an abort could fail at random on a busy test machine, and one such failure had held up another pull request. The tests now wait until the stop check is ready before moving their simulated clock forward, bringing over a fix already made on the main branch. The author could not reproduce the original failure locally, so the evidence that it works comes from measurements taken for the earlier fix.",
+      "category": "tests",
+      "summaryHash": "77dedc855abad51f417f4dc8e6922985128d4eab"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4197,
+      "title": "test(onstep): pin the home and GOTO stop-code paths, one version helper, docs and fake fixes",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4197",
+      "author": "kern2011",
+      "base": "main",
+      "mergedAt": "2026-12-28T05:53:06Z",
+      "additions": 145,
+      "deletions": 34,
+      "changedFiles": 9,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This is follow-up work from earlier reviews of the OnStep telescope driver, and users should see no change in behavior. It adds four tests for situations that were not checked before, such as a limit switch problem while the mount is finding its home position, or a mount that does not answer a command to move. It also combines two separate firmware version checks into one and corrects documentation and comments that did not match what the software does. The full test run had one failure, in a test for a different telescope brand (Rainbow Astro) that the author says fails intermittently and is not touched by this change.",
+      "category": "tests",
+      "summaryHash": "85fd88b839164f282fd7d2261dbeb18ff823e5d7"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4193,
