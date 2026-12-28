@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T21:19:30.299Z",
+  "generatedAt": "2026-12-28T22:19:57.069Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2384,
+      "title": "build(client): update Flutter to 3.50.4",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2384",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-28T21:28:52Z",
+      "additions": 1,
+      "deletions": 1,
+      "changedFiles": 1,
+      "labels": [
+        "dependencies"
+      ],
+      "summary": "This is a routine maintenance update that moves the toolkit used to build the observatory control app (Flutter) up one small version, from 3.50.3 to 3.50.4. Nothing changes in how the app looks or works. Automated checks passed on the new version before the change was proposed, though it was not tried on real telescope hardware. Developers still on the older version will need to install the new one to match the project's automated checks.",
+      "category": "chore",
+      "summaryHash": "5d9c790ea1d2b4fadc0ec61fcdf6c819e7d0a032"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2382,
