@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T02:20:16.219Z",
+  "generatedAt": "2026-12-28T03:19:26.600Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4167,
+      "title": "Fix fake ConformU trigger paths for four vendors",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4167",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-28T02:42:46Z",
+      "additions": 16,
+      "deletions": 1,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "Proposed changes to the SynScan, Astroasis, Altair and Deep Sky Dad device drivers now automatically trigger the simulated-device compatibility check before they are merged. Previously, a change touching only those drivers, or a few of the simulated devices used for testing, could skip the check, so a break would only show up in the nightly run after merging. This only affects the project's automated testing; nothing changes for people using the software. The list of what triggers the check is still kept by hand, so a similar gap could reappear until a planned safeguard is added.",
+      "category": "ci",
+      "summaryHash": "cfe510f091c083450e234572c7469e98d7eae447"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4163,
+      "title": "fix(telescopes): judge a landing by its distance on the sky (#4147)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4163",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-28T02:42:29Z",
+      "additions": 416,
+      "deletions": 128,
+      "changedFiles": 31,
+      "labels": [],
+      "summary": "After a telescope is told to point at a target, the software now judges whether it arrived by the actual distance on the sky, using one shared rule for all eight supported mount types. Before, some mounts could be reported as having missed, and be stopped, when they had landed correctly near the celestial pole, where a large change in one coordinate is only a tiny distance on the sky. The check is also slightly stricter in one case: a mount that is moderately off in both directions at once may now be reported as a failed move where it previously passed. It was tested against simulated mounts only, not on real hardware.",
+      "category": "fix",
+      "summaryHash": "fd20d7fd57177c70cb21e162d0bd4bd631501418"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4165,
