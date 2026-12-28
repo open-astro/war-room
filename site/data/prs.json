@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T22:19:57.069Z",
+  "generatedAt": "2026-12-28T23:20:28.591Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,144 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2387,
+      "title": "Give the Sequencer a narrow camera role, and say why a cooling step failed (#1545)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2387",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-28T22:51:26Z",
+      "additions": 581,
+      "deletions": 1405,
+      "changedFiles": 44,
+      "labels": [],
+      "summary": "When a step that cools or warms the camera fails during an observing plan, the app now says why, for example that the camera is not connected or has no cooler, instead of showing a general message with the cause hidden in the log. Plans also no longer rely on made-up default values for camera details that were never reported, and an invalid temperature reading is treated as unknown rather than as cold. Much of the change is behind the scenes: a large, mostly unused set of camera code was replaced with a much smaller one.",
+      "category": "refactor",
+      "summaryHash": "7a775f961a09da02a3133a91955d53e1f985c47a"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2385,
+      "title": "Flip before the first frame when the plan crossed the meridian on the way to it (#2356)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2385",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-28T22:51:26Z",
+      "additions": 183,
+      "deletions": 17,
+      "changedFiles": 11,
+      "labels": [],
+      "summary": "Some telescope mounts must swap sides when their target crosses the highest point of its path across the sky. Previously, if cooling, focusing or a pause before the first photo lasted through that moment, the plan could carry on without the swap and without any warning. The app now remembers that the mount was on the target before the crossing and makes the swap before taking the first photo. It also avoids repeating a late swap when a plan has two swap triggers for the same target. This was tested with a simulated mount, not real hardware.",
+      "category": "fix",
+      "summaryHash": "656ea27020072102b765821e57f2d14933eea5b8"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4206,
+      "title": "Warn when device changes take effect but the device list cannot be saved",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4206",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-28T22:51:13Z",
+      "additions": 97,
+      "deletions": 28,
+      "changedFiles": 13,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "When someone adds, edits or removes a device and the change works but cannot be saved to disk, the web page now shows a warning that stays until dismissed. Before, it simply reported success, so people could wrongly assume the change would survive a restart. The change can still be lost on restart, because this update reports the failed save but does not retry it.",
+      "category": "fix",
+      "summaryHash": "9a6f8475948967ecc751bfd10ace25ba3ff124ba"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4204,
+      "title": "Validate UTCDate against each mount’s clock range before writing",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4204",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-28T22:44:41Z",
+      "additions": 142,
+      "deletions": 25,
+      "changedFiles": 16,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Setting a telescope mount's clock to a date it cannot store now gives a clear error and leaves the clock unchanged. Previously the software could report success even though the mount had not stored the right date. The limits depend on the brand: OnStep, SynScan and Celestron NexStar accept the years 2000 to 2099, ZWO AM accepts 2000 to 2079, and iOptron accepts dates from midday UTC on January 1, 2000. This was tested with simulated mounts, not real hardware.",
+      "category": "fix",
+      "summaryHash": "17e658478e5a7d691bc55b911b63596b706e364e"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4239,
+      "title": "Fix WeeWX metric units and count snow in the OpenWeather rain rate (7.0.1)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4239",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-28T22:44:07Z",
+      "additions": 448,
+      "deletions": 56,
+      "changedFiles": 10,
+      "labels": [],
+      "summary": "Weather readings from WeeWX stations that report in metric units are now understood correctly. Before, every value was treated as a US unit, so 15 °C was read as -9.4 °C and strong winds looked weaker than they were, which could slip past a safety limit. The OpenWeather rain rate now also counts snow. This is a deliberately cautious fix for the 7.0.1 release: WeeWX values with a missing or unrecognized unit are still read as US units, with a note in the log.",
+      "category": "fix",
+      "summaryHash": "c6a95535d85693506b99ec2fbe9f61994e20cc02"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4203,
+      "title": "Return NotImplemented for read-only ZWO and Player One switch writes",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4203",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-28T22:32:45Z",
+      "additions": 19,
+      "deletions": 6,
+      "changedFiles": 6,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "When an app tries to change a heater or fan control that is read-only on a ZWO or Player One camera, it now gets the error code that the astronomy equipment standard requires. This lets apps recognize that the control cannot be changed. The attempt was already refused before, so only the error code is different.",
+      "category": "fix",
+      "summaryHash": "fa57342e353822974fb82e938a5f0cdd28c849ca"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4227,
+      "title": "fix(onstep): read Alt/Az on the tick that first shows a motion ended",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4227",
+      "author": "kern2011",
+      "base": "main",
+      "mergedAt": "2026-12-28T22:31:36Z",
+      "additions": 101,
+      "deletions": 14,
+      "changedFiles": 5,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Telescopes using an OnStep mount now report an up-to-date altitude and azimuth (where the telescope is pointing in the sky) as soon as a movement finishes. Previously, an app that checked the position right when the mount said it had stopped could get a slightly old reading taken while it was still moving. The fix covers moves to a target, parking, homing and manual moves, including ones that are cancelled partway. It is covered by new automated tests but has not been tried on a real mount.",
+      "category": "fix",
+      "summaryHash": "349a07da0d2d62557dc75afa59912b040cecb0de"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4201,
+      "title": "Run quick pre-flight on every PR fix and check for missing CI gates",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4201",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-28T22:31:36Z",
+      "additions": 155,
+      "deletions": 83,
+      "changedFiles": 7,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This is an internal change to the tools contributors use, with no effect on the telescope software itself. The quick check that contributors run before submitting work now includes a dozen or so checks that previously ran only on the project's servers, and the PR review process uses it for every fix, including documentation-only ones. A new safeguard also flags when the local and server checks fall out of step, so more mistakes should be caught early. The trade-off is that the quick check takes somewhat longer to run.",
+      "category": "ci",
+      "summaryHash": "50e9eedd9d85462c785ef9c0086588bc64d60d51"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2384,
