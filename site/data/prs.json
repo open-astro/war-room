@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T12:21:44.153Z",
+  "generatedAt": "2026-12-28T13:31:21.225Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2375,
+      "title": "Send a person's GoTo in the frame the mount reports (#2367)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2375",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-28T13:23:02Z",
+      "additions": 594,
+      "deletions": 90,
+      "changedFiles": 40,
+      "labels": [],
+      "summary": "When someone tells the telescope to go to a target by hand, it now lands in the same place an automated plan would. Previously, mounts that use a different coordinate standard (J2000) from the one the app was sending could stop about a third of a degree off target. If the app cannot tell which standard the mount uses, it now declines the move and says why instead of guessing, and the sky map page shows the real reason when a move is refused rather than always blaming a running plan. The fix passed automated tests but has not been tried on a real telescope mount.",
+      "category": "fix",
+      "summaryHash": "f94caed7a8094d6bf56d64b9eafacfce07ec9a10"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4230,
