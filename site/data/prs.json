@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T08:24:21.968Z",
+  "generatedAt": "2026-12-28T09:23:51.763Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,54 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4214,
+      "title": "fix(synscan): keep the status poll off the line while a stop goes out",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4214",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-28T09:11:09Z",
+      "additions": 654,
+      "deletions": 440,
+      "changedFiles": 7,
+      "labels": [],
+      "summary": "Telescope mounts controlled through a Sky-Watcher SynScan handset now respond promptly to a command sent right after the mount is told to stop moving. Previously the software's routine status check could collide with the stop, making the next command take about 1.7 seconds instead of about 0.6. The fix also throws away late replies from the handset, which could otherwise be mistaken for the answer to a later question. It was tested on a real EQM-35 Pro mount, though a small final revision was not re-run on the hardware.",
+      "category": "fix",
+      "summaryHash": "0c84e17c598907b5260bb3d203740275adfbc255"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4221,
+      "title": "Resume cancelled runs too when ci-hold comes off",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4221",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-28T09:08:26Z",
+      "additions": 25,
+      "deletions": 13,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "This is an internal change to the project's automated checks, with no effect on users of the software. When a maintainer lifts a hold on a pull request, checks that someone had cancelled now restart along with those that failed, so nobody has to push new code to get them going again. The restart step also now stops with an error if GitHub fails to respond, rather than waiting for up to two hours. It was tested against a simulated GitHub, not yet on a live cancelled run.",
+      "category": "ci",
+      "summaryHash": "745b67e4adabf7b6ad8504025817e2db14d1381a"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4191,
+      "title": "fix(camera): return the frame on a ZWO StopExposure, report CanStopExposure false on ToupTek and Altair (#4188)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4191",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-28T08:40:42Z",
+      "additions": 845,
+      "deletions": 621,
+      "changedFiles": 15,
+      "labels": [],
+      "summary": "Stopping an exposure early on a ZWO camera now gives you the shortened picture, where before it was thrown away. A stop in the first half second takes effect at the half-second mark, because the camera returns no picture if stopped too soon. ToupTek and Altair cameras can't keep a picture that is stopped early, so the software now says so, and some apps may no longer show a Stop button for them; cancelling an exposure still works as before. The ZWO change was tested on two real cameras, but no ToupTek or Altair camera was tested.",
+      "category": "fix",
+      "summaryHash": "079e3992c80cbef7f74ed608a47f867755d2d37d"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4218,
