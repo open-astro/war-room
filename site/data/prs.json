@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T06:28:39.524Z",
+  "generatedAt": "2026-12-28T07:25:21.392Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,88 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4210,
+      "title": "test(cameras): stop four camera tests racing the fake SDK hook (7.0, #3750)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4210",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-28T07:16:00Z",
+      "additions": 21,
+      "deletions": 15,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "This is a test-only change; nothing in the product itself is different. Four camera tests (three for SVBONY, one for ToupTek) had a timing flaw that could occasionally crash the automated checks, and one of them did so on another pull request. The fix was already on the main version and has now been brought to the 7.0 stable version.",
+      "category": "tests",
+      "summaryHash": "632a228eb51139d44df2a090a1971ef7a7db179f"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4198,
+      "title": "fix(synscan): AbortSlew no longer waits for the tracking restore's reply (#4196)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4198",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-28T07:14:21Z",
+      "additions": 177,
+      "deletions": 41,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "Telling a Sky-Watcher mount (controlled through its SynScan hand controller) to abort a slew now gets a faster response: about 0.70 seconds in a hardware test, down from 1.06, which meets the 1-second target. The software no longer waits for the hand controller to confirm that star tracking is back on, and finishes that step in the background instead. As a result, if tracking can't be restored after stopping a moving mount, the abort no longer reports an error; tracking simply shows as off and the problem is logged.",
+      "category": "fix",
+      "summaryHash": "f9a773b581fb9e3226196d0752eec9d65ed03711"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4202,
+      "title": "fix(synscan): a motion after a landing ends the known start of the next GoTo (#4192)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4202",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-28T07:12:22Z",
+      "additions": 58,
+      "deletions": 3,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "When a SynScan telescope mount misses its target in a known way, the software can automatically retry the move once, but only if it knows where the move started. Previously, for about 3 seconds after a move finished, it could rely on an outdated starting position even if the mount had since been nudged, guided, parked or had a move aborted. It now discards that position as soon as the mount moves again, so it won't retry a move that should be reported as failed.",
+      "category": "fix",
+      "summaryHash": "8dc13364147c2341ec9863c7e2b6443957a3cbdf"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4208,
+      "title": "fix(ioptron): keep the iEFW's first loss reason for the whole outage (#4177)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4208",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-28T07:12:22Z",
+      "additions": 63,
+      "deletions": 4,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "When an iOptron iEFW filter wheel is unplugged, the recorded reason for the lost connection now stays as the clear \"device node gone\" message for the whole outage. Before, a command failing afterwards could replace it with a more cryptic error code, hiding the fact that the cable was out. Only the message changes, not how the connection behaves, and the fix has not been tried on real hardware.",
+      "category": "fix",
+      "summaryHash": "293a284f333b724e179a05144c51435920583bfd"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4200,
+      "title": "End a replaced camera’s image download after registration succeeds",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4200",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-28T06:36:28Z",
+      "additions": 71,
+      "deletions": 42,
+      "changedFiles": 6,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Editing the settings of a remote camera now stops any image download still running on the old version of that camera. Previously, a stuck download could block images from every camera and delay server shutdown for up to five minutes. If the edit is rejected, the original camera keeps working and its download continues, but a successful edit will also cut off a slow download that was still making progress. This was tested with a simulated camera, not real hardware.",
+      "category": "fix",
+      "summaryHash": "659391c64c5818112127f46c1c69bb7b5c962f84"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4199,
