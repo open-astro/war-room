@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T14:24:49.301Z",
+  "generatedAt": "2026-12-28T16:23:42.881Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,54 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2376,
+      "title": "Keep a plan paused when the sky turned unsafe while a device was lost (#2368)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2376",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-28T16:05:06Z",
+      "additions": 799,
+      "deletions": 65,
+      "changedFiles": 17,
+      "labels": [],
+      "summary": "If an observing plan is paused because a device was lost, and the weather turned unsafe during that pause, the plan now stays paused when the device comes back until someone presses Resume. Before, it could start again by itself under a bad sky with the telescope mount still parked. Notices now explain that the device is back but the plan is waiting because of the weather. Plans set to ignore unsafe weather carry on as before, and the change has not been tried on real equipment.",
+      "category": "fix",
+      "summaryHash": "8e70de3e79ef0b7869e8a284a26172e04835b4d9"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2379,
+      "title": "Keep the Linux app working when the sound server hangs, and make Silence final (#2357)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2379",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-28T16:02:40Z",
+      "additions": 902,
+      "deletions": 112,
+      "changedFiles": 24,
+      "labels": [],
+      "summary": "On Linux, an alarm no longer freezes the app when the computer's sound system hangs, so the Silence and Emergency Stop buttons keep working. If the sound system is only slow, the alarm still sounds once it responds. On all systems, pressing Silence now also stops a tone that was just about to start, and alarms no longer show an outdated \"no sound\" message when sound alerts are turned off. It was tested with a simulated sound failure, not with a real sound system that hangs.",
+      "category": "fix",
+      "summaryHash": "b08a92dfab56d9cc2660c901c93fbe8162a9b42d"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2377,
+      "title": "Do not guide on an old calibration that no longer fits (#2360)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2377",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-28T15:59:59Z",
+      "additions": 423,
+      "deletions": 31,
+      "changedFiles": 14,
+      "labels": [],
+      "summary": "The app no longer falls back on an old guiding calibration (the setup that lets it make small corrections to keep the telescope on target) when it knows that calibration is wrong, for example after the camera was rotated. Before, if a new calibration failed, it could go back to the old one and push corrections in the wrong direction. Now it tries to start guiding again where that makes sense, and if that fails the plan pauses and explains why. This was tested with a simulated guider, not on real equipment.",
+      "category": "fix",
+      "summaryHash": "2afd20c661024bdfa0215cb822ba00f45eff3789"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4238,
