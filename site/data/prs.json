@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T08:09:07.240Z",
+  "generatedAt": "2026-12-28T08:24:21.968Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4218,
+      "title": "Add a ci-hold label that holds CI on one pull request",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4218",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-28T08:16:25Z",
+      "additions": 285,
+      "deletions": 0,
+      "changedFiles": 11,
+      "labels": [],
+      "summary": "Maintainers can now put a \"ci-hold\" label on a pull request headed for the main branch to pause its heaviest automated builds and checks, along with its automated review. This frees up the limited pool of shared test machines for more urgent work. Lighter checks still run, a held pull request shows red on purpose, and everything is still built before it merges. Removing the label is meant to restart the paused work automatically, though that restart step and the pause on the automated review had not been tested live before merging.",
+      "category": "ci",
+      "summaryHash": "8129866c13e37cf0677ed93807c23ce62b928b72"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4219,
+      "title": "test(synscan): the fake handset's log readers wait for the commands on their way",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4219",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-28T08:15:53Z",
+      "additions": 16,
+      "deletions": 1,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "Fixes an automated test for SynScan telescope mounts that sometimes failed at random on busy machines and had blocked another change from merging. The simulated mount controller used in testing now waits until it has received every command before the test counts them. In the author's repeated runs under heavy load, failures dropped from 7 in 160 to none. Only test code changed, so nothing is different for users.",
+      "category": "tests",
+      "summaryHash": "d1b62e9185f59d78b1ac8a1c0cfe6a71c4e758e3"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4179,
