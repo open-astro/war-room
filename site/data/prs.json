@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T07:25:21.392Z",
+  "generatedAt": "2026-12-28T08:09:07.240Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4179,
+      "title": "fix(gphoto): keep the frame on StopExposure, report a pull during a bulb (#4174, #4175)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4179",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-28T07:47:55Z",
+      "additions": 782,
+      "deletions": 528,
+      "changedFiles": 12,
+      "labels": [],
+      "summary": "Two problems with long exposures on DSLR and mirrorless cameras are fixed. Pressing \"stop\" during a long exposure now ends it early and keeps the shorter picture instead of throwing it away, while \"abort\" still discards it; exposures at the camera's built-in shutter speeds (30 seconds or less) can't be cut short, so they run to the end and the picture is kept. If the camera's cable is pulled during a long exposure, the software now reports the lost camera right away, where one earlier case took 108 seconds. Both fixes were checked on a real Canon EOS 70D.",
+      "category": "fix",
+      "summaryHash": "6121a2a8fd89d6fc909caec6e1b1e3c5883cc3c8"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4207,
+      "title": "fix(zwo): keep the client's Tracking write when a MoveAxis ends (#4169)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4207",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-28T07:45:04Z",
+      "additions": 258,
+      "deletions": 7,
+      "changedFiles": 6,
+      "labels": [],
+      "summary": "On ZWO AM telescope mounts, turning star tracking on or off while the mount is being moved manually now sticks once the movement ends. Previously the mount went back to whatever setting it had before the move, so someone who had turned tracking off could find it running again with no warning. If nobody changes the setting during the move, the mount still returns to its earlier state as before. The fix passed automated tests but has not yet been tried on a real mount.",
+      "category": "fix",
+      "summaryHash": "2eabf110fac2aca22bf3b2a84349242ce3cc6a17"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4210,
