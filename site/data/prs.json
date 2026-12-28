@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T01:08:03.050Z",
+  "generatedAt": "2026-12-28T01:20:59.871Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2364,
+      "title": "Follow a plan started on another device when two reads of the rig overlap",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2364",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-28T01:14:38Z",
+      "additions": 142,
+      "deletions": 30,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "When someone starts the night's observing plan on one device, the app on other devices now picks that up right away. Before, if two checks of the telescope computer overlapped, the app could throw away the newer answer and keep showing the plan as not started until its next check. Now the newest answer wins, while a change made on the device itself during a check is still kept. The update also fixes two unrelated guiding tests that sometimes failed by chance; it has not been tried on real telescope hardware.",
+      "category": "fix",
+      "summaryHash": "74698d98d50b1258bc52b94cb020d4c9f107a7f7"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4160,
