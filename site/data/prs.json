@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T11:22:17.679Z",
+  "generatedAt": "2026-12-28T12:21:44.153Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,54 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4230,
+      "title": "Release 7.0.0: delete the consumed changelog fragments (part 3 of 3)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4230",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-28T11:52:51Z",
+      "additions": 0,
+      "deletions": 689,
+      "changedFiles": 152,
+      "labels": [],
+      "summary": "This is housekeeping for the 7.0.0 release, with no change for users. It deletes the last 152 small release-note files, whose text the description says is already in the main changelog, so they won't be listed again in the next release. The cleanup was split into three parts because the automated review tool can't handle more than 300 files at once.",
+      "category": "chore",
+      "summaryHash": "8972267b3e53c4ec921729ee387a5c4988fbb7de"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4229,
+      "title": "Release 7.0.0: delete the consumed changelog fragments (part 2 of 3)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4229",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-28T11:51:33Z",
+      "additions": 0,
+      "deletions": 1158,
+      "changedFiles": 290,
+      "labels": [],
+      "summary": "This is the second of three housekeeping steps for the 7.0.0 release, with no change for users. It deletes 290 small release-note files whose text, according to the description, is already in the main changelog, so the next release won't repeat those entries.",
+      "category": "chore",
+      "summaryHash": "4907d39ade3623e4b371800b4b5f19723b589cfb"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4228,
+      "title": "Release 7.0.0",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4228",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-28T11:48:51Z",
+      "additions": 1443,
+      "deletions": 1139,
+      "changedFiles": 295,
+      "labels": [],
+      "summary": "This prepares AlpacaBridge 7.0.0 as a stable release, moving it out of beta by updating the version number, changelog and release notes. The release adds support for a range of new equipment, including PrimaLuceLab, OnStep, Celestron and Jackery devices, and makes telescope mounts refuse commands that could move them somewhere unsafe. This change itself contains no new program code, and the release can only be published once the two companion cleanup changes are also merged. The team notes that 20 changes were never in a beta, some fixes are not yet confirmed on real hardware, and a known Sky-Watcher problem, where a move to a target can start again after a manual move, is left for a later 7.0 update.",
+      "category": "chore",
+      "summaryHash": "e6f8da4c166d36a0e9237ee5baff378d5f9823c6"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4226,
