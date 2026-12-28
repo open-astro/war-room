@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T23:20:25.317Z",
+  "generatedAt": "2026-12-28T00:20:29.921Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2359,
+      "title": "Say in Standard why a defect map build is refused while the guide camera is put back (#2321)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2359",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-27T23:50:16Z",
+      "additions": 28,
+      "deletions": 9,
+      "changedFiles": 6,
+      "labels": [],
+      "summary": "When someone tries to build a defect map (a record of the guide camera's bad pixels) while the app is still restoring that camera's settings, the Standard view now explains this and asks them to try again in a moment. Before, it only said the last guider request had failed, even though the Simple view already gave the reason. The message appears in English and Brazilian Portuguese, and the rest of the change is small documentation corrections.",
+      "category": "fix",
+      "summaryHash": "195fed7918d5fb715055586dfd64741ab28ae68a"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2350,
+      "title": "Read the collimation of a telescope correctly after autofocus, and show it in Simple too (#1134)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2350",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-27T23:29:12Z",
+      "additions": 1238,
+      "deletions": 177,
+      "changedFiles": 25,
+      "labels": [],
+      "summary": "After an autofocus run, the app checks whether the telescope's mirrors are properly aligned, and that check was often wrong: it could stay silent on badly misaligned telescopes, overstate small errors, or point in the wrong direction. It now measures the out-of-focus stars in a more reliable way, and gives no verdict when the picture is unclear or the telescope is a lens-only type. The result card now also appears in the Simple view, and the notification says how far off the alignment is and in which direction. This was tested only with computer-generated star images, not yet on a real telescope, and larger mirror tilts can still go undetected in some cases.",
+      "category": "fix",
+      "summaryHash": "9d58ca93a2352917c32d03893f7b8eeba4bc2c94"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2353,
