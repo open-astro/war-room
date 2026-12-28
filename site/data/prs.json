@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T19:03:34.638Z",
+  "generatedAt": "2026-12-28T20:20:10.237Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,40 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2383,
+      "title": "Flip a held plan late also when there is no pier side to go by (#2356)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2383",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-28T19:47:57Z",
+      "additions": 185,
+      "deletions": 4,
+      "changedFiles": 6,
+      "labels": [],
+      "summary": "Some telescope mounts must swing over to the other side when their target crosses the highest point in the sky. If clouds or a pause held up an imaging plan past that moment, and the mount could not report which side it was on (or that setting was turned off), the app skipped the swing and kept taking pictures. It now remembers that the plan was on the target beforehand and makes the late swing before the next picture. One gap remains: a plan held up through that whole period before its first picture still misses the swing, and the fix has only been tested on a simulated mount.",
+      "category": "fix",
+      "summaryHash": "e06321f27e6c23fe74fcfb971ebf8c53976e5a0c"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2381,
+      "title": "Plate solvers ask the devices through their own narrow ports, not NINA's mediators (#1545)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2381",
+      "author": "pauleyj",
+      "base": "master",
+      "mergedAt": "2026-12-28T19:25:06Z",
+      "additions": 508,
+      "deletions": 160,
+      "changedFiles": 35,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This is internal restructuring with no intended change for users. The part of the app that works out where the telescope is pointing, and centers it on a target, now connects to the camera, filter wheel, mount and dome through small, purpose-built connections instead of the broad ones inherited from NINA, the software this project is based on. This clears the way for replacing those older connections one device at a time in later updates. It also adds tests for centering behavior that had none before; it has not been tried on real equipment.",
+      "category": "refactor",
+      "summaryHash": "811a08ce1be0309329cb0ca9eae4bdf7fd82b863"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2380,
