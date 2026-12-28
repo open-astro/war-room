@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T10:22:53.560Z",
+  "generatedAt": "2026-12-28T11:22:17.679Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4226,
+      "title": "Merge stable/7.0 into main",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4226",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-28T10:49:58Z",
+      "additions": 3317,
+      "deletions": 1795,
+      "changedFiles": 70,
+      "labels": [],
+      "summary": "This brings fifteen pull requests' worth of fixes from the 7.0 beta into the main version of the project. Telescope mounts get most of the attention: stopping a SynScan mount now returns control sooner, SynScan and NexStar mounts park slightly short of the pole, and ZWO mounts respect a tracking change made while the mount is being moved by hand control. For DSLR-style cameras, stopping an exposure early now keeps the picture instead of discarding it, and unplugging the camera during a long exposure is noticed right away. It also updates the ToupTek camera software, and the main version's number stays at 6.0.1.",
+      "category": "fix",
+      "summaryHash": "984babab23f9791458cfc26d44863f1f484566eb"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4225,
+      "title": "docs(synscan): say when writes are accepted after AbortSlew; decision 0010 own-token publish",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4225",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-28T10:33:17Z",
+      "additions": 16,
+      "deletions": 6,
+      "changedFiles": 6,
+      "labels": [],
+      "summary": "This corrects the project's written notes about SynScan telescope mounts; nothing about how the software behaves has changed. The old text said that site, time and position updates are accepted as soon as a movement is cancelled, but the driver first confirms the mount has really stopped, which took about 2.4 seconds on a real mount. The notes, including the upcoming 7.0 release notes, now say to wait until the mount no longer reports that it is moving. A design document was also updated to describe how the driver shares mount status readings.",
+      "category": "docs",
+      "summaryHash": "2f681c1562aaabb0f116e1b79071953d9210d51e"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4222,
