@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T04:18:49.511Z",
+  "generatedAt": "2026-12-28T05:36:06.901Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4193,
+      "title": "fix(synscan): repeat the #1105 miss of a slew sent right after a landing (#4192)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4193",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-28T04:42:03Z",
+      "additions": 53,
+      "deletions": 3,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "Sky-Watcher telescope mounts run through a SynScan hand controller now recover properly when one move is sent right after another finishes. The hand controller sometimes stops noticeably off target, and the software normally corrects this by sending the move once more, but it skipped that correction for back-to-back moves and the move failed. It now uses the position it read at the end of the previous move, as long as that reading is no more than 3 seconds old. The move that failed before was corrected and landed when retested on a real mount.",
+      "category": "fix",
+      "summaryHash": "e04386e9fc086c22dde97470c06aabc3131b7901"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4178,
+      "title": "fix(telescopes): no SynScan or NexStar GoTo to the pole itself (#4173, #4185, #4186)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4178",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-28T04:41:06Z",
+      "additions": 177,
+      "deletions": 43,
+      "changedFiles": 11,
+      "labels": [],
+      "summary": "Telescope mounts run through a SynScan hand controller are no longer sent exactly to the celestial pole, because on a real mount this made the telescope swing the wrong way and stop about 105 degrees off. Parking now stops half a degree short of the pole, and requests to point within a quarter of a degree of it are refused with an error, except on mounts known to be the Alt-Az type. The default parking position for Celestron NexStar mounts was also moved half a degree away from the pole as a precaution, though that part was not tested on real Celestron equipment.",
+      "category": "fix",
+      "summaryHash": "1d16f4191703467544eedfec43b5365b10601d9e"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4130,
