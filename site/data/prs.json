@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T13:31:21.225Z",
+  "generatedAt": "2026-12-28T14:24:49.301Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,54 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4238,
+      "title": "Release 7.0.0: delete the consumed changelog fragments from main (part 3 of 3)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4238",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-28T14:20:56Z",
+      "additions": 0,
+      "deletions": 979,
+      "changedFiles": 243,
+      "labels": [],
+      "summary": "Internal release cleanup with no change to how the software behaves. This removes the last third (243 files) of the small release-note snippets that were already used in the 7.0.0 release notes, so they don't get listed again in the next release. Clearing them out separately also makes the main 7.0.0 merge (#4231) small enough for the automated reviewer to check. Until that merge lands, these entries won't appear in any release notes on the main branch.",
+      "category": "chore",
+      "summaryHash": "84f18585274189b572cc424c73a67bf70bab8f2f"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4237,
+      "title": "Release 7.0.0: delete the consumed changelog fragments from main (part 2 of 3)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4237",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-28T14:19:45Z",
+      "additions": 0,
+      "deletions": 1073,
+      "changedFiles": 243,
+      "labels": [],
+      "summary": "Internal release cleanup with no change to how the software behaves. This is the second of three batches, removing another 243 release-note snippets that were already used in the 7.0.0 release notes. It keeps those entries from being repeated in the next release and helps shrink the main 7.0.0 merge (#4231) so the automated reviewer can handle it. That merge needs to follow soon, because the main branch is missing these notes until it does.",
+      "category": "chore",
+      "summaryHash": "70f60dd4fb495dfc057050af9027984021501b6e"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4236,
+      "title": "Release 7.0.0: delete the consumed changelog fragments from main (part 1 of 3)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4236",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-28T14:17:50Z",
+      "additions": 0,
+      "deletions": 922,
+      "changedFiles": 243,
+      "labels": [],
+      "summary": "Internal release cleanup with no change to how the software behaves. This is the first of three batches, removing 243 release-note snippets that were already used in the 7.0.0 release notes. The full cleanup was too large for the automated reviewer to process in one go, so it was split up ahead of the main 7.0.0 merge (#4231). Until that merge lands, the main branch won't show these notes anywhere.",
+      "category": "chore",
+      "summaryHash": "a128eef845ee9c3603d3580a4211f79297de9535"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2375,
