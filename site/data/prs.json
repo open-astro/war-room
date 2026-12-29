@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T08:37:15.219Z",
+  "generatedAt": "2026-12-29T09:56:03.799Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,54 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4277,
+      "title": "Run and report QHY guide pulses correctly, and send a refused cooler-off again (7.0.1)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4277",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-29T09:24:02Z",
+      "additions": 633,
+      "deletions": 127,
+      "changedFiles": 9,
+      "labels": [],
+      "summary": "For QHY cameras, the software now reports that a guiding nudge (a small correction that keeps the telescope on target) is still in progress until the camera has actually finished it, and it no longer sends a waiting nudge after the user has disconnected. Stopping an exposure just before its image downloads no longer risks a hang, and a failed temperature reading now shows an error instead of a nonsensical number. If the camera refuses to turn its cooler off, the command is now tried up to three times, though the user still gets no error if all three fail. These fixes already existed in the main version and are being brought to the 7.0.1 release.",
+      "category": "fix",
+      "summaryHash": "544e5307815d9f5229da610ea99c4a00c9c9c365"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4274,
+      "title": "End ZWO camera guide pulses on time and report a refused turn-off (7.0.1)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4274",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-29T08:38:10Z",
+      "additions": 669,
+      "deletions": 95,
+      "changedFiles": 15,
+      "labels": [],
+      "summary": "Guiding nudges sent through a ZWO camera now end on time even when another ZWO camera is busy stopping an exposure, which previously could delay them by up to about three seconds. If the camera refuses to end a nudge, the software keeps retrying and tells the user the signal may still be on, rather than only noting it in a log. Separately, SVBONY cameras that have been closed or unplugged are now recognized as disconnected in more situations. The timing fix was checked on two real ZWO cameras, but without a mount attached, and the refusal case has only been tested in simulation.",
+      "category": "fix",
+      "summaryHash": "e52da6270594d8109fe7ea8fec03cd087c222141"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4276,
+      "title": "Stop the CGX's tracking at Connect and Disconnect (7.0.1)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4276",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-29T08:38:10Z",
+      "additions": 599,
+      "deletions": 113,
+      "changedFiles": 13,
+      "labels": [],
+      "summary": "Celestron CGX telescope mounts now actually stop moving when the last user disconnects; before, the mount could keep tracking the sky while the software reported it was still. The software also stops the mount when it first connects over USB or reconnects after a lost connection, in case it was left moving, and it now reports a failure if the mount never confirms the stop. In addition, some commands that were occasionally refused right after a stop now wait briefly for it to finish. This is for the 7.0.1 release, and some related work on the same issue remains open.",
+      "category": "fix",
+      "summaryHash": "c806a07e0446eebc7c16a79bcdf3e4ff1d313464"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2407,
