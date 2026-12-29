@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T18:41:28.729Z",
+  "generatedAt": "2026-12-29T20:39:52.511Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,54 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4311,
+      "title": "Stop the fake ConformU server without a crash, and fail a row that crashes (#4305)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4311",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-29T20:28:39Z",
+      "additions": 34,
+      "deletions": 3,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "The nightly checks that run each driver against a simulated device now fail when the test server crashes, including while it is shutting down. Previously those crashes were ignored, which could have hidden a real fault. The change also fixes the known shutdown crash affecting the ToupTek and Altair checks. Only test code and scripts changed, so the software users install is unaffected.",
+      "category": "ci",
+      "summaryHash": "74a3554a2311c694fe9a0927a19d4d62e94348fa"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4306,
+      "title": "Start ConformU with enough threads in the fake runs (#4304)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4306",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-29T20:28:39Z",
+      "additions": 15,
+      "deletions": 1,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "Fixes a false alarm in the nightly checks that run each driver against a simulated device. The testing tool, ConformU, was sometimes counting its own internal delay as the driver being slow, which caused a ToupTek camera check to fail at 1.03 seconds against a 1-second target. It now starts with enough capacity to avoid that delay, and the instructions for testing on real hardware use the same setting, though that part has not been tried on a real device. No drivers or user-facing software changed.",
+      "category": "ci",
+      "summaryHash": "9ff114d356ae5ebff5c2a4543054c0808503a69f"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4312,
+      "title": "Mounts: keep the MoveAxis time limit until the axis has really stopped (7.0.1)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4312",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-29T20:22:10Z",
+      "additions": 1249,
+      "deletions": 121,
+      "changedFiles": 23,
+      "labels": [],
+      "summary": "Makes telescope mounts safer in the 7.0 release line when an app starts moving the telescope and then goes silent. A 60-second limit is meant to stop that movement, but some commands could cancel it while the telescope was still moving, and a stop command that never reached the mount could be mistaken for a successful one. The limit now stays in place until the stop has really gone through, and a stop that fails to send is tried up to three times. The changes cover several mount brands, including ZWO, Celestron, iOptron, SynScan and OnStep, and also correct some cases where ZWO and Celestron mounts reported they were still moving after being stopped.",
+      "category": "fix",
+      "summaryHash": "a1cccaa6bcb6a5880cc448ca6c1c41b5cd938fa6"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4272,
