@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T23:37:47.758Z",
+  "generatedAt": "2026-12-29T23:41:28.547Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2415,
+      "title": "Stop the mount before the meridian also while a plan waits for a person, and flip first on Resume (#2406)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2415",
+      "author": "diegopereiran",
+      "base": "master",
+      "mergedAt": "2026-12-29T23:37:38Z",
+      "additions": 2179,
+      "deletions": 89,
+      "changedFiles": 48,
+      "labels": [],
+      "summary": "When an observing plan is paused waiting for a person, the telescope now stops tracking and guiding at the user's chosen \"Stop before meridian\" point, even if the automatic flip to the other side of the mount is turned on. Previously nothing checked this during such a wait, so the telescope could keep moving and hit its own pier. A message tells the person that the plan is waiting and to press Resume, which turns tracking back on and does any flip that is due before anything else. If tracking does not restart, the plan stays paused, takes no pictures and gives the reason.",
+      "category": "fix",
+      "summaryHash": "fabe7314f5c0a078b46e8e6948394f5d7780f8f9"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2413,
