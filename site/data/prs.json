@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T18:03:58.506Z",
+  "generatedAt": "2026-12-29T18:41:28.729Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4272,
+      "title": "Add SVBONY SV242 focuser driver (USB)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4272",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-29T18:11:23Z",
+      "additions": 2368,
+      "deletions": 65,
+      "changedFiles": 48,
+      "labels": [],
+      "summary": "AlpacaBridge can now control the SVBONY SV242 electronic focuser (the motor that brings a telescope into focus) over a USB cable, so owners no longer need a Windows computer to use it. It has not been tried on a real SV242 yet: the commands were worked out from how SVBONY's Windows driver behaves and tested only against a simulated focuser, and a check on real hardware is still owed. The driver only reads the focuser's status, moves it and stops it, so it never changes the owner's saved settings, and it reports an error if a move stops short of its target. The focuser's Wi-Fi connection is not supported.",
+      "category": "feature",
+      "summaryHash": "348d4b9db0ad1ec43b8fbdd4a85f086e2ebdd25c"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4308,
