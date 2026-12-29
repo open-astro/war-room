@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T21:39:04.670Z",
+  "generatedAt": "2026-12-29T22:38:18.123Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2414,
+      "title": "Say \"at least\" when the collimation check can only give a lower limit, and measure for it only after autofocus (#2363)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2414",
+      "author": "diegopereiran",
+      "base": "master",
+      "mergedAt": "2026-12-29T21:50:42Z",
+      "additions": 333,
+      "deletions": 33,
+      "changedFiles": 24,
+      "labels": [],
+      "summary": "After an autofocus, the app checks whether the telescope's mirrors are properly aligned, but a tilted mirror could make the problem look smaller than it really is. In those cases the result card and notification now say the error is \"at least\" a given amount, and a \"slight\" result becomes \"slight or more\" with advice to check the alignment before continuing. The app also now does the extra star measurement behind this check only on autofocus pictures, so there is less work for every other picture it analyzes. It has been tested with computer-made pictures but not yet on a real telescope, and a result without \"at least\" is not guaranteed to be exact.",
+      "category": "fix",
+      "summaryHash": "3c9cf9f2d5bd4e24ab1360008db7fa0bfb636d17"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4271,
