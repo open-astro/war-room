@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T17:41:49.638Z",
+  "generatedAt": "2026-12-29T18:03:58.506Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,54 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4308,
+      "title": "Power ports and Gemini hub: keep the reported value and the port in step (7.0.1)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4308",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-29T17:53:54Z",
+      "additions": 345,
+      "deletions": 45,
+      "changedFiles": 7,
+      "labels": [],
+      "summary": "When two apps set the same power port or dew heater at the same moment, the port, the value shown and the value saved for the next restart now always agree; before, a restart could restore the wrong setting. This covers the Sky-Watcher, iOptron, ToupTek and ZWO power ports. On the Gemini power hub, a dew heater output now shows the right value after its mode changes, instead of keeping an old one such as 80 where the maximum is 1. The fixes are for the 7.0 release line and were tested only with simulated devices, not real hardware.",
+      "category": "fix",
+      "summaryHash": "e6caf18b06f586cb598a0924eb63a6d3102bc640"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4307,
+      "title": "Mounts: repeat the client-silence stop after an AbortSlew that failed (7.0.1)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4307",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-29T17:52:18Z",
+      "additions": 152,
+      "deletions": 29,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "If a telescope mount is moving and the controlling app goes silent, AlpacaBridge stops the mount for safety. Previously, if the main stop command failed, the software could wrongly assume the mount had stopped and let it keep moving; now it checks again about a second later and repeats the stop until the mount stops or an app makes contact again. It still cannot retry while the mount is unable to report whether it is moving, for example when the connection is lost. The change applies to all mounts on the 7.0 release line and was tested only with simulated ones.",
+      "category": "fix",
+      "summaryHash": "a4a18ce035d60fa27db771a7466c24b98d7b86e1"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4309,
+      "title": "SynScan and NexStar: stop a motion that a lost link left running (7.0.1)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4309",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-29T17:50:43Z",
+      "additions": 1071,
+      "deletions": 45,
+      "changedFiles": 10,
+      "labels": [],
+      "summary": "If the connection to a SynScan or Celestron NexStar telescope mount drops while it is moving, the mount can keep going on its own. AlpacaBridge now remembers more reliably that it still needs to stop the mount, and does so the next time an app connects. On SynScan mounts this also covers small guiding movements and hand controllers that stop responding, and the mount goes back to tracking the sky afterwards only if it was doing so before. The Celestron change is smaller: the needed stop is now also remembered when an app disconnects after the connection is lost.",
+      "category": "fix",
+      "summaryHash": "85ec8f4fb6119b09f05710043ae805580326419d"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4270,
