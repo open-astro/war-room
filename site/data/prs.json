@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T09:56:03.799Z",
+  "generatedAt": "2026-12-29T10:47:04.924Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2410,
+      "title": "Put a ready-made Linux app on each GitHub Release (#2400)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2410",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-29T10:28:57Z",
+      "additions": 537,
+      "deletions": 158,
+      "changedFiles": 25,
+      "labels": [],
+      "summary": "From the first beta on, each release on GitHub will include a ready-made Linux version of the app, so Linux testers can download one file instead of building it themselves. Before it is published, the app is automatically installed and started on Ubuntu, Fedora and Arch, and it appears a few minutes after the release notes so that a failed app build never holds up the release or the server package. A new install guide for testers was added, and Windows and Mac versions are still to come. The final step that attaches the app to a release has only been tested in simulation, so the first real release will be its first live run.",
+      "category": "feature",
+      "summaryHash": "5485ebabdcfcc2373e08da57397c4fd0ce215c9e"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4277,
