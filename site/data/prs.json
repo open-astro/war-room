@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T00:20:44.349Z",
+  "generatedAt": "2026-12-29T01:19:39.885Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,90 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4254,
+      "title": "Fix two camera tests that depend on CI machine speed (7.0.x)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4254",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-29T01:06:13Z",
+      "additions": 10,
+      "deletions": 0,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "This is an internal, tests-only change on the 7.0 maintenance branch; nothing changes for camera users. A QHY camera test sometimes failed at random because it checked a result before the simulated camera had finished closing, and it now waits for that to finish. A ZWO camera test also gained an explicit check that no image is reported as ready while an exposure is still starting, which was previously covered only by chance. This should stop random failures from holding up correct changes.",
+      "category": "tests",
+      "summaryHash": "a3332cdbb4111ad93aaa4cfff06cd87b1c5d9ea3"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4209,
+      "title": "Document QHY readout timings and mark capture session adoption complete",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4209",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-29T00:58:39Z",
+      "additions": 22,
+      "deletions": 17,
+      "changedFiles": 5,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This updates documentation and code comments only, so QHY cameras behave exactly as before. It records timings from two real cameras, the miniCam8M and QHY5III585M, showing that both finish up within the existing two-second limit after an exposure is cancelled. With that evidence, the QHY camera is now marked as fully moved over to the project's shared exposure-handling system. The author notes that other USB connections or camera software versions could be slower.",
+      "category": "docs",
+      "summaryHash": "3cd3e8bf166a3677b1086f8598b5825c818a2468"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4205,
+      "title": "Test fake ConformU row selection and check workflow paths for drift",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4205",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-29T00:58:39Z",
+      "additions": 357,
+      "deletions": 168,
+      "changedFiles": 7,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This is an internal change to the project's automated testing, with no effect on users. The rules that decide which simulated-device tests run for each proposed change now live in one script that contributors can also run on their own machines. New checks flag gaps in those rules, such as a missing entry that could cause a device's tests to be silently skipped. The author compared the old and new selection across 737 cases and found identical results.",
+      "category": "ci",
+      "summaryHash": "2b84b1a05b0d458c1e068d821d712a1b4552891a"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2389,
+      "title": "Give the Sequencer a narrow dome role, and never leave a dome open because it did not answer (#1545)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2389",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-29T00:56:35Z",
+      "additions": 979,
+      "deletions": 1207,
+      "changedFiles": 44,
+      "labels": [],
+      "summary": "The observatory app no longer assumes a dome has no shutter just because the dome failed to answer, a mistake that could leave it open in bad weather without any warning. It now treats the answer as unknown, waits for a reply up to a limit, and then either closes the dome or alerts the user. Dome steps that fail now give a reason, and a slow answer about whether the dome can turn no longer switches off \"Follow the mount\". Behind the scenes, the old dome connection code was replaced with a simpler version, as was done earlier for the focuser and camera.",
+      "category": "fix",
+      "summaryHash": "a56d0277b74faf275f08e5faec298e6ef8f7ec13"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2394,
+      "title": "Let two Polar Align stop tests turn the fake mount on its own clock, so a stalled CI machine does not fail them",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2394",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-29T00:48:02Z",
+      "additions": 2,
+      "deletions": 2,
+      "changedFiles": 1,
+      "labels": [],
+      "summary": "This is a tests-only change, with nothing different in the app itself. Two tests for stopping a Polar Align run could fail when the test machine paused briefly, because their simulated mount kept turning in real time. They now use a simulated mount whose turns take no real time, so a slow machine should not make them fail. The author notes that some other Polar Align tests still have the same weakness.",
+      "category": "tests",
+      "summaryHash": "f0700666da50ddd99b558fde3bf26c48aceccf65"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2391,
