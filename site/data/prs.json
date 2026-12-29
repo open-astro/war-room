@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T20:39:52.511Z",
+  "generatedAt": "2026-12-29T21:39:04.670Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4271,
+      "title": "Detect idle GPhoto USB loss before the next exposure",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4271",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-29T21:03:35Z",
+      "additions": 387,
+      "deletions": 40,
+      "changedFiles": 14,
+      "labels": [],
+      "summary": "AlpacaBridge now notices when a USB-connected camera that uses the GPhoto driver is unplugged or powered off while sitting idle. Previously it kept showing the camera as connected until someone tried to take the next picture; now it checks about once a second and reports the lost connection, and reconnecting after plugging back in is meant to restore service. It cannot detect a camera that goes to sleep but stays on USB, and if the system has no usable USB record for the camera, the loss is still only found at the next exposure. This has only been tested with simulated cameras so far, so a check with a real camera is still pending.",
+      "category": "fix",
+      "summaryHash": "3577fc8c48fd7a912158ec009d9409c5e0ed8483"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4311,
