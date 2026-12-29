@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T15:43:40.836Z",
+  "generatedAt": "2026-12-29T17:41:49.638Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4270,
+      "title": "Exclude pre-Sync positions from SynScan Alt-Az Park retries",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4270",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-29T16:51:35Z",
+      "additions": 73,
+      "deletions": 7,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "Fixes a problem with parking telescopes on SynScan mounts right after the user re-aligns the mount's position (a \"Sync\"). If the mount missed its park position, the software could rely on an outdated pre-Sync position, wrongly try again, and report the telescope as parked. It now retries only if it has a fresh position reading taken since the Sync. As a result, parking immediately after a Sync can now fail with an error instead of retrying, in which case users should check the mount and wait for a position update before parking again; this was tested on simulated mounts only, not real hardware.",
+      "category": "fix",
+      "summaryHash": "7f161aba609853d006a15e0d5e85d0218d78e8c6"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4302,
