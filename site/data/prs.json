@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T22:38:18.123Z",
+  "generatedAt": "2026-12-29T23:37:47.758Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2413,
+      "title": "Count the unattended shutdown again after a sign of the person, and warn 5 minutes before it (#2409)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2413",
+      "author": "diegopereiran",
+      "base": "master",
+      "mergedAt": "2026-12-29T23:16:06Z",
+      "additions": 1204,
+      "deletions": 126,
+      "changedFiles": 32,
+      "labels": [],
+      "summary": "When a failure pauses a night's run and nobody responds, the system shuts the telescope equipment down safely after a wait (30 minutes on a new profile). Previously, simply opening the app once cancelled that protection for the rest of the night, so someone who took a quick look and went to bed could leave the equipment powered and tracking until morning. Now each sign that someone is there restarts the full wait instead, and a notice appears 5 minutes before the shutdown so a person working at the telescope can close it to get more time. Pauses a person chose themselves still never trigger the shutdown, and resuming, stopping or ending the night clears the countdown.",
+      "category": "fix",
+      "summaryHash": "67d4c1c210b662cc61ddcea533c2d7133c173dde"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2414,
