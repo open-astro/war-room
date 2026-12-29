@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T06:39:20.468Z",
+  "generatedAt": "2026-12-29T07:37:53.521Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2408,
+      "title": "ci: never mark or close a parked (P5) issue as stale",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2408",
+      "author": "diegopereiran",
+      "base": "master",
+      "mergedAt": "2026-12-29T07:24:41Z",
+      "additions": 18,
+      "deletions": 7,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "Issues that have been deliberately parked until a maintainer makes a decision will no longer be flagged as inactive or closed automatically. The project's daily cleanup normally flags issues after 30 quiet days and closes them 30 days later, which would eventually have swept up parked ideas that are quiet on purpose. Other lower-priority issues are still cleaned up as before, and nothing in the app itself changes.",
+      "category": "ci",
+      "summaryHash": "3dea748237338766e45566e384c45c195aca9db3"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4273,
+      "title": "ci: mark and close stale pull requests, no longer a dry run",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4273",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-29T06:57:05Z",
+      "additions": 23,
+      "deletions": 19,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "The project's daily cleanup now acts on inactive pull requests (proposed code changes) for real, after about six weeks of only logging what it would do. A pull request with no activity for 30 days gets flagged, then closed 14 days later if nothing happens; drafts are flagged but never closed, and high-priority or on-hold work is left alone. The trial run never found a pull request to flag, so the flagging and closing steps have not yet been exercised on a real one here. Runs started by hand still change nothing by default, and that safeguard now covers pull requests as well as issues.",
+      "category": "ci",
+      "summaryHash": "e6eb5e0e89a8725bd19e505119057d9e2eba2f3e"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2392,
