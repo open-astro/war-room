@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T14:44:12.051Z",
+  "generatedAt": "2026-12-29T15:43:40.836Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4302,
+      "title": "iOptron iFR, ZWO CAA and focusers: send no move after a Halt or a Disconnect (7.0.1)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4302",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-29T14:55:36Z",
+      "additions": 831,
+      "deletions": 82,
+      "changedFiles": 27,
+      "labels": [],
+      "summary": "Stopping or disconnecting certain iOptron and ZWO telescope focusers and camera rotators now cancels any move that was still waiting to be sent, so a stopped device no longer starts moving afterwards. The cancelled move is reported as failed, and the controlling app has to send it again if it is still wanted. On iOptron's iFR rotator, moves now wait until an angle calibration (\"Sync\") finishes, which prevents turns to a mirrored angle, and a Sync now reports failure if the rotator does not return to its reversed setting. The fixes are for the 7.0 stable release line (7.0.1); most were already in the main version, but two still need to be carried over there.",
+      "category": "fix",
+      "summaryHash": "19b7dc267bbfc3da9d7ee807d339924c69061a83"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4303,
