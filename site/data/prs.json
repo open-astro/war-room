@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T02:26:19.300Z",
+  "generatedAt": "2026-12-29T03:41:03.453Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,70 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4267,
+      "title": "Make the stop of the server final, so the drivers always send their motor stops (7.0.1)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4267",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-29T03:10:44Z",
+      "additions": 594,
+      "deletions": 76,
+      "changedFiles": 8,
+      "labels": [],
+      "summary": "Shutting down the telescope server is now final, so the commands that stop the motors should no longer be skipped. Before, a restart from the web page could bring the server back to life mid-shutdown, or a slow image download could delay it until the system force-killed it. Image downloads still running 2 seconds after shutdown begins are now cut off, while an ordinary restart still lets them finish. Some equipment calls already in progress can still hold up a shutdown, and a restart that waits more than 30 seconds on a slow download may now stop a moving telescope.",
+      "category": "fix",
+      "summaryHash": "a772c54d696fa5bf2a2a5a9155fa0c77f5491c9d"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2395,
+      "title": "Stop CI failures of real-time tests: retry after a stall, and wait for the end of the dome's closing",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2395",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-29T03:04:29Z",
+      "additions": 260,
+      "deletions": 1,
+      "changedFiles": 14,
+      "labels": [],
+      "summary": "This is an internal testing change; the app behaves the same for users. Forty polar alignment tests that depend on real-time timing now run again, up to three attempts in total, but only if they failed while the test machine had briefly frozen. The weather and dome tests also now wait until the dome has completely finished closing before moving on. This should stop slow test machines from blocking good changes, though a rare real fault that coincides with a freeze could pass on a retry.",
+      "category": "tests",
+      "summaryHash": "7c68a7a03bad5e129179b905ce69953041cec8fa"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4265,
+      "title": "Report mount link faults before stored motion errors",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4265",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-29T02:56:35Z",
+      "additions": 74,
+      "deletions": 33,
+      "changedFiles": 7,
+      "labels": [],
+      "summary": "When the server loses contact with a telescope mount, status checks now report that lost connection first instead of an older error from a failed movement. This covers certain home, park and guiding checks on Celestron NexStar, OnStep and Rainbow Astro mounts. The older error is kept and shows up again once the connection returns. It was tested with simulated mounts, not real hardware.",
+      "category": "fix",
+      "summaryHash": "57bfdf2c97a35e381689545cd80c8cd95d418a7d"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4264,
+      "title": "Fix run list quoting and test the fake ConformU row output",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4264",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-29T02:46:43Z",
+      "additions": 45,
+      "deletions": 10,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "This is an internal fix to the automated checks, with no effect on users. A stray quotation mark in the list of simulated-device tests could make the tests listed after it silently disappear, and that can no longer happen. The change also adds checks for the script that picks which tests to run and updates the related instructions.",
+      "category": "ci",
+      "summaryHash": "40426d043381f2ffbc68e076572e6110f48a63ae"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2393,
