@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T03:41:03.453Z",
+  "generatedAt": "2026-12-29T05:39:58.559Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,54 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2403,
+      "title": "Show the credits of the sky map, the catalogs and the fonts in the app",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2403",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-29T05:14:49Z",
+      "additions": 856,
+      "deletions": 539,
+      "changedFiles": 26,
+      "labels": [],
+      "summary": "The app's licenses page now credits the sky map engine, its sky data and pictures, the bundled sky catalogs, and the fonts, and it can be read without an internet connection. Before this, those items were missing from the page, and the project's own notice file wrongly said one catalog was unmodified; that is now corrected. Some unused icons and scripts with no stated license were also removed. A few bundled sky map files still have no stated license, so the app names only their source.",
+      "category": "feature",
+      "summaryHash": "6d325637a272691c8871953d262e621f18d8719b"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2386,
+      "title": "Give the Sequencer a narrow rotator role, and never turn from an angle nobody knows (#1545)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2386",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-29T05:00:32Z",
+      "additions": 658,
+      "deletions": 754,
+      "changedFiles": 43,
+      "labels": [],
+      "summary": "The software that controls the camera rotator now treats an angle it doesn't know as \"unknown\" instead of recording a false value, and it will not start a turn from one. Previously a missing angle could cause later settings changes to fail to save, and the position check could say it had corrected the rotator when the rotator had actually rejected the correction. Those rejections are now reported with a reason. This is one step in a larger cleanup of how the app talks to each piece of equipment, and no app screens were redesigned.",
+      "category": "fix",
+      "summaryHash": "f1e172fd75de2fdeb3bbacdbc3971657279ddb8b"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2405,
+      "title": "Say why a guide dark build was refused, and wait a minute between tries to put the binning back (#2358)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2405",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-29T04:58:08Z",
+      "additions": 235,
+      "deletions": 22,
+      "changedFiles": 13,
+      "labels": [],
+      "summary": "When the app refuses to build guide camera calibration frames because the guiding software's settings don't match the open profile, the full settings view now explains why and which button to press, in English and Brazilian Portuguese. Before, it only said that the last request had failed. Also, if the guide camera's original image setting can't be restored after a build ends early, the app now generally waits a minute between tries instead of retrying every five seconds, so it is less likely to block someone from starting guiding. In some cases that setting may therefore come back up to a minute later than before.",
+      "category": "fix",
+      "summaryHash": "da8a3ea242be7e0af62e17526a5baecbfc093da8"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4267,
