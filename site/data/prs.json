@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T07:37:53.521Z",
+  "generatedAt": "2026-12-29T08:37:15.219Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2407,
+      "title": "Ask for the versions and the bug report file in a form",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2407",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-29T07:58:25Z",
+      "additions": 72,
+      "deletions": 32,
+      "changedFiles": 6,
+      "labels": [],
+      "summary": "Reporting a bug on GitHub now uses a form with separate fields for what happened, the software versions, the computers and gear involved, and the bug report file from the app. The old free-text template pointed people to a menu that does not exist in the app; the form, user guide and contributor guide now give the correct route. The form also warns that reports are public. The app itself did not change, and the form had not yet been viewed on GitHub when this was written, because GitHub only shows it after the merge.",
+      "category": "docs",
+      "summaryHash": "86ea0210334a0e385cd4924f12effe4a845bd0be"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4275,
+      "title": "Drop leftover NexStar replies and refuse an overlong ZWO clock reply (7.0.1)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4275",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-29T07:41:24Z",
+      "additions": 151,
+      "deletions": 3,
+      "changedFiles": 6,
+      "labels": [],
+      "summary": "This brings two telescope mount fixes to the stable 7.0 version. For Celestron NexStar mounts, leftover replies are now thrown away before each new command, so an old answer is no longer mistaken for the new one and shown as a wrong position. For ZWO AM mounts, an abnormally long clock reply is now rejected instead of crashing the whole server. One gap remains: a NexStar reply that arrives late, after the next command has been sent, can still be misread, and the fixes have not been tried on a real mount.",
+      "category": "fix",
+      "summaryHash": "d3efbdf006739e5c271c9acd4a0a980b443f2aaf"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2408,
