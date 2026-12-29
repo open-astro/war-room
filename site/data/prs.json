@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T12:45:56.879Z",
+  "generatedAt": "2026-12-29T14:44:12.051Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,56 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4303,
+      "title": "OnStep: Park after a boot, Azimuth at home, and a stop check that waits for slow mounts",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4303",
+      "author": "kern2011",
+      "base": "main",
+      "mergedAt": "2026-12-29T14:32:09Z",
+      "additions": 680,
+      "deletions": 68,
+      "changedFiles": 16,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Telescope mounts running OnStep controllers now behave more reliably in four situations found during testing on real hardware. Parking works right after the controller powers up, the compass direction no longer reads 360 instead of 0 at the home position, and a move refused because of a triggered limit switch now says so instead of blaming the target. The software also gives slow mounts more time to brake (up to 25 seconds, depending on their speed), so they no longer trigger false \"stop failed\" errors.",
+      "category": "fix",
+      "summaryHash": "714e05ae40fb3e470b241e8f7133bcacc4ed1de6"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2412,
+      "title": "Stop the mount before the meridian again after a plan's Resume, and drop a camera question that is over (#2344)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2412",
+      "author": "diegopereiran",
+      "base": "master",
+      "mergedAt": "2026-12-29T14:28:52Z",
+      "additions": 400,
+      "deletions": 32,
+      "changedFiles": 20,
+      "labels": [],
+      "summary": "Fixes a safety gap where a telescope mount could keep tracking past its safe limit and hit the pier after someone resumed a paused plan. The \"stop before the meridian\" protection (the point where the target crosses the highest part of the sky) now applies again each time a plan is started or resumed, or the telescope is re-centered on its target. The app also stops asking the user to turn the camera once that target is over, gives clearer advice in the limit alert, and keeps the \"Skip this target\" button visible while a plan is paused. A similar problem on mounts that flip sides automatically is tracked separately and not changed here.",
+      "category": "fix",
+      "summaryHash": "940f1de88a830956d87a0af90284d380ed39558f"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4301,
+      "title": "Remote Alpaca: send no command after a Disconnect, and end a silent name lookup in time (7.0.1)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4301",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-29T14:20:25Z",
+      "additions": 1018,
+      "deletions": 443,
+      "changedFiles": 32,
+      "labels": [],
+      "summary": "When AlpacaBridge controls equipment through another server, commands still waiting in line are no longer sent after the user disconnects, so a focuser, cover or camera can't start up unexpectedly. Stop commands are still always sent, for safety. Network calls also now end on time when a server's name can't be looked up, which also covers the weather services, and covers on older servers now report whether they are moving or changing instead of giving an error. This brings fixes already in the main version to the upcoming 7.0.1 release.",
+      "category": "fix",
+      "summaryHash": "5eca8deef407de8730f542119eba7be4538f6029"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4300,
