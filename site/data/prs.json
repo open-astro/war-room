@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T00:36:49.555Z",
+  "generatedAt": "2026-12-30T03:34:43.975Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,116 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2419,
+      "title": "Ask the rig again when it did not say if it waits for the camera (#2362)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2419",
+      "author": "pauleyj",
+      "base": "master",
+      "mergedAt": "2026-12-30T03:25:19Z",
+      "additions": 82,
+      "deletions": 9,
+      "changedFiles": 3,
+      "labels": [
+        "safe-to-review",
+        "ready-for-agent"
+      ],
+      "summary": "Before a session starts, the app tells you which targets need the camera turned by hand, but a single lost request to the telescope computer could make those notes disappear. The app now asks again several times, with longer waits between tries, instead of treating a failed request as a \"no\". If it still gets no answer after about 40 seconds, it stops until the connection comes back or the page is reopened. This has not been tested on real hardware.",
+      "category": "fix",
+      "summaryHash": "96fc935a69d8d11d4544d691a1d05915ee41146c"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2422,
+      "title": "Start guiding again after a Skip of the camera question (#2362)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2422",
+      "author": "pauleyj",
+      "base": "master",
+      "mergedAt": "2026-12-30T02:54:44Z",
+      "additions": 544,
+      "deletions": 22,
+      "changedFiles": 13,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "When a plan asks someone to turn the camera by hand, it stops guiding (the fine tracking that keeps stars sharp) while it waits. Pressing Skip at that point used to leave guiding off, so the following photos could be taken unguided. Guiding now starts again before the next photo of the sky, and if it cannot start, the plan pauses and says why. It stays off when it should, such as after a Stop, after parking the telescope, or when the plan itself turns guiding off.",
+      "category": "fix",
+      "summaryHash": "1c518b7773fe69c103f36b8df95f9ecae2eea1fe"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2420,
+      "title": "Keep the wrong-side note with the guider calibration over a restart (#2355)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2420",
+      "author": "pauleyj",
+      "base": "master",
+      "mergedAt": "2026-12-30T02:54:44Z",
+      "additions": 210,
+      "deletions": 24,
+      "changedFiles": 10,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "With some telescope mounts, the guiding system can be calibrated for the wrong side of the mount, which makes it correct in the wrong direction once the mount flips over mid-night. The software already noticed this but forgot it after a restart; it now saves the note and recalibrates when needed, so a restart does not cost badly guided photos. Calibrations made by an older version carry no such note, so a bad one from before the update would not be caught. This was tested with a simulated guider, not on real hardware.",
+      "category": "fix",
+      "summaryHash": "b48efda4481a28e50f2cc64fe5eb889cc1431938"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2418,
+      "title": "Say that no rotator is connected instead of a rig error (#2366)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2418",
+      "author": "pauleyj",
+      "base": "master",
+      "mergedAt": "2026-12-30T02:51:16Z",
+      "additions": 322,
+      "deletions": 36,
+      "changedFiles": 23,
+      "labels": [
+        "safe-to-review",
+        "ready-for-agent"
+      ],
+      "summary": "If you try to turn, stop, sync or reverse the camera rotator when none is connected, the app now says that no rotator is connected instead of showing a general \"your rig hit an error\" message. The new message is available in English and Brazilian Portuguese. Requests to turn or sync to an invalid angle are now also rejected as a bad value rather than reported as a system error. This is the first of several device types to get clearer messages.",
+      "category": "fix",
+      "summaryHash": "b8de3fcbbdd986bb3a06765c06561b5da9c33e0a"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2417,
+      "title": "Make and try Windows installers for x64 and ARM64 (#2398)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2417",
+      "author": "pauleyj",
+      "base": "master",
+      "mergedAt": "2026-12-30T02:51:15Z",
+      "additions": 332,
+      "deletions": 4,
+      "changedFiles": 9,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The project can now build Windows installers for the app, for both standard (x64) and ARM64 computers, so beta testers will not have to build it themselves. They are not available to download yet; publishing them is separate work. The installers need no admin rights and keep your settings when you uninstall, and automated checks now install, start and remove the app on both kinds of computer. They are not signed yet, so Windows will show a security warning when someone runs one.",
+      "category": "feature",
+      "summaryHash": "2bac34d8403af617b4bc30de79d0792ed4f4c25c"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2416,
+      "title": "Move the mount after bad weather only when the person asked for it (#2397)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2416",
+      "author": "pauleyj",
+      "base": "master",
+      "mergedAt": "2026-12-30T02:49:55Z",
+      "additions": 371,
+      "deletions": 104,
+      "changedFiles": 9,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "After bad weather, the software could move the telescope mount without being asked in two situations: when you had taken over and paused the plan yourself, and when it was recovering from a lost guide star with automatic resume switched off. In both cases it now leaves the mount alone and waits for you to press Resume. With automatic resume off, you also now get a notice that it is safe again but the plan is still paused, even on setups without a closed dome. One gap remains: if you take over while the telescope is already re-centering or leaving its parked position, it may still finish that movement or start tracking.",
+      "category": "fix",
+      "summaryHash": "02356f8610cc42d22cb9609a1d5af688ac7e9eb5"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4314,
