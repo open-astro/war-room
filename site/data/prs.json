@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T08:30:23.168Z",
+  "generatedAt": "2026-12-30T09:29:54.635Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,40 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2433,
+      "title": "Keep a plan paused for bad weather until its lost device is back too",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2433",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-30T08:50:26Z",
+      "additions": 421,
+      "deletions": 28,
+      "changedFiles": 14,
+      "labels": [],
+      "summary": "When bad weather pauses an observing plan and the camera, mount or guider is lost in the meantime, the plan now stays paused with the telescope parked until it is safe again and the device is back. Before, the plan could restart on its own with equipment still missing. A notice says which device Ara is waiting for, and if Ara gives up on that device, the plan waits for someone to press Resume. This was checked with automated tests but not on real telescope hardware.",
+      "category": "fix",
+      "summaryHash": "84670466e45c943c3a6652383215e75e73b2814b"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2428,
+      "title": "Say that no dome is connected instead of a rig error (#2366)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2428",
+      "author": "pauleyj",
+      "base": "master",
+      "mergedAt": "2026-12-30T08:32:55Z",
+      "additions": 353,
+      "deletions": 105,
+      "changedFiles": 22,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "If someone tries to move, park or otherwise control the observatory dome when none is connected, the app now says that no dome is connected, in English or Brazilian Portuguese. Before, most of these commands showed a general \"your rig hit an error\" message that pointed people to the logs, when they only needed to connect the dome. Asking the dome to turn to an invalid direction is now also reported as a bad value rather than a system error. This was not tested on real dome hardware.",
+      "category": "fix",
+      "summaryHash": "31e270f2c3758324b8dbdecd8e06b283aefd2444"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2432,
