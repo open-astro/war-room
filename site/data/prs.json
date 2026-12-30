@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T09:29:54.635Z",
+  "generatedAt": "2026-12-30T10:29:16.245Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2435,
+      "title": "Keep a plan that waits for a person paused after bad weather",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2435",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-30T10:23:58Z",
+      "additions": 91,
+      "deletions": 1,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "When the telescope's plan is paused for a problem only a person can settle, such as runaway guiding (the system that keeps the telescope locked on its target) or a full disk, it now stays paused until someone presses Resume. Previously, if bad weather arrived during that pause and then cleared, the software would restart the plan by itself with the original problem still unsolved. Now the telescope stays parked after the weather clears and a notice says the plan is still paused. The fix is covered by new automated tests but has not been tried on real telescope hardware.",
+      "category": "fix",
+      "summaryHash": "a485a5d161a9c797e087b1ba097d24b77c75404d"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2433,
