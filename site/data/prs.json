@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T20:27:32.992Z",
+  "generatedAt": "2026-12-30T21:27:25.192Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,40 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2442,
+      "title": "Say that no camera is connected when a cancel comes too late (#2366)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2442",
+      "author": "pauleyj",
+      "base": "master",
+      "mergedAt": "2026-12-30T21:16:13Z",
+      "additions": 201,
+      "deletions": 37,
+      "changedFiles": 13,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "If you press Cancel on an exposure after the camera has already disconnected, the app now tells you no camera is connected and to connect one, instead of showing a vague \"Your rig hit an error\" message. Turning on cooling, changing the readout mode and starting Live View now give the same clear message when no camera is connected. The published description of these commands was also corrected to match how they really respond. Any script that expected a server error from a late cancel will now get a \"no camera\" refusal instead.",
+      "category": "fix",
+      "summaryHash": "0c7e05ea3f003f7d0028e6f00693c2570ea50232"
+    },
+    {
+      "repo": "open-astro/araos-skywatcher-synlink-rk3566",
+      "number": 11,
+      "title": "Ship AlpacaBridge 7.0.0; README: hotspot or WiFi, not both",
+      "url": "https://github.com/open-astro/araos-skywatcher-synlink-rk3566/pull/11",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-30T20:32:01Z",
+      "additions": 215,
+      "deletions": 18,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "The system image for the Sky-Watcher SynLink controller now comes with the finished AlpacaBridge 7.0.0 instead of a beta, and is set to receive only stable updates. After a restart, the SynLink now gives your saved WiFi network about 30 seconds to connect before falling back to its own hotspot; before, it could get stuck on the hotspot even with your router in range. The guide now explains that the device can run its hotspot or join your WiFi, but not both at once, and that a wrong saved password makes startup slower. The image was tested on a real device and rejoined home WiFi on 7 of 7 restarts, though the dew heaters, sensors and mount port were not tested on this version.",
+      "category": "feature",
+      "summaryHash": "4ff105d9c474f346f429d8157302f2937119c51b"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2447,
