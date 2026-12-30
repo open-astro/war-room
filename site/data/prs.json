@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T17:30:03.087Z",
+  "generatedAt": "2026-12-30T19:28:14.025Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2443,
+      "title": "Send the guider its settings again when the guide camera is back (#2439)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2443",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-30T19:13:24Z",
+      "additions": 798,
+      "deletions": 23,
+      "changedFiles": 15,
+      "labels": [],
+      "summary": "If the guide camera (the one that keeps the telescope locked on target) was unplugged while settings were being applied, the app used to refuse to guide until the whole computer was restarted. Now it resends the settings by itself once the camera is back, and tries once more before refusing a request to start guiding. The safeguard against guiding with another profile's camera stays in place, and the error messages are now in plain language instead of technical terms. The author notes this was tested only against a simulated guider, not on real equipment.",
+      "category": "fix",
+      "summaryHash": "a848d077a94077b46bce48acaace580d6f37d80d"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2441,
