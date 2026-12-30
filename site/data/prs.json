@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T23:41:28.547Z",
+  "generatedAt": "2026-12-30T00:36:49.555Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4314,
+      "title": "test: stop six tests that fail at random on a slow CI machine",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4314",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-30T00:13:03Z",
+      "additions": 86,
+      "deletions": 54,
+      "changedFiles": 9,
+      "labels": [],
+      "summary": "This change only touches automated tests; nothing changes for users of the software. Six tests for several telescope mount brands could fail at random when the test machine was slow, which blocked merges and could hide real problems, so they were reworked to depend far less on machine speed. One very long set of iOptron mount checks was also split into two so it no longer hits the 15-minute limit. As a trade-off, one Sky-Watcher speed check is now more lenient, and the author could not reproduce two of the six failures (Sky-Watcher and Rainbow Astro) to confirm those fixes directly.",
+      "category": "tests",
+      "summaryHash": "9d4d330f1899f84c0b88bacef9a8891a9c1a540c"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4313,
+      "title": "test: stop random failures of a Player One and a Sky-Watcher test (#3577)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4313",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-29T23:57:58Z",
+      "additions": 19,
+      "deletions": 8,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "This change only touches automated tests, this time on the stable 7.0 version of the project; nothing changes for users. It fixes a Player One camera test that occasionally crashed because of a timing clash inside the test itself, a correction the main version already had. It also relaxes the time limit in a Sky-Watcher mount test that could fail on slow test machines, so that failures are more likely to point to real problems.",
+      "category": "tests",
+      "summaryHash": "82637a227484bf5137d6e87393b9037c31fca6a2"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2415,
