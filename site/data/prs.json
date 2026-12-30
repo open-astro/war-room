@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T10:29:16.245Z",
+  "generatedAt": "2026-12-30T12:27:35.790Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,24 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4317,
+      "title": "Add OnStep ConformU reports on current main (#3923)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4317",
+      "author": "kern2011",
+      "base": "main",
+      "mergedAt": "2026-12-30T11:52:07Z",
+      "additions": 2453,
+      "deletions": 1879,
+      "changedFiles": 14,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This documentation-only update refreshes the hardware test results for OnStep telescope equipment, showing that the current version of the software passes the standard compatibility checks with no errors on real devices. It replaces eight older reports for a telescope mount, focuser, rotator and switch, and adds a new one for a home-built telescope controller connected by USB, bringing the validated device count to 120. The home-built telescope did not pass over Wi-Fi: two runs each failed one or two speed-related checks, so no report was kept. The team attributes this to how the testing tool measures time rather than to a fault in the software, and has reported it to the tool's makers.",
+      "category": "docs",
+      "summaryHash": "3475b7f7ce44cf594fd86997ff910a97e00e545b"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2435,
