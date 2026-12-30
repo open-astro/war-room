@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T19:28:14.025Z",
+  "generatedAt": "2026-12-30T20:27:32.992Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2447,
+      "title": "Read the state of a run once when asking whether it is paused",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2447",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-30T20:13:12Z",
+      "additions": 6,
+      "deletions": 2,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "Fixes a rare timing glitch where Ara could think an observing plan was not paused if bad weather paused it at the very moment a lost device came back. When that happened, the notice could wrongly tell people to press Resume, even though the plan would continue by itself once the weather was safe, or it could fail to say the plan was still paused. Ara now checks the plan's status once instead of twice, so a change in between can no longer confuse it. No new automated test was added, but an existing test that had failed because of this glitch remains in place.",
+      "category": "fix",
+      "summaryHash": "ebafcf6a8794bf4462560f48f5b835e39b6a03fd"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2443,
