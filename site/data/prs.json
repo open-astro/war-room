@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T07:31:45.851Z",
+  "generatedAt": "2026-12-30T08:30:23.168Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,54 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2432,
+      "title": "Keep the cooler after a failed read and always warm the camera slowly",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2432",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-30T08:13:47Z",
+      "additions": 406,
+      "deletions": 108,
+      "changedFiles": 9,
+      "labels": [],
+      "summary": "A single missed answer from the camera no longer makes the app decide the camera has no cooler; it now asks again for up to 30 seconds and still tries the cooler in the meantime. The camera is also warmed up slowly even when its temperature can't be read, starting from the temperature the cooler was set to, both in the normal warm-up and in the unattended shutdown. This matters because warming a cold sensor too fast is bad for it, and losing cooling can cost a night of imaging. If neither temperature can be read for about a minute, the normal warm-up still just switches the cooler off. It has not been tested on real hardware.",
+      "category": "fix",
+      "summaryHash": "31eda0f0118121a6c296be3e65061a78e6c84946"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2431,
+      "title": "Start guiding again after a Skip of a slew (#2423)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2431",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-30T07:51:00Z",
+      "additions": 317,
+      "deletions": 42,
+      "changedFiles": 8,
+      "labels": [],
+      "summary": "If someone skips a step that moves the telescope, guiding (the fine tracking that keeps the telescope on target) now comes back on before the next picture of the sky is taken. Before this, guiding could stay off after a skip, or in a repeating plan switch back on after the plan had deliberately stopped it. It still stays off when the plan or a person has turned it off on purpose. The fix has not been tried on a real mount or guider.",
+      "category": "fix",
+      "summaryHash": "6411ee7d52f72af53ea865e666917738333ceebb"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2430,
+      "title": "Ask the person when nobody can say on which side the mount is past the meridian (#2355)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2430",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-30T07:34:06Z",
+      "additions": 581,
+      "deletions": 44,
+      "changedFiles": 35,
+      "labels": [],
+      "summary": "Around the middle of the night's path across the sky, some telescope mounts must flip to the other side, and the app can't always tell whether that has happened. When it can't tell, the plan now pauses before the next picture, stops the mount's tracking and guiding, and asks the person to check that the mount can move freely and press Resume, after which the app does the flip. Previously it could carry on with the telescope on the wrong side. Plans that begin by pointing the telescope at a target are not affected, but an unattended plan that hits this case will wait for someone. It has not been tested on real hardware yet.",
+      "category": "fix",
+      "summaryHash": "ae4ca0c491821c6968f3fcf8ae10228a839c55d5"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2429,
