@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T03:34:43.975Z",
+  "generatedAt": "2026-12-30T04:33:50.372Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,74 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2425,
+      "title": "Say that no flat panel is connected instead of a rig error (#2366)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2425",
+      "author": "pauleyj",
+      "base": "master",
+      "mergedAt": "2026-12-30T04:26:58Z",
+      "additions": 137,
+      "deletions": 16,
+      "changedFiles": 19,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "If someone tries to change the cover, light or brightness of a flat panel that isn't connected, the app now simply says that no flat panel is connected. Before, it showed a vague \"your rig hit an error\" message and sent people to the logs, when all they had to do was connect the device. The message appears in English and Brazilian Portuguese, and an out-of-range brightness is now also reported as a bad value rather than a system error. It has not been tried on real hardware yet.",
+      "category": "fix",
+      "summaryHash": "0012cec0a1f9ac748e9d3e7fd35b8875d878a2e6"
+    },
+    {
+      "repo": "open-astro/openastro-guider",
+      "number": 339,
+      "title": "Release 3.2.0",
+      "url": "https://github.com/open-astro/openastro-guider/pull/339",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-30T04:04:00Z",
+      "additions": 105,
+      "deletions": 25,
+      "changedFiles": 8,
+      "labels": [],
+      "summary": "This prepares version 3.2.0 of the guider, updating the version number, the change history and the release notes. The release lets the guider pick up a mount's position after the mount has been homed, lets people stop a guide dark build (the camera's reference frames) partway through, and keeps the old darks if a new build fails or is stopped. Merging this does not publish the release by itself, and it has only been tested with simulated equipment. The mount position fix also appears in this PR's code because it was built on top of #338.",
+      "category": "chore",
+      "summaryHash": "9e76c46b9b0e8dcfb0d4a9dcaa8846b268358aaa"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2421,
+      "title": "Say quietly that a newer version of the app is out (#2399)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2421",
+      "author": "pauleyj",
+      "base": "master",
+      "mergedAt": "2026-12-30T03:59:49Z",
+      "additions": 1634,
+      "deletions": 21,
+      "changedFiles": 39,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The app now shows a quiet message with a link to the download page when a newer version is out, so beta testers don't keep testing an old one. It checks at most once a day, sends nothing about the person or their equipment, and stays silent if there is no internet. The message waits while a plan is running, does not return for the same version once closed, and can be turned off in Settings. The app does not download or install anything itself, and the team has to update the version information by hand after each release.",
+      "category": "feature",
+      "summaryHash": "1fe7a344d14671c9f57fcfcd69a9a8de8694eb03"
+    },
+    {
+      "repo": "open-astro/openastro-guider",
+      "number": 338,
+      "title": "Read the position of a mount that was homed after the guider connected",
+      "url": "https://github.com/open-astro/openastro-guider/pull/338",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-30T03:53:48Z",
+      "additions": 62,
+      "deletions": 24,
+      "changedFiles": 6,
+      "labels": [],
+      "summary": "The guider now picks up where the telescope mount is pointing even if it connected before the mount had been homed (sent to its reference position). Previously it gave up after one failed attempt, which on a Celestron CGX mount led to some guiding corrections being about 16% too small. Anyone whose calibration was made without the mount's position still needs to calibrate again. The fix has been tested with a simulated mount but not yet on a real one.",
+      "category": "fix",
+      "summaryHash": "522e915cfa3771f5dcace13690118551fce308a8"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2419,
