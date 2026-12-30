@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T12:27:35.790Z",
+  "generatedAt": "2026-12-30T17:30:03.087Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,40 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2441,
+      "title": "Wait for a lost focuser before each autofocus try of a plan (#2437)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2441",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-30T17:19:59Z",
+      "additions": 480,
+      "deletions": 22,
+      "changedFiles": 12,
+      "labels": [],
+      "summary": "If the telescope's focuser briefly drops its connection during a night's plan, the app now waits up to two minutes for it to return before each autofocus try, then puts it back where it started. Previously all three tries were used up instantly, which could end the whole night over a few seconds of lost connection. If the focuser doesn't come back, or returns reporting an unexpected position, the plan pauses and asks someone to check it. This applies only to autofocus steps in a plan, not to the autofocus button or the refocus after a resume or a meridian flip (when the telescope switches sides), and it has not been tried on real hardware.",
+      "category": "fix",
+      "summaryHash": "5cca4fc8ab78b22048de83e8fe179b0e377ef7e8"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2434,
+      "title": "Say that no focuser is connected instead of a rig error (#2366)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2434",
+      "author": "pauleyj",
+      "base": "master",
+      "mergedAt": "2026-12-30T16:32:15Z",
+      "additions": 294,
+      "deletions": 39,
+      "changedFiles": 13,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "When someone tries to move, stop, zero or calibrate the focuser while none is connected, the app now says that no focuser is connected and to connect it. Before, moving or stopping it showed a generic \"Your rig hit an error\" message that pointed people to the logs. Asking the focuser to move beyond its range is now also reported as an invalid request rather than an internal error. Scripts that relied on the old error codes for move and stop will see different ones.",
+      "category": "fix",
+      "summaryHash": "9a99d5985d46359ea5da437f73b8bce4802c17e0"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4317,
