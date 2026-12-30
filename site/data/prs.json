@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T21:27:25.192Z",
+  "generatedAt": "2026-12-30T22:28:14.889Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,129 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4326,
+      "title": "iOptron: keep the time limit when AbortSlew cannot send its stop (7.0.1)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4326",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-30T22:18:59Z",
+      "additions": 481,
+      "deletions": 12,
+      "changedFiles": 7,
+      "labels": [],
+      "summary": "On iOptron telescope mounts, if an emergency stop command cannot be delivered, the driver now keeps the safety time limit on the movement instead of dropping it while the mount is still moving. If no time limit is left, it tries to send the stop again. It also fixes a timing clash where a successful stop could still leave a false error on screen. This is for the 7.0.1 release and was tested only with a simulated mount, not real hardware.",
+      "category": "fix",
+      "summaryHash": "c94aeec3031fe51f043e6b83c752bd5059b31696"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4324,
+      "title": "Bisque: stop a MoveAxis that TheSkyX did not confirm (7.0.1)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4324",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-30T22:12:21Z",
+      "additions": 605,
+      "deletions": 24,
+      "changedFiles": 6,
+      "labels": [],
+      "summary": "For mounts controlled through TheSkyX, the driver now immediately sends a stop if it gets no reply when starting a manual move, so the mount is not left moving unchecked. Manual stops also now go through during a communication fault, and parking or homing in the middle of a slew properly replaces that slew, so a good park is no longer cut short or reported as failed. A smaller fix, which also covers OnStep mounts, prevents an unnecessary extra stop command later on. This is for the 7.0.1 release and was tested only with simulated equipment.",
+      "category": "fix",
+      "summaryHash": "dc2515fe2edf61b1ef6d01336b0c5dd303c34ff7"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4318,
+      "title": "feat(wandererastro): move the WandererRotator Lite V2 and stay inside the travel of firmware 20261025",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4318",
+      "author": "df1nrr",
+      "base": "main",
+      "mergedAt": "2026-12-30T21:57:27Z",
+      "additions": 447,
+      "deletions": 68,
+      "changedFiles": 16,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The WandererRotator Lite V2, which could connect but had every move refused, now works and shows its correct name. The driver also respects the 0 to 360 degree range enforced by the newer 20261025 firmware, so valid angles are no longer rejected. The trade-off is that a small move across the zero point on that firmware goes the long way round, which can take about 90 seconds. It passed the standard conformance test on a real Lite V2, but the new range has not been tried on a Mini with that firmware.",
+      "category": "feature",
+      "summaryHash": "ae0b60939ca3cf0a066ea3cc5a3151272631b2d1"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4321,
+      "title": "test(openweather): use one generic location in the tests",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4321",
+      "author": "df1nrr",
+      "base": "main",
+      "mergedAt": "2026-12-30T21:54:40Z",
+      "additions": 21,
+      "deletions": 18,
+      "changedFiles": 6,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This is an internal change to test data only: the OpenWeather tests now use Berlin as an obvious example location, so nobody mistakes the coordinates for a real user's site. The weather driver itself is unchanged. One line in a saved sample report was edited by hand to match, rather than by running the report again.",
+      "category": "tests",
+      "summaryHash": "f6cd959cc6107ac43d985fe4bcf3c3fa9e9bcf8d"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2448,
+      "title": "Let Polar Align wait for a busy guide camera (#2440)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2448",
+      "author": "pauleyj",
+      "base": "master",
+      "mergedAt": "2026-12-30T21:53:59Z",
+      "additions": 545,
+      "deletions": 29,
+      "changedFiles": 15,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Polar alignment no longer fails right away when the guide camera is briefly busy, for example just after a USB dropout. The app now holds back its own camera check while polar alignment is taking pictures, and polar alignment waits up to a minute for the camera to become free. If a measurement still ends because of the camera, the message now says so instead of blaming cloud or dew. It has not been tested on real hardware.",
+      "category": "fix",
+      "summaryHash": "90ec223727c60902a124e0eda340a9ca89d938f1"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2446,
+      "title": "build: Bump the nuget group with 1 update",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2446",
+      "author": "dependabot",
+      "base": "master",
+      "mergedAt": "2026-12-30T21:53:58Z",
+      "additions": 1,
+      "deletions": 1,
+      "changedFiles": 1,
+      "labels": [
+        "dependencies",
+        ".NET"
+      ],
+      "summary": "This is a routine internal update of NUnit, the tool used to run the project's automated tests, from version 5.0.0 to 5.1.0. Nothing changes for users.",
+      "category": "chore",
+      "summaryHash": "dc6a64fbc4be127bd11c76a56d014c7bc21f4b65"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2445,
+      "title": "Let a mount look for its home position during a flip (#2436)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2445",
+      "author": "pauleyj",
+      "base": "master",
+      "mergedAt": "2026-12-30T21:50:29Z",
+      "additions": 352,
+      "deletions": 38,
+      "changedFiles": 16,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Telescope mounts that pause to find their \"home\" position before swinging to the other side of their stand, such as the Celestron CGX, should now be able to complete that mid-session flip. Previously the software mistook the missing position reading for a stuck mount, stopped the move, parked the telescope and left the observing plan waiting for a person. It now waits up to 2 minutes without a position as long as the mount says it is still moving, while a mount that really stands still is stopped as before. Very long home searches, or setups with a short expected flip time, can still run out of time and end with the mount parked.",
+      "category": "fix",
+      "summaryHash": "3168ff7862f020a08c8e922d614e02efcd07b2df"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2442,
