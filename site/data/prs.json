@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T16:55:49.550Z",
+  "generatedAt": "2026-12-31T17:54:43.340Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2522,
+      "title": "Keep open questions when the look changes (#2491)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2522",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-31T17:37:38Z",
+      "additions": 1180,
+      "deletions": 317,
+      "changedFiles": 18,
+      "labels": [],
+      "summary": "Questions waiting for an answer in the telescope control app no longer vanish when you switch between Simple and Standard Mode. This covers another device asking to take over, the bedtime and morning summaries, and Simple Mode's own questions, such as whether to start a plan when polar alignment has not been done. A takeover request that times out now closes only its own window instead of whatever is on top, and closing a failed night's summary no longer hides later ones. The author notes this was checked with automated tests but not yet on a real telescope setup or a foldable phone.",
+      "category": "fix",
+      "summaryHash": "7530f6033e476244d9fd117d673ead1d3f5796cb"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2515,
