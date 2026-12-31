@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T08:26:27.823Z",
+  "generatedAt": "2026-12-31T09:25:38.528Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,70 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4323,
+      "title": "Add MoveAxis to native Celestron CGX over USB and SkyPortal WiFi",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4323",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-31T09:21:12Z",
+      "additions": 2001,
+      "deletions": 954,
+      "changedFiles": 29,
+      "labels": [],
+      "summary": "Apps can now turn either axis of a Celestron CGX mount directly at a chosen speed, up to 4 degrees per second, over USB or WiFi. The Ara app needs this for polar alignment, the step that lines the mount up with the sky's axis of rotation. The mount must have found its home position first, and a move stops by itself after a set time limit if the app goes quiet. That limit can now be changed in the settings page for this mount, and these moves and guiding corrections are blocked from interrupting each other.",
+      "category": "feature",
+      "summaryHash": "db67c246c0d84ad7727f967e20dbe5230c290966"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4380,
+      "title": "Catch the stop and disconnect gaps the weekly mutation run would report, and split its slow rows (#4125)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4380",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-31T09:06:30Z",
+      "additions": 8313,
+      "deletions": 57,
+      "changedFiles": 35,
+      "labels": [],
+      "summary": "This is internal testing work, with no change to the software users run. It adds or strengthens tests for many devices, mainly around stopping a mount and disconnecting safely, ahead of a weekly check that looks for gaps in the tests. It also records reasons for 671 remaining findings, 423 of which are real gaps left untested for now, and splits the slowest parts of the weekly check so they do not run out of time.",
+      "category": "tests",
+      "summaryHash": "4aec7d9203da102b46e649d4cd7cf3b83cbd2391"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4379,
+      "title": "Sky-Watcher: a lost stop is sent again and a MoveAxis keeps its time limit (7.0.1)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4379",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-31T09:02:06Z",
+      "additions": 1580,
+      "deletions": 258,
+      "changedFiles": 8,
+      "labels": [],
+      "summary": "On Sky-Watcher mounts, a stop command that got lost or refused could leave the mount moving while the software reported it was still. The software now sends a failed stop again, up to three times in all, and checks each axis separately. Manual moves also keep their safety time limit until the mount has answered a stop, and a slew, park or homing move cancelled before it begins no longer moves the mount. This fix is for the 7.0.1 release.",
+      "category": "fix",
+      "summaryHash": "ef399115f0f98058aee6fd954d13d2c31eebbdfc"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2504,
+      "title": "Give Emergency Stop its full size, its full 2 second hold and its full name (#2476)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2504",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-31T08:50:18Z",
+      "additions": 729,
+      "deletions": 72,
+      "changedFiles": 15,
+      "labels": [],
+      "summary": "The Emergency Stop button in the Ara app now always needs a full 2-second hold. Before, a brief tap could trigger it on devices with animations turned off. The button is also larger in Standard Mode, especially on tablets, long labels have room for a second line, and screen readers now announce when a stop is in progress. If the app is not connected but remembers the last rig used, the button stays available and clearly says the stop did not reach that rig. It has not yet been tried on a real tablet, screen reader or rig.",
+      "category": "fix",
+      "summaryHash": "ee228a402513d68b118dbed2ecd0ddbcaeab8676"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4378,
