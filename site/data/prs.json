@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T07:26:42.878Z",
+  "generatedAt": "2026-12-31T08:26:27.823Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4378,
+      "title": "iOptron, NexStar and SynScan: an entry that lost its link leaves the other mount alone (7.0.1)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4378",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-31T08:05:30Z",
+      "additions": 1324,
+      "deletions": 277,
+      "changedFiles": 21,
+      "labels": [],
+      "summary": "Fixes a problem for people who have two telescope mounts of the same brand set up (iOptron, Celestron NexStar or SynScan). If one mount lost its connection and the other then connected, the first one could mistake the new connection for its own, and disconnecting or removing it could stop the working mount and cut its connection. Each mount entry now acts only on the connection it opened itself, so one that has dropped out leaves the mount in use alone. If a mount was still owed a stop command when its connection dropped, that command is kept and sent the next time that same mount connects.",
+      "category": "fix",
+      "summaryHash": "f5cace8961ce463e856cff6e1d9545095ada24bb"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4377,
+      "title": "test(celestron,ioptron,skywatcher): take the branches CI reached only by chance (#3371)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4377",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-31T08:02:26Z",
+      "additions": 393,
+      "deletions": 8,
+      "changedFiles": 7,
+      "labels": [],
+      "summary": "This is internal testing work with no change to how the software behaves for users. It adds 11 new tests and extends three existing ones for the Celestron, iOptron and Sky-Watcher telescope mounts, covering situations that depend on exact timing and were previously tested only by chance. This makes the project's automatic test coverage reports more consistent for these mounts, a step towards using them to block changes that reduce coverage. Other device drivers still need the same treatment.",
+      "category": "tests",
+      "summaryHash": "7335737cb5df8e7ffb337cbeab39be35117921f5"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4371,
