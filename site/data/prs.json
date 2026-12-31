@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T01:26:21.636Z",
+  "generatedAt": "2026-12-31T02:25:31.662Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,56 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4361,
+      "title": "Mounts: a good GOTO near the pole is not reported as failed (7.0.1)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4361",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-31T02:21:36Z",
+      "additions": 352,
+      "deletions": 32,
+      "changedFiles": 18,
+      "labels": [],
+      "summary": "Telescope mounts from Bisque, Celestron, OnStep and SynScan no longer report a false error, or get stopped, after correctly moving to a target near the celestial pole. Near the pole, a large difference in one coordinate can be a tiny distance on the sky, so the software now also checks the actual sky distance before calling a move a failure. This helps with tasks such as polar alignment. It was tested on simulated mounts only, not yet on real hardware.",
+      "category": "fix",
+      "summaryHash": "60dfbbb28375838431f20455e5dbd31954d04a75"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4356,
+      "title": "test(pegasusastro): reach the Falcon disconnect-before-send check in every run",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4356",
+      "author": "df1nrr",
+      "base": "main",
+      "mergedAt": "2026-12-31T02:03:47Z",
+      "additions": 20,
+      "deletions": 0,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This is an internal testing change with no effect on users. A safety check in the Pegasus Falcon rotator driver, which cancels a move if the device is disconnected just before the command is sent, was only tested when the timing happened to be right, so automated checks could fail at random on unrelated work. A new test now exercises that check on every run.",
+      "category": "tests",
+      "summaryHash": "1823311124c217753735e9334ade4ee8c533cfdf"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4359,
+      "title": "Sky-Watcher: a GoTo does not start again after a MoveAxis (7.0.1)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4359",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-31T01:36:30Z",
+      "additions": 2073,
+      "deletions": 59,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "Sky-Watcher mounts no longer resume an abandoned move to a target after someone manually moves the telescope partway through. Previously the mount could set off again at full speed toward the old target; now a manual move cancels the original one, and also cancels a search for the home position on mounts with home sensors. The update also makes the reported tracking and movement status more accurate, keeps tracking off if it was turned off during a move, and lets stop commands get through again once a dropped Wi-Fi connection returns. Testing on a real mount is tracked separately.",
+      "category": "fix",
+      "summaryHash": "019cc718e5767225e3828de3bed7de01512d559c"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4358,
