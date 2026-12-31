@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T19:53:28.996Z",
+  "generatedAt": "2026-12-31T20:52:36.895Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,88 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-guider",
+      "number": 366,
+      "title": "Report a failed first frame after a camera reconnect as failed (#340)",
+      "url": "https://github.com/open-astro/openastro-guider/pull/366",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-31T20:52:06Z",
+      "additions": 1097,
+      "deletions": 52,
+      "changedFiles": 27,
+      "labels": [],
+      "summary": "When the guide camera drops out and reconnects, the guider no longer announces that it is back if the first single picture afterwards fails. Previously that false \"reconnected\" message cleared the camera warning in the Ara app even though no picture had arrived. Now the failure is reported, the camera stays connected so another picture can be tried right away (unless it has really gone again), and the all-clear comes with the next good picture. The code changes also include the star-detection and clearing-cloud fixes from #364 and #365, which this work was built on top of.",
+      "category": "fix",
+      "summaryHash": "6a5ff68f6884eeabfa41d842f5dccbe267b44e72"
+    },
+    {
+      "repo": "open-astro/openastro-guider",
+      "number": 365,
+      "title": "Keep a guide star that gets brighter as cloud clears (#342)",
+      "url": "https://github.com/open-astro/openastro-guider/pull/365",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-31T20:49:08Z",
+      "additions": 609,
+      "deletions": 28,
+      "changedFiles": 19,
+      "labels": [],
+      "summary": "The guider no longer loses its guide star when clouds clear and the star suddenly looks brighter. Before, it rejected the star for about 20 seconds each time, which cost 89 frames on one cloudy night. It now keeps a star that has brightened if it is still in nearly the same spot, while still rejecting brighter neighbouring stars and brief flashes in a clear sky. A few single frames can still be dropped if guiding started under cloud, and the code changes also include the star-detection fixes from #364.",
+      "category": "fix",
+      "summaryHash": "91c92260b5ef17fdc9221db885004e3944ba3369"
+    },
+    {
+      "repo": "open-astro/openastro-guider",
+      "number": 364,
+      "title": "Flag saturated stars with darks, and find no star in clipped empty sky (#355)",
+      "url": "https://github.com/open-astro/openastro-guider/pull/364",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-31T20:43:54Z",
+      "additions": 289,
+      "deletions": 20,
+      "changedFiles": 11,
+      "labels": [],
+      "summary": "The guider now correctly spots guide stars that are too bright for the camera to measure properly, even when dark-frame correction (which removes camera noise) is in use, so automatic star selection can avoid them. It also no longer mistakes empty, very dark sky for a star, for example with the lens cap on, which happened in up to 94% of empty frames in affected conditions. Two unreliable automated tests were fixed as well. A further planned change from the same issue is on hold, so that issue stays open.",
+      "category": "fix",
+      "summaryHash": "c9da6c5ce2f203e36258b26d44cd19d415ac8833"
+    },
+    {
+      "repo": "open-astro/araos-ioptron-imate-h6",
+      "number": 10,
+      "title": "Ship AlpacaBridge 7.0.0; README: hotspot and home WiFi",
+      "url": "https://github.com/open-astro/araos-ioptron-imate-h6/pull/10",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-31T20:27:11Z",
+      "additions": 308,
+      "deletions": 29,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "The iMate system image now comes with AlpacaBridge 7.0.0 and much more dependable WiFi. After a restart the device gives a saved network about 30 seconds to connect before falling back to its own hotspot, and changing the hotspot's name or band no longer stops it from starting or weakens its security. The list of nearby networks also stays filled while the hotspot is on, and the guide now explains that the iMate can run its hotspot or join a WiFi network, but not both at once. The new image was installed and tested on a real iMate, but had not been published when this was written.",
+      "category": "fix",
+      "summaryHash": "e688b23b0c0d077bca0b3e580f0a8a565e97a437"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2531,
+      "title": "Stop guiding before every centering that moves the mount (#2449)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2531",
+      "author": "pauleyj",
+      "base": "master",
+      "mergedAt": "2026-12-31T20:02:53Z",
+      "additions": 1132,
+      "deletions": 67,
+      "changedFiles": 25,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Ara now stops guiding before every move that centers the telescope on a target, then starts it again afterwards if it was on. Previously, four kinds of centering could move the telescope while the guider was still following a star at the old position: center and rotate, re-centering after drift, centering after a resume, and a person pressing Center. This also prevents pictures being taken without guiding as a result, and it tidies up how guiding returns after the telescope flips sides partway through the night. It has passed automated tests but has not been tried on real equipment.",
+      "category": "fix",
+      "summaryHash": "2b23d0d4343f3e43242c6ca2b860004a24e9b09a"
+    },
     {
       "repo": "open-astro/araos-skywatcher-synlink-rk3566",
       "number": 12,
