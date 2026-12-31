@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T14:56:17.619Z",
+  "generatedAt": "2026-12-31T15:56:27.545Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2514,
+      "title": "Keep Stop Mount, questions and messages clear of the sky on Linux (#2464, part 4)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2514",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-31T15:38:24Z",
+      "additions": 414,
+      "deletions": 29,
+      "changedFiles": 9,
+      "labels": [],
+      "summary": "On Linux, the live sky map no longer covers the Stop Mount button, on-screen messages or the \"Is it at Home?\" question; it now shrinks to make room and takes the space back about a second after they are gone. It also hides while the \"Connect to your rig\" card is showing, and no longer stays hidden after a window that the app closes by itself. This matters because people need to be able to see and reach Stop Mount whenever the telescope is moving. Other platforms are unaffected, and the author notes it has not yet been tried on a real Linux desktop.",
+      "category": "fix",
+      "summaryHash": "8cb623e5403af4b78f552b8fe0736ffae418f19f"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2513,
+      "title": "Let no stop fail in silence or wait for another command (#2500, part 2)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2513",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-31T15:16:34Z",
+      "additions": 1717,
+      "deletions": 456,
+      "changedFiles": 56,
+      "labels": [],
+      "summary": "When someone presses Stop and it doesn't work, the app now shows a message saying what may still be moving and why, with a \"Send again\" button. The message stays until the person closes it or a later stop works; before, some failed stops said nothing and others showed a message that vanished after a few seconds. Stop buttons also now act right away instead of waiting for another command to finish. This covers the mount, imaging plans, calibration frames, polar alignment, guiding and the rotator, though the author notes it has not been tried on real equipment.",
+      "category": "fix",
+      "summaryHash": "00412171de1fcca09e893381d2dc45fa460776b9"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4381,
