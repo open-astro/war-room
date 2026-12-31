@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T04:23:37.505Z",
+  "generatedAt": "2026-12-31T05:27:56.160Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,40 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4368,
+      "title": "test(zwo,qhy): take the branches CI reached only by chance (#3371)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4368",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-31T05:06:31Z",
+      "additions": 470,
+      "deletions": 9,
+      "changedFiles": 10,
+      "labels": [],
+      "summary": "This is internal testing work for the ZWO and QHY equipment drivers, with no intended change to how they behave for users. It adds 15 tests for rare timing situations, such as cancelling an exposure just before it starts or losing the connection partway through a check, which automated runs previously hit only by luck. That makes the test coverage numbers for these two brands steadier, a step towards using them to block pull requests that lower coverage. The work also uncovered a ZWO camera bug, which is logged separately (#4367) and not fixed here.",
+      "category": "tests",
+      "summaryHash": "7e355c38ebbb87d745dd752cd99a14f4daf9087a"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2458,
+      "title": "docs: say Standard Mode, and correct the design documents where the app has moved on",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2458",
+      "author": "diegopereiran",
+      "base": "master",
+      "mergedAt": "2026-12-31T04:37:11Z",
+      "additions": 345,
+      "deletions": 340,
+      "changedFiles": 19,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "This is a documentation-only update that brings the design documents and user guide back in line with how the Ara app works today; nothing in the app itself changes. The app's second look, previously called \"Full\", \"full UI\" or \"Advanced Mode\", is now called \"Standard Mode\" throughout. Outdated details were also corrected, such as the setup wizard having five screens rather than about 18, and the plan's shutter button pausing immediately instead of waiting for the current frame to finish. The aim is to stop people and AI agents from rebuilding old behaviour by following outdated instructions.",
+      "category": "docs",
+      "summaryHash": "be325f4f684fdff4bcd7d9515d7e0da481f81ec1"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4360,
