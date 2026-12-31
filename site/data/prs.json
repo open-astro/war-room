@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T17:54:43.340Z",
+  "generatedAt": "2026-12-31T18:54:24.141Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-guider",
+      "number": 359,
+      "title": "End a Guiding Assistant run that lost the star for a minute (#344)",
+      "url": "https://github.com/open-astro/openastro-guider/pull/359",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-31T18:53:47Z",
+      "additions": 257,
+      "deletions": 88,
+      "changedFiles": 8,
+      "labels": [],
+      "summary": "The guiding program no longer freezes when the Guiding Assistant, which measures how well the telescope tracks and suggests settings, loses sight of its star for about a minute during a longer run. Before this, a single passing cloud could lock the program up until it was forcibly shut down; now the run finishes and still gives its recommendations. Changes to the computer's clock during a run no longer cause the same freeze or skew the results. The fix was checked with automated and simulated runs, but not on a real telescope.",
+      "category": "fix",
+      "summaryHash": "8b2f9001e3ef177856506eaf499c374c335ff5d6"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2523,
+      "title": "Stop the dome on Emergency Stop, and a closing roof unless the mount is parked (#2500)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2523",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-31T18:30:27Z",
+      "additions": 1363,
+      "deletions": 64,
+      "changedFiles": 25,
+      "labels": [],
+      "summary": "Emergency Stop now also stops the observatory dome if it is turning or its shutter is opening; before, it sent the dome nothing. A shutter that is already closing is allowed to finish so the equipment is not left open to the rain, but a closing roll-off roof is stopped unless the telescope is confirmed parked, because it could hit the telescope. In that case the roof stays partly open until a person closes it, and the app's messages now say what happened to the dome. This has not been tried on real equipment, and it is still unknown whether a real dome will accept a second \"close\" command right after being stopped, which is needed when it is turning and closing at once.",
+      "category": "feature",
+      "summaryHash": "2daad3e68fd25c917e0c925748fbbffbe27e51ab"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2522,
