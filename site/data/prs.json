@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T23:27:39.828Z",
+  "generatedAt": "2026-12-31T00:08:41.422Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,40 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4352,
+      "title": "Update the gate docs to say what the ruleset requires today",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4352",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-30T23:59:29Z",
+      "additions": 41,
+      "deletions": 32,
+      "changedFiles": 9,
+      "labels": [],
+      "summary": "The project's written guidance now matches how GitHub is really set up. Several files claimed that certain pull request checks and a second reviewer's approval were enforced before merging, but GitHub does not enforce them, so the text now describes the checks as a team convention: nobody should queue a change while one is red. Changes to the project's decision records now need only a collaborator's authorization comment, not a second review. Nothing about how the automated checks run has changed, and one of them (the merge gate) is due to become mandatory once its false alarms are fixed.",
+      "category": "docs",
+      "summaryHash": "1fdf201808becbd008735865e4e960228c2940fa"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4319,
+      "title": "feat(pegasusastro): Falcon Rotator v2 driver",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4319",
+      "author": "df1nrr",
+      "base": "main",
+      "mergedAt": "2026-12-30T23:55:28Z",
+      "additions": 2836,
+      "deletions": 6,
+      "changedFiles": 48,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "AlpacaBridge now supports the Pegasus Astro Falcon Rotator v2, a device that turns a telescope's camera to the desired angle, and it is the project's first Pegasus Astro product. Owners can have it detected automatically over USB, then move, stop, reverse and sync it from any Alpaca-compatible astronomy app. The angle shown will differ from the one in Pegasus Astro's own software, because the two count in opposite directions. The original Falcon Rotator is not supported, and although the notes report a clean compatibility test on a real unit, one line in the new protocol document still says nothing has been confirmed on hardware.",
+      "category": "feature",
+      "summaryHash": "893964564f3e09c46295eec5a75f33db2b324d98"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4353,
