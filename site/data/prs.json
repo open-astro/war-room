@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T21:25:19.076Z",
+  "generatedAt": "2026-12-31T21:52:19.717Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,54 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2532,
+      "title": "Do not rate a polar alignment whose guide camera bends (#2519)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2532",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-31T21:38:09Z",
+      "additions": 1179,
+      "deletions": 74,
+      "changedFiles": 41,
+      "labels": [],
+      "summary": "Polar alignment (lining the mount up with the sky's pole) no longer reports a \"good\" result when the guide scope or camera shifts as the mount turns. One tester was told three times that the error was about 4.5 arcminutes when it was really about 20. The app now cross-checks each measurement a second way, and if the two disagree it shows \"Not rated\", suggests what to tighten, and does not count the alignment as done on the checklist. It has been tested in simulation and against two recorded nights, but not yet on real equipment; that is planned for the beta.",
+      "category": "fix",
+      "summaryHash": "6369f8b025005d1a4cc725eb65a2fe9780665b45"
+    },
+    {
+      "repo": "open-astro/openastro-guider",
+      "number": 376,
+      "title": "Reconnect the camera during a polar-alignment session (#371)",
+      "url": "https://github.com/open-astro/openastro-guider/pull/376",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-31T21:29:23Z",
+      "additions": 548,
+      "deletions": 75,
+      "changedFiles": 32,
+      "labels": [],
+      "summary": "If the guide camera drops out during a polar alignment session, the guider now tries to reconnect it right away instead of waiting for the session to end. Previously every picture failed until the session was over. The mount and rotator still wait until the end, and the Ara app needs no changes. The code changes shown also include two earlier fixes this work builds on: one for problems when the computer's clock is changed, and one for the guider getting stuck after a full pause.",
+      "category": "fix",
+      "summaryHash": "13517bb0589099316be4db7d338db8933a96b970"
+    },
+    {
+      "repo": "open-astro/openastro-guider",
+      "number": 375,
+      "title": "End a capture whose last frame comes in a full pause (#370)",
+      "url": "https://github.com/open-astro/openastro-guider/pull/375",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-31T21:26:33Z",
+      "additions": 488,
+      "deletions": 63,
+      "changedFiles": 27,
+      "labels": [],
+      "summary": "Fully pausing the guider just as its last picture was being taken no longer leaves it stuck, a problem that previously could only be cleared by restarting it. The guider also now stays paused if that last picture fails or is cut short; before, it could quietly resume and a later guiding command could move the mount. The code changes shown also include the earlier fix this work builds on, which stops changes to the computer's clock from freezing guiding or dropping the camera.",
+      "category": "fix",
+      "summaryHash": "8b68fa41e391022047de7474ab30414a8643ca51"
+    },
     {
       "repo": "open-astro/openastro-guider",
       "number": 374,
