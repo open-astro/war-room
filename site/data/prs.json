@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T03:25:04.820Z",
+  "generatedAt": "2026-12-31T04:23:37.505Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4360,
+      "title": "SynScan and NexStar: a stop that was lost is sent again or gets a time limit (7.0.1)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4360",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-31T03:32:15Z",
+      "additions": 1552,
+      "deletions": 242,
+      "changedFiles": 25,
+      "labels": [],
+      "summary": "Telescope mounts using the SynScan and Celestron NexStar drivers should no longer keep moving indefinitely when a stop command gets lost on its way through the hand controller. NexStar now resends an unanswered stop up to two more times, while SynScan puts a 60-second limit on small movements whose stop could not be sent; the failure is still reported to the user. The code also includes a change the visible part of the description does not mention: when a mount comes to rest near the celestial pole, the check for whether it reached its target now also considers the true distance on the sky, so good landings there are less likely to be flagged as misses. That check is shared, so it affects other mount brands too.",
+      "category": "fix",
+      "summaryHash": "89b28f099e9f60f3e811bf0bdf6bca4710e74592"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4357,
