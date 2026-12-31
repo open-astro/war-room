@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T02:25:31.662Z",
+  "generatedAt": "2026-12-31T03:25:04.820Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,56 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4357,
+      "title": "Rainbow Astro: take the timing-dependent branches in every run (#3371)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4357",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-31T03:05:33Z",
+      "additions": 248,
+      "deletions": 2,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "This is an internal testing change for the Rainbow Astro telescope mount driver, and nothing changes for users. New tests deliberately recreate tricky timing situations, such as a reply that never arrives or a position reading that is older than the latest move command, so they are checked on every run instead of only by chance. This makes the project's automated test coverage reports more consistent, though 22 other files still need similar work.",
+      "category": "tests",
+      "summaryHash": "053bded0b3db2ae3f46b2209ffec9a9f3e6c67ab"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4363,
+      "title": "WeeWX and OpenWeather: an older reading no longer replaces a newer one (7.0.1)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4363",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-31T02:49:46Z",
+      "additions": 119,
+      "deletions": 18,
+      "changedFiles": 7,
+      "labels": [],
+      "summary": "The WeeWX and OpenWeather weather drivers no longer let an older reading replace a newer one. Previously, if a manual refresh and the regular background check overlapped, whichever reply arrived last was kept, so outdated weather could be shown until the next check (15 minutes by default for WeeWX). The fix brings the 7.0 release line in step with the main version and also removes a cause of random automated test failures.",
+      "category": "fix",
+      "summaryHash": "80a723b7285160ab437be53559c70016be5ff4e3"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4320,
+      "title": "feat(openmeteo): Open-Meteo observing conditions, with the weather poll shared with OpenWeather",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4320",
+      "author": "df1nrr",
+      "base": "main",
+      "mergedAt": "2026-12-31T02:32:58Z",
+      "additions": 2145,
+      "deletions": 635,
+      "changedFiles": 59,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "AlpacaBridge can now get weather conditions from Open-Meteo, a free online service that needs no account or key, so users without a weather station have an easy option. It provides temperature, humidity, dew point, pressure, wind, cloud cover and rain rate for a chosen location, though these are forecast-model estimates rather than on-site measurements. The existing OpenWeather driver now shares its background update and error-handling code with the new one, and is described as behaving the same as before. The change also includes a small, unrelated test improvement for the Falcon Rotator v2.",
+      "category": "feature",
+      "summaryHash": "200985de0c7a40c8b5cecc42ca8bf34fa97360a4"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4361,
