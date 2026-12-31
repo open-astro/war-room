@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T00:08:41.422Z",
+  "generatedAt": "2026-12-31T00:26:36.059Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4354,
+      "title": "Celestron CGX: a guide status read that was cut short is no bad link (7.0.1)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4354",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-31T00:09:23Z",
+      "additions": 118,
+      "deletions": 12,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "On Celestron CGX telescope mounts, a slightly slow reply from the mount is no longer mistaken for a broken connection when a move, park or find-home command interrupts a small guiding correction. Previously the last status check in that wait could get only a few milliseconds for its answer, so a healthy connection could be flagged as bad and the user would have to find the home position again. That check now gets the normal response time, which can make the wait up to half a second longer over USB or one second over WiFi, but only when the mount is slow or silent; a mount that does not answer is still reported as a bad connection. The problem was seen only in an automated test, and the fix has been tested on a simulated mount, not real hardware.",
+      "category": "fix",
+      "summaryHash": "f3da79641098133d63c60fa82ba0b728607b2d29"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4352,
