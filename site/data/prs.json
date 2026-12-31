@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T22:51:02.957Z",
+  "generatedAt": "2026-12-31T23:50:02.919Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,90 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4402,
+      "title": "test: make three telescope tests independent of the speed of the CI machine",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4402",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-31T23:45:20Z",
+      "additions": 42,
+      "deletions": 22,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "This is an internal, test-only change. Three automated checks for the Rainbow Astro, Celestron CGX and OnStep telescope mounts sometimes failed at random when the test machine was slow, even though nothing was wrong with the product. They no longer depend on machine speed, so a failure is more likely to point to a real problem.",
+      "category": "tests",
+      "summaryHash": "45ae315964d29dcf894164834849fba541b92bf6"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4400,
+      "title": "test: make the accessory drivers' branch coverage independent of timing (#3371)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4400",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2026-12-31T23:45:03Z",
+      "additions": 143,
+      "deletions": 4,
+      "changedFiles": 6,
+      "labels": [],
+      "summary": "This is an internal, test-only change. It adds four new checks and tightens an existing one for several accessories (a weather station, a rotator, focusers and a power hub), covering rare timing situations such as a cable being pulled during a disconnect. These situations were previously tested only by chance, which made the project's test coverage report vary from run to run. Similar work remains for other parts of the code.",
+      "category": "tests",
+      "summaryHash": "c582e1655cb1c2f19286fc75cc5b14452e646ac8"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4376,
+      "title": "Bind Player One and iCAM cameras by serial number (#4329)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4376",
+      "author": "pauleyj",
+      "base": "main",
+      "mergedAt": "2026-12-31T23:45:03Z",
+      "additions": 1100,
+      "deletions": 287,
+      "changedFiles": 49,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Player One and iOptron iCAM cameras are now recognized by their serial number instead of their position in the list of connected cameras. Previously, unplugging a USB device could shift that list, so cooling or exposure commands meant for one camera could go to another. The serial number is learned on the first successful connection, and if that camera is missing later, the connection is refused rather than using a different one. Cameras without a serial number still rely on their list position, and the new behavior has so far been tested with simulated cameras.",
+      "category": "fix",
+      "summaryHash": "7c4e121d292a1f9c7bc18f6306999ef07c018d0f"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2533,
+      "title": "Make the safety alarm follow what the rig reads, slice 1 (#2467)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2533",
+      "author": "pauleyj",
+      "base": "master",
+      "mergedAt": "2026-12-31T23:10:44Z",
+      "additions": 1805,
+      "deletions": 98,
+      "changedFiles": 29,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The safety alarm in the app now checks the telescope's actual safety status when the app opens, reconnects or is brought back to the screen. Before, an app that had been closed or offline could show no alarm in unsafe conditions, or keep ringing after things were safe again. The alarm now also shows since when conditions have been unsafe, and a failed or unclear answer never silences it. This is the first of three planned parts.",
+      "category": "fix",
+      "summaryHash": "7bfef7e7b441509ca51e7a7aaa8005e245d68c8e"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2535,
+      "title": "Put a Stop beside each move of the focuser and the flat panel cover (#2500)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2535",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-31T22:52:31Z",
+      "additions": 2124,
+      "deletions": 194,
+      "changedFiles": 66,
+      "labels": [],
+      "summary": "People can now stop the focuser, an autofocus run or the flat panel's cover from the same screen where they started it. Emergency Stop now halts a moving focuser or cover too, and automatic routines no longer move them again afterwards. If a device turns out not to support stopping, the app says so. The change also fixes a case where Emergency Stop could miss a dome that had just been told to turn, and none of this has been tried on real equipment yet.",
+      "category": "feature",
+      "summaryHash": "f1e3c3f86212576817ddbe92bea21f6d302cc839"
+    },
     {
       "repo": "open-astro/openastro-guider",
       "number": 378,
