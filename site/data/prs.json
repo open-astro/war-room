@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T20:52:36.895Z",
+  "generatedAt": "2026-12-31T21:25:19.076Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,70 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-guider",
+      "number": 374,
+      "title": "Time waits, durations and timers by the steady clock (#369)",
+      "url": "https://github.com/open-astro/openastro-guider/pull/374",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-31T21:24:04Z",
+      "additions": 411,
+      "deletions": 55,
+      "changedFiles": 24,
+      "labels": [],
+      "summary": "Changing the computer's clock while the guider is running no longer freezes guiding, makes it ignore a stop request, or disconnects a working camera. Retries for a mount or camera that failed to connect, and shutting the guider down, also keep working after a clock change. The guider now measures its waits with a steady internal timer instead of the time of day, while times shown in logs and events still follow the computer's clock.",
+      "category": "fix",
+      "summaryHash": "97c1a47d6b83417fcc12c5ae76ead159b7fb3c58"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2530,
+      "title": "Keep the reason of a refused command, and ask again (#2491)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2530",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2026-12-31T21:00:44Z",
+      "additions": 1100,
+      "deletions": 180,
+      "changedFiles": 28,
+      "labels": [],
+      "summary": "When the telescope equipment refuses a command, the app now keeps the reason on screen instead of wiping it a few seconds later, so people can see why nothing happened. In Simple Mode, if an answer to a question is refused, the question comes back with the reason for as long as the equipment is still waiting. Resuming during calibration shots no longer asks about centering on a target, and the \"Mount stopped\" window keeps working after switching between Simple and Standard Mode. The author notes this was checked with automated tests, not with the real app on real equipment.",
+      "category": "fix",
+      "summaryHash": "feded8e771b501ab3827d5e8c82a4b8908b59af7"
+    },
+    {
+      "repo": "open-astro/openastro-guider",
+      "number": 372,
+      "title": "Keep random dithers near the target, time the comet lock by the steady clock, report dithers as made (#358)",
+      "url": "https://github.com/open-astro/openastro-guider/pull/372",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-31T20:59:26Z",
+      "additions": 2682,
+      "deletions": 166,
+      "changedFiles": 52,
+      "labels": [],
+      "summary": "The small random shifts made between photos (dithers) no longer add up and carry the telescope steadily away from its target; within one guiding run they now stay close to the starting point, though the limit can be exceeded near the edge of the frame. Tracking a comet no longer jumps when the computer's clock is changed, and shifts near the edge of the frame are now reported as they were actually made. The code changes shown also include several other guider fixes that the description does not cover, such as better star detection and camera reconnect reporting, apparently because this work was built on top of earlier pull requests.",
+      "category": "fix",
+      "summaryHash": "f11ece04d5427f5de58f4d4f760e552e767f8ff8"
+    },
+    {
+      "repo": "open-astro/openastro-guider",
+      "number": 368,
+      "title": "Leave imaging gear that is not connected alone (#341)",
+      "url": "https://github.com/open-astro/openastro-guider/pull/368",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2026-12-31T20:56:58Z",
+      "additions": 2235,
+      "deletions": 139,
+      "changedFiles": 42,
+      "labels": [],
+      "summary": "The guider no longer floods its log with errors, about 5,000 lines an hour, when imaging equipment such as a filter wheel or focuser is disconnected. It now notes once when a device goes away and once when it returns, and in between only checks occasionally whether it is back. The code changes shown also include other fixes the description does not mention, covering star detection, camera reconnect reporting and the prediction of repeating mount errors in long sessions, apparently because this work was built on top of earlier pull requests.",
+      "category": "fix",
+      "summaryHash": "b45d0715854307ea8c7ed8a56ea8019c41e2ecb6"
+    },
     {
       "repo": "open-astro/openastro-guider",
       "number": 366,
