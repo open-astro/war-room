@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T00:26:36.059Z",
+  "generatedAt": "2026-12-31T01:26:21.636Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4358,
+      "title": "WeeWX and OpenWeather: a feed that stopped no longer reads as fresh while the host clock is behind (7.0.1)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4358",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2026-12-31T01:10:14Z",
+      "additions": 389,
+      "deletions": 70,
+      "changedFiles": 10,
+      "labels": [],
+      "summary": "Weather data from a WeeWX station or OpenWeather no longer looks fresh when the source has actually stopped updating and the telescope computer's clock is running behind. Previously, each check of the same old reading reset its age to zero; now the age keeps growing until a new reading arrives, so connected apps can tell that the feed has stopped. This matters most for small boards with no clock battery and no internet time. The first check after a restart can still show an old reading as fresh, and the fix has not been tried with a real weather station.",
+      "category": "fix",
+      "summaryHash": "95742b0761fceb373f41654976387b8241d63c1b"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2455,
+      "title": "docs: give P1 to P5 the same definitions as AlpacaBridge",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2455",
+      "author": "diegopereiran",
+      "base": "master",
+      "mergedAt": "2026-12-31T01:02:16Z",
+      "additions": 14,
+      "deletions": 13,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "The project's written guides now define the issue priority levels P1 to P5 the same way as the sister project AlpacaBridge, matching the label descriptions already on GitHub. For example, P1 now means \"unsafe or broken for real users now\" and P5 means \"follow-up or housekeeping\". Nothing changes in the app or in how inactive issues are closed automatically. Existing issues keep the priorities they were given under the old definitions, so some may need another look.",
+      "category": "docs",
+      "summaryHash": "e44aa6a9406b93c5e61eac5945af31a31083cd5e"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4354,
