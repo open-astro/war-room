@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T07:46:40.150Z",
+  "generatedAt": "2027-01-01T08:44:19.018Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,108 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4426,
+      "title": "fix(zwo): the error names the remedy for a camera that fails every exposure (#4393)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4426",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2027-01-01T08:32:36Z",
+      "additions": 189,
+      "deletions": 2,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "When a ZWO camera connects but fails every picture it tries to take, the error message and the log now tell the user to unplug the USB cable, plug it back in and reconnect. The advice appears from the second failed exposure after connecting, if no image has arrived in between. Two users had lost time on reconnects and restarts that could not help. This does not fix the stuck state itself, and it was tested only with a simulated camera.",
+      "category": "fix",
+      "summaryHash": "33cb1125a82a25ca4238d1945ddebf5589d6eeed"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4425,
+      "title": "fix(zwo): a Disconnect during a MoveAxis always sends its stop (#4411)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4425",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2027-01-01T08:28:13Z",
+      "additions": 58,
+      "deletions": 4,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "Disconnecting from a ZWO AM telescope mount while it is moving now reliably sends the stop command. Before, a background status check could close the connection just before the stop went out, leaving the mount moving until someone reconnected. The problem was found and tested with a simulated mount, not seen on a real one.",
+      "category": "fix",
+      "summaryHash": "6e89ecaa06131ca67f157101b43dc8351350ea6d"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2547,
+      "title": "Show no old reading as the live state in device windows and status lines (#2502)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2547",
+      "author": "pauleyj",
+      "base": "master",
+      "mergedAt": "2027-01-01T08:19:27Z",
+      "additions": 3658,
+      "deletions": 506,
+      "changedFiles": 83,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The observatory control app no longer shows an old device state as if it were current. If a device stops answering or the connection to the telescope drops, screens now say so or mark the reading \"Last known\", instead of staying on a green \"Safe\" or a blinking \"Moving…\". Stop buttons remain available for equipment that was moving when last read, and switching to another telescope setup no longer shows the previous one's state. This is the first of three planned parts.",
+      "category": "fix",
+      "summaryHash": "70d9bdbd19f4e1e9765e3c33279ff42d7c58e74a"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4420,
+      "title": "Fix hotspot autostart loss and reused wrong WiFi passwords",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4420",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2027-01-01T08:16:58Z",
+      "additions": 879,
+      "deletions": 63,
+      "changedFiles": 14,
+      "labels": [],
+      "summary": "Two WiFi problems that could leave a telescope computer unreachable at a dark site are fixed. Editing the hotspot's settings while the device is on another network no longer stops the hotspot from starting by itself later. If joining a network fails, the page now says so with the likely reason, and asks for the password again instead of reusing the wrong one. The hotspot card also now distinguishes \"On standby\" from \"Off\".",
+      "category": "fix",
+      "summaryHash": "8d4deab741fade94e8b7f32939add80319d55deb"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4366,
+      "title": "WandererRotator: correct the out-of-travel warning for firmware 20261025",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4366",
+      "author": "df1nrr",
+      "base": "main",
+      "mergedAt": "2027-01-01T08:16:58Z",
+      "additions": 45,
+      "deletions": 3,
+      "changedFiles": 4,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The twisted-cable warning for WandererRotator camera rotators is now accurate for units with firmware 20261025 or newer. It used to say the next moves would turn the unit back, but this firmware refuses any move that ends outside 0 to 360 degrees, and the warning now says that instead. Only the log message changes; the rotator moves as before.",
+      "category": "fix",
+      "summaryHash": "8b35bd307c7e98ea9b197a3c27ff1c3afd536144"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4365,
+      "title": "Falcon Rotator v2: send a Halt again after a failed write, and forget a move from an ended session",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4365",
+      "author": "df1nrr",
+      "base": "main",
+      "mergedAt": "2027-01-01T08:15:00Z",
+      "additions": 90,
+      "deletions": 7,
+      "changedFiles": 7,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Stopping a Pegasus Astro Falcon Rotator v2 is now more reliable: if the stop command cannot be sent the first time but the connection is still up, the software tries once more. It also no longer reports a false failure after reconnecting because of a move left over from the previous connection. Normal moving, stopping and reconnecting were checked on a real unit, but the two specific faults could only be reproduced in automated tests.",
+      "category": "fix",
+      "summaryHash": "353fd5e2f5f577bc42546182fdc5667e7a953816"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4423,
