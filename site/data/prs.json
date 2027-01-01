@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T08:44:19.018Z",
+  "generatedAt": "2027-01-01T09:43:34.467Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,58 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2545,
+      "title": "Take back a one-way Dec mode at a flip and with another mount (#2518)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2545",
+      "author": "pauleyj",
+      "base": "master",
+      "mergedAt": "2027-01-01T09:05:51Z",
+      "additions": 1444,
+      "deletions": 72,
+      "changedFiles": 45,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Ara sometimes limits up/down (Dec) guiding corrections to one direction to suit a particular mount, and it now takes that limit back when it no longer fits. Before, the setting could carry over to a different mount or stay on after the telescope flipped sides mid-night, which silently blocked corrections; on one night 70 in a row did nothing. Ara now remembers whether it or a person chose the setting: at a flip it undoes only its own choice and just warns about a person's, while connecting a different mount resets it either way and tells the user.",
+      "category": "fix",
+      "summaryHash": "df75332b84f590ee5caae0d746e2d5666ec003aa"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2544,
+      "title": "Read the rig once more when the app or its link comes back, slice 3 (#2502)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2544",
+      "author": "pauleyj",
+      "base": "master",
+      "mergedAt": "2027-01-01T09:05:51Z",
+      "additions": 2174,
+      "deletions": 327,
+      "changedFiles": 57,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "When someone returns to the app or its connection comes back, it now asks the telescope computer for the current situation on every device, not just phones. Faults, open issues, the newest picture, guider preparation jobs and the safety alarm should then match what a fresh start would show, instead of missing whatever happened during the gap. One planned piece is still to come: making old values look out of date until the fresh answer arrives.",
+      "category": "fix",
+      "summaryHash": "423c38bb662c816246fc4d6ae31e9601663fd22d"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4427,
+      "title": "fix(wifi): port #4420 to 7.0: hotspot autostart and wrong WiFi passwords (#4414, #4415)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4427",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2027-01-01T08:43:54Z",
+      "additions": 1015,
+      "deletions": 85,
+      "changedFiles": 13,
+      "labels": [],
+      "summary": "This brings two WiFi fixes to the 7.0 version, so those users do not have to wait for 8.0. Changing hotspot settings while the device is on home WiFi no longer stops the hotspot from starting by itself later, and after a failed join the page explains the likely reason and asks for the password again instead of reusing a wrong one. Both problems could leave a device unreachable at a remote observing site. The WiFi controls also now recover if their link to the device's network system drops; the original issues stay open until the fixes are checked on a real device.",
+      "category": "fix",
+      "summaryHash": "fadc765e20b9d76a7efa5cc836a3117ab050a18a"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4426,
