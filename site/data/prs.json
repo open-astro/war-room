@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T23:50:02.919Z",
+  "generatedAt": "2027-01-01T00:49:09.769Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,56 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2536,
+      "title": "Never let \"Get guiding ready\" stop a plan's slew (#2503)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2536",
+      "author": "pauleyj",
+      "base": "master",
+      "mergedAt": "2027-01-01T00:37:46Z",
+      "additions": 1047,
+      "deletions": 121,
+      "changedFiles": 21,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Pressing \"Get guiding ready\" while an observing plan is running can no longer interrupt that plan's telescope movement. Previously the step was allowed to start, failed to move the telescope, and then sent a stop command that halted the plan's own move and was logged as if a person had pressed Stop. Now the step is refused up front with a clear reason, and it only ever stops a movement it started or may have started itself, except when an emergency stop or safety park is taking over. It also ends with an explanation, rather than calibrating in the wrong place, if the telescope did not accept its move or another move replaced it.",
+      "category": "fix",
+      "summaryHash": "76b4b2fce50c2abe9397ac22f018368d79c01943"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4405,
+      "title": "test: settle the mutation survivors of the CGX MoveAxis and SVBONY camera entries (#4125)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4405",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2027-01-01T00:17:34Z",
+      "additions": 479,
+      "deletions": 22,
+      "changedFiles": 8,
+      "labels": [],
+      "summary": "This is internal testing work with no change to how the software behaves for users. It adds tests for the Celestron CGX mount, mostly around safely stopping a manual move, and for how SVBONY cameras are identified. It also updates the weekly check that looks for gaps in the tests, recording a few accepted exceptions, so that the next run should flag only new gaps.",
+      "category": "tests",
+      "summaryHash": "bf88c7928e606f92b1d35a7430906e82b808fd37"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4403,
+      "title": "test: stop random failures of a Sky-Watcher, an OnStep and a ZWO test (7.0.1)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4403",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2027-01-01T00:03:42Z",
+      "additions": 64,
+      "deletions": 31,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "This is an internal test fix for the 7.0 stable version, with no change to how the software behaves for users. Tests for Sky-Watcher and OnStep mounts could fail at random on a slow or busy machine, and a ZWO mount check could fail depending on timing; one of these failures had blocked other changes from being merged. The tests no longer depend on that timing, so a failure should more reliably point to a real problem.",
+      "category": "tests",
+      "summaryHash": "453570d42d16a72a9561318e9ff3e91f9aa1dfa7"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4402,
