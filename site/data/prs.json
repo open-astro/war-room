@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T03:46:45.069Z",
+  "generatedAt": "2027-01-01T04:45:45.166Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4416,
+      "title": "SynScan, iOptron, OnStep, Bisque: the next Connect stops a mount that ignored the stop of a MoveAxis time limit (#4408)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4416",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2027-01-01T03:58:49Z",
+      "additions": 870,
+      "deletions": 22,
+      "changedFiles": 13,
+      "labels": [],
+      "summary": "Telescope mounts from four families (SynScan, iOptron, OnStep and Bisque) could keep turning with no time limit if they ignored the automatic safety stop and then ignored a second stop too. The software now remembers that the stop was never confirmed and sends another one as soon as someone reconnects; on Bisque mounts it is sent only once and cannot be checked. A side effect is that a mount already at rest may get one unneeded stop, which on the other three families could also interrupt a move another app had just started. This was tested only with simulated mounts, and Sky-Watcher mounts will get the same fix separately.",
+      "category": "fix",
+      "summaryHash": "13deac86d3364293cb0d9e22634c25f537ab65b3"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2541,
+      "title": "Read the polar error from guiding only without Dec pulses (#2524)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2541",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2027-01-01T03:55:56Z",
+      "additions": 496,
+      "deletions": 481,
+      "changedFiles": 24,
+      "labels": [],
+      "summary": "The app's estimate of how far off the telescope's polar alignment is, taken during guiding, could be badly wrong: on one night a true error of about 18 arcminutes was shown as 48.6 and 27.8, both marked reliable. It now measures only while the guider is not sending north-south corrections, because slack in the gears can swallow those corrections and distort the result. If there is not enough correction-free time, the app shows \"n/a\" with an explanation instead of a misleading number, and older figures made the previous way no longer appear in the Library. It has not yet been tried on real equipment; that is planned for the beta.",
+      "category": "fix",
+      "summaryHash": "efe94ee77bdd7d4634e142b934bb4dc4f524dbb1"
+    },
     {
       "repo": "open-astro/araos-ioptron-imate-h6",
       "number": 11,
