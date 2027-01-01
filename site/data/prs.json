@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T14:39:38.552Z",
+  "generatedAt": "2027-01-01T15:38:45.053Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4435,
+      "title": "Merge stable/7.0 into main after 7.0.1-beta.1",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4435",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2027-01-01T14:52:10Z",
+      "additions": 3434,
+      "deletions": 258,
+      "changedFiles": 42,
+      "labels": [],
+      "summary": "This brings the fixes from the 7.0.1 beta into the main line of development, so the upcoming 8.0 version does not reintroduce problems that were already solved. Most of them make telescope mounts safer: if a mount ignores repeated commands to stop moving, the software now remembers this and stops it the next time someone connects, across nearly all supported mount brands. Sky-Watcher mounts also retry the stop after a failed move and no longer claim to be tracking the sky in the meantime, and ZWO camera users are now told to unplug and reconnect a camera that fails every exposure. Much of the driver code was too large to be included in the diff provided, so these details rely mainly on the description.",
+      "category": "fix",
+      "summaryHash": "2082070ac07cee03afb062d6a56472a56d34c5b0"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4434,
