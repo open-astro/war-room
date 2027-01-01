@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T01:48:24.343Z",
+  "generatedAt": "2027-01-01T02:47:17.117Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,40 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2539,
+      "title": "Say which settings Ara does not act on, and correct their help (#2466)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2539",
+      "author": "pauleyj",
+      "base": "master",
+      "mergedAt": "2027-01-01T02:24:05Z",
+      "additions": 1215,
+      "deletions": 355,
+      "changedFiles": 45,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "Several settings in the Ara app could be changed and saved even though nothing at the telescope acted on them, so someone could go to sleep trusting a pause, skip or phone alert that would never come. Those settings are now locked, still show their saved value, and carry a short note saying Ara does not act on them yet. Many help texts were also corrected, including the Pushover phone alert instructions, which had led people to enter the wrong key, and the \"Extra logging\" page is now called \"When something breaks\". This makes the app honest about what it does today; it does not make the locked settings work.",
+      "category": "fix",
+      "summaryHash": "b1f2f0e7471384ea16cdd073fde5fdc2183d9197"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4401,
+      "title": "Merge stable/7.0 into main for the 7.0.1 merge-down",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4401",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2027-01-01T02:16:23Z",
+      "additions": 7742,
+      "deletions": 718,
+      "changedFiles": 155,
+      "labels": [],
+      "summary": "This brings the fixes made for the 7.0.1 release into the main version of AlpacaBridge, so the next major release does not bring back problems that were already solved. Most of them make telescope mounts from many brands stop and report their state more reliably, especially after a lost connection or a failed stop command. Others cover focusers, rotators, cameras, power switches, weather readings and saved Wi-Fi hotspot settings. It also includes a few extra mount fixes found while reviewing the merge, and apps will now see an error when a small guiding movement could not be stopped, where before it looked as if it had finished normally.",
+      "category": "fix",
+      "summaryHash": "bfb7efbf8db8ec4e9cfb6c82ef6b2e01b718ccc1"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4410,
