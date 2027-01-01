@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T06:43:57.703Z",
+  "generatedAt": "2027-01-01T07:46:40.150Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,92 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4423,
+      "title": "fix(remotealpaca): the next Connect stops an axis that ignored its time limit stop and the one after it (#4421)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4423",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2027-01-01T07:34:54Z",
+      "additions": 429,
+      "deletions": 54,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "When AlpacaBridge controls a telescope through another server, it automatically stops any manual movement after 60 seconds. If the mount ignored that stop and the next one too, it could keep turning with no time limit; now AlpacaBridge remembers the unconfirmed stop and sends it again the next time someone connects. It does not check whether that repeated stop worked, and in some cases it could also interrupt a movement started by another program using the same server. This was tested only against a simulated server, not a real mount.",
+      "category": "fix",
+      "summaryHash": "2d0ed2dd671144409f0e93dbb6a3e240d6dc25e5"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2542,
+      "title": "Say what the alarm needs to wake you, and call no night good without it, slice 3 (#2467)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2542",
+      "author": "pauleyj",
+      "base": "master",
+      "mergedAt": "2027-01-01T07:14:57Z",
+      "additions": 1427,
+      "deletions": 180,
+      "changedFiles": 45,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The \"Before you sleep\" check no longer says the alarm sound is on when it has been switched off, and it won't call the night good if it knows the safety alarm can't ring. The help and user guide also wrongly said the alarm forces the volume to maximum; they now tell people to turn up their device and keep the app open. This matters because someone trusting the old wording could have slept through a safety alarm. When and how the alarm rings has not changed.",
+      "category": "fix",
+      "summaryHash": "4fd87e39a1942a1931afd2500f97608cd12f2d5c"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2543,
+      "title": "Do not compare the polar error from guiding with a rough Polar Align result (#2525)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2543",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2027-01-01T07:08:06Z",
+      "additions": 170,
+      "deletions": 16,
+      "changedFiles": 16,
+      "labels": [],
+      "summary": "Ara checks how well the mount is lined up with the sky's pole by comparing a figure measured during guiding with the last Polar Align result. When that result was very uncertain, the comparison could almost never show a disagreement, so Ara now gives no verdict and a tooltip explains that the result is too rough to compare. Ara also gives a more accurate reason when a guiding run ends too early to produce a figure. This has not yet been tested on real equipment.",
+      "category": "fix",
+      "summaryHash": "18e70b689464a7650727b27657cb38989c2d6e5e"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4364,
+      "title": "Run the Open-Meteo fake through ConformU",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4364",
+      "author": "df1nrr",
+      "base": "main",
+      "mergedAt": "2027-01-01T06:47:57Z",
+      "additions": 175,
+      "deletions": 3,
+      "changedFiles": 6,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The Open-Meteo weather driver is now included in the automated checks that confirm drivers follow the astronomy equipment standard, so future changes that break it should be caught early. Its first run passed with no errors or warnings, using simulated weather data rather than the live service. This is an internal testing change, and nothing in the product itself changes.",
+      "category": "ci",
+      "summaryHash": "fbbc256bfbe38f5db32414e52c7e4487de6bdf41"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2540,
+      "title": "Wait for a lost filter wheel, then pause, so no frame goes through the old filter (#2450)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2540",
+      "author": "pauleyj",
+      "base": "master",
+      "mergedAt": "2027-01-01T06:46:30Z",
+      "additions": 1941,
+      "deletions": 178,
+      "changedFiles": 42,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "If the filter wheel drops out or fails to change filters during an imaging plan, Ara no longer carries on taking pictures through the wrong filter. It waits up to two minutes for a lost wheel to come back, then pauses and asks for help if the filter still hasn't changed; pressing Resume tries again. The pause applies when the step is set to continue after errors, which previously let the plan carry on. Ara is also better at finding the filter a plan asks for, and at handling wheels that refuse commands while they are still turning.",
+      "category": "fix",
+      "summaryHash": "316ecada4c15659caa6ddb531074a8b4feca3148"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4422,
