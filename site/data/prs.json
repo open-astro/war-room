@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T00:49:09.769Z",
+  "generatedAt": "2027-01-01T01:48:24.343Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4410,
+      "title": "test: settle the mutation survivors of the Player One camera identity (#4125)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4410",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2027-01-01T01:30:47Z",
+      "additions": 62,
+      "deletions": 36,
+      "changedFiles": 5,
+      "labels": [],
+      "summary": "This adds tests for how Player One cameras are identified by their saved serial numbers, with no change to the software users run. The new tests check that cameras without a serial number are still treated as separate cameras, that only valid serial numbers are accepted, and that damaged saved entries are cleaned up. They close 10 gaps that the project's weekly test-quality check was expected to flag in its next run on 2 January, and that weekly check now also covers the newer camera identity code.",
+      "category": "tests",
+      "summaryHash": "0a76fc6363651f99eb61c9cd03132b0855b717af"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4409,
+      "title": "test: make the shared code's branch coverage independent of timing (#3371)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4409",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2027-01-01T01:30:47Z",
+      "additions": 292,
+      "deletions": 8,
+      "changedFiles": 8,
+      "labels": [],
+      "summary": "This is a tests-only change that makes the project's measurement of how much code its tests exercise more consistent from run to run. Some rare situations, such as disconnecting a telescope mount while it is still confirming a stop, were previously tested only when the timing happened to line up; new and adjusted tests now trigger them on purpose. Steady results are needed before the team can use this measurement to block pull requests. For now it still only reports, and a few other telescope mounts still need the same work.",
+      "category": "tests",
+      "summaryHash": "f5cb723bfe05282671e3b5d816c718e9d3da9738"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2536,
