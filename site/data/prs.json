@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T09:43:34.467Z",
+  "generatedAt": "2027-01-01T09:48:32.923Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4428,
+      "title": "Release 7.0.1-beta.1",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4428",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2027-01-01T09:44:41Z",
+      "additions": 159,
+      "deletions": 3,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "This prepares the first beta of version 7.0.1, a patch release made up mostly of fixes for telescope mounts that did not stop when they should. Most of those fixes have only been tried on simulated devices, so the beta lets testers check them on real equipment before the final release. The change itself only updates version labels and dates and adds release notes; the fixes were merged earlier. Merging it does not publish the beta, which happens in a separate step once a final round of checks is done.",
+      "category": "chore",
+      "summaryHash": "db7d569130b6849b2b10d2c76e83b5ed67ed2e13"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2545,
