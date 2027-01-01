@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T09:48:32.923Z",
+  "generatedAt": "2027-01-01T11:41:52.302Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,42 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2537,
+      "title": "Send a block's steps to the block's target, or nowhere (#2501)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2537",
+      "author": "pauleyj",
+      "base": "master",
+      "mergedAt": "2027-01-01T11:20:39Z",
+      "additions": 3213,
+      "deletions": 724,
+      "changedFiles": 55,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The telescope now only moves to a target that people can see in the observing plan. Before, a newly added target block held a hidden default position, and the telescope could be sent there by mistake and lose the night. The app now shows that target and lets you edit it; if it is left empty, the move fails before the telescope starts, the rest of that block is skipped, and the plan carries on. Resuming, returning after bad weather and automatic re-centering now also generally return to the place the plan last pointed at, rather than an outdated copy.",
+      "category": "fix",
+      "summaryHash": "307bf85894270d861b99186a3f31e4b95067f501"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2548,
+      "title": "Show no stopped picture as live, and end old turning advice, slice 2 (#2502)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2548",
+      "author": "pauleyj",
+      "base": "master",
+      "mergedAt": "2027-01-01T10:47:39Z",
+      "additions": 2021,
+      "deletions": 264,
+      "changedFiles": 47,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "The app no longer presents an old camera picture as if it were live. If Live View ends, the picture goes away and a message says so once; if the telescope computer stops answering, the picture is marked \"LAST\" and the app explains why, while the Stop button stays available. The guide camera views and the advice for turning the camera by hand follow similar rules, so nobody focuses or turns the camera based on outdated information. Live View also now opens with the whole picture in view, and shows up again here if another device restarts it.",
+      "category": "fix",
+      "summaryHash": "e6175ef0b6ba0dd298a0df9eef244377e362c586"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4428,
