@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T13:40:25.509Z",
+  "generatedAt": "2027-01-01T14:39:38.552Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,40 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4434,
+      "title": "test: take the last two HTTP server branches reached only by chance (#3371)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4434",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2027-01-01T14:04:48Z",
+      "additions": 51,
+      "deletions": 2,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "This is a tests-only change; the server that connects telescope equipment behaves exactly as before. It adds two tests for situations that automated checks previously hit only by chance: shutting down the device-discovery listener while it is receiving a message, and closing a connection while the other side is still sending data. Making these results consistent from run to run is a step toward letting the project automatically block changes that reduce test coverage, though for now that check still only reports.",
+      "category": "tests",
+      "summaryHash": "17e4d7868a7b77406a45bcaa34f5604932a228f9"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2551,
+      "title": "Stop a plan at a lighter dawn and say why on a night without full dark, slice 4 (#2501)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2551",
+      "author": "pauleyj",
+      "base": "master",
+      "mergedAt": "2027-01-01T13:58:55Z",
+      "additions": 1735,
+      "deletions": 157,
+      "changedFiles": 28,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "On summer nights far from the equator, when the sky never gets fully dark, imaging plans had no dawn stop and kept taking pictures into daylight. Plans started on such a night now stop at the next lighter stage of dawn that is still to come, and the app shows which dawn and what time, or says \"No dawn stop\" if there is none. Several screens also now explain that it does not get fully dark tonight, instead of asking for a location that was already set or giving a misleading reason for an empty target list. When someone starts a custom sequence with \"Stop at dawn\" ticked, a stop that can no longer happen may be moved to a dawn that will, and the app tells them when it does this.",
+      "category": "fix",
+      "summaryHash": "b36f05d42fa07d5c118a69abdbc92bc1d472ee8d"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2550,
