@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T12:41:05.038Z",
+  "generatedAt": "2027-01-01T13:40:25.509Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,42 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2550,
+      "title": "Make a second queue removal wait for the first, and remove by name, slice 3 (#2501)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2550",
+      "author": "pauleyj",
+      "base": "master",
+      "mergedAt": "2027-01-01T13:38:20Z",
+      "additions": 920,
+      "deletions": 126,
+      "changedFiles": 14,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "In Simple Mode, quickly removing two targets from the night's queue now removes the two you picked. Before, on a slow connection, the telescope could drop the wrong target or bring back a removed one without the list showing it. Removals and Undo now happen one after the other, while Pause, Resume and Skip still work during a removal. Other queue changes that used to be silently ignored while the queue was updating now show a message, and removing a target while the plan is starting is refused with an explanation.",
+      "category": "fix",
+      "summaryHash": "cdda193b0364fcb8c1a36c6d53fe18894f22cb11"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2549,
+      "title": "Show a device's state as old until it answers after a return, slice 4 (#2502)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2549",
+      "author": "pauleyj",
+      "base": "master",
+      "mergedAt": "2027-01-01T13:16:42Z",
+      "additions": 1788,
+      "deletions": 401,
+      "changedFiles": 34,
+      "labels": [
+        "safe-to-review"
+      ],
+      "summary": "When you return to the app after it was asleep or lost its connection, devices no longer show an old status such as \"Safe\" or \"Guiding\" as if it were current. Each device is shown as still being read until it answers, and one that stays silent says so without holding up the others. Most controls are unavailable during that wait, but Stop stays available for a device that was moving, and the mount can still be parked. Device pages also keep your scroll position and anything you had typed.",
+      "category": "fix",
+      "summaryHash": "cc7ac4facfda9441e854c370ed1c98cd7647251f"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4412,
