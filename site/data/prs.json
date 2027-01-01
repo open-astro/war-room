@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T05:44:57.224Z",
+  "generatedAt": "2027-01-01T06:43:57.703Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4422,
+      "title": "fix(skywatcher): the next Connect stops an axis that ignored its time limit stop and the one after it (#4408)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4422",
+      "author": "diegopereiran",
+      "base": "stable/7.0",
+      "mergedAt": "2027-01-01T06:34:04Z",
+      "additions": 348,
+      "deletions": 16,
+      "changedFiles": 7,
+      "labels": [],
+      "summary": "Sky-Watcher telescope mounts connected directly could keep turning with no time limit if they ignored both the automatic safety stop and the stop that followed it. The software now remembers that the safety stop was never confirmed, so the next time someone connects it stops the mount and checks that it really stopped; it also no longer interrupts normal tracking after a brief connection drop once the issue has been settled. One side effect is that reconnecting after an unconfirmed stop will halt whatever the mount is doing at that moment, even if another app started it. This was tested only on simulated mounts, and the change also fixes an unrelated unreliable test.",
+      "category": "fix",
+      "summaryHash": "3ead4f0cf08dccccb1a60f16da4fb3e8d3a5f1b1"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4418,
