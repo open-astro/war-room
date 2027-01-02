@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T15:38:45.053Z",
+  "generatedAt": "2027-01-02T00:31:23.371Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,70 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4438,
+      "title": "Record 0006: name the last read's timeout in the CGX guide wait (#4315)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4438",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2027-01-02T00:04:31Z",
+      "additions": 4,
+      "deletions": 1,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "Corrects one passage in the project's written design records about how long a Celestron CGX mount command waits for a guiding correction to finish. The wait can run slightly longer than the record said (up to half a second more on USB, or one second on a network connection), and the record now says so and explains why. This is a documentation change only; the software behaves as before.",
+      "category": "docs",
+      "summaryHash": "cbfcbaa62365c6b3b74f4f573c7db6e8ce6ab510"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4440,
+      "title": "test: settle the survivors that #4435 would add to the weekly mutation run",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4440",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2027-01-02T00:04:31Z",
+      "additions": 195,
+      "deletions": 94,
+      "changedFiles": 12,
+      "labels": [],
+      "summary": "Internal testing work with no change to how the product behaves. It adds and extends tests for several telescope mounts (Sky-Watcher, Celestron, iOptron and Remote Alpaca) and the ZWO camera, mostly around stopping a mount safely. It also updates the weekly check that looks for gaps in the tests, so that recent driver changes don't make it fail. Six more gaps were accepted with a written reason rather than covered by a new test.",
+      "category": "tests",
+      "summaryHash": "879af52953a061ade13ff2be9bc8ecd3bf9aa0f2"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4441,
+      "title": "fix(rainbowastro): a lost GOTO after an AbortSlew is reported in time; settle two Sky-Watcher tests",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4441",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2027-01-02T00:03:20Z",
+      "additions": 58,
+      "deletions": 33,
+      "changedFiles": 6,
+      "labels": [],
+      "summary": "Fixes a problem with Rainbow Astro mounts where a slew command that never reached the mount, sent right after an aborted slew, could look as if it was still running until the slew's time limit. The driver now reports the failure within a few seconds, and the same correction applies to parking and finding home. It has not been tried on a real Rainbow Astro mount. The change also repairs two Sky-Watcher tests that sometimes failed at random.",
+      "category": "fix",
+      "summaryHash": "6f9e3f34007a8be2c4ef5f8c47199006ba438f57"
+    },
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4439,
+      "title": "test: take two ZWO branches reached only by chance (#3371)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4439",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2027-01-02T00:02:09Z",
+      "additions": 79,
+      "deletions": 3,
+      "changedFiles": 4,
+      "labels": [],
+      "summary": "Internal test improvements for ZWO cameras and mounts, with no change to how the product behaves. Two new tests cover situations that automated checks previously reached only by chance: cancelling an exposure before it starts, and losing the mount connection while a slew is being set up. An existing test now also confirms that disconnecting stops a moving mount, and another that sometimes failed at random has been fixed.",
+      "category": "tests",
+      "summaryHash": "ba457b049365e845e81ba2ac68a9e69e9e18e5e5"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4435,
