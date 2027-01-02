@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T02:30:12.222Z",
+  "generatedAt": "2027-01-02T03:29:26.977Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-guider",
+      "number": 379,
+      "title": "Release 3.2.1",
+      "url": "https://github.com/open-astro/openastro-guider/pull/379",
+      "author": "joeytroy",
+      "base": "main",
+      "mergedAt": "2027-01-02T02:45:56Z",
+      "additions": 123,
+      "deletions": 1,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "This prepares version 3.2.1 of the telescope guiding software, a fix release that bundles everything merged since 3.2.0. This change itself only updates the version number, the changelog and the release notes; the fixes were merged earlier, and the release is published once the merged change is tagged. The notes describe more accurate guiding and calibration, fewer interruptions at night and more honest advice from the Guiding Assistant. Users are told to update when they are not guiding, calibrate once more afterwards and rebuild any defect map, and the notes say the new multi-star guiding has so far been compared with the old one only in simulation, not on a real mount.",
+      "category": "chore",
+      "summaryHash": "9a1629c3ccd11de6a5d32bc8cff9f7bd557c7056"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4442,
