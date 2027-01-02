@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T07:26:13.436Z",
+  "generatedAt": "2027-01-02T17:18:12.406Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2556,
+      "title": "Add the Remote access page: Tailscale on and off from the app (#2552)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2556",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2027-01-02T16:20:55Z",
+      "additions": 3112,
+      "deletions": 18,
+      "changedFiles": 31,
+      "labels": [],
+      "summary": "The app has a new Remote access page in Settings that lets people reach their telescope rig from another network through Tailscale, a private network between their own devices. They press Turn on and sign in, or scan a code with their phone, instead of setting it up by typing commands on the rig's computer; they can also turn it off or unlink the account there, even while the rig is busy. It depends on a newer version of AlpacaBridge, the companion software on the rig's computer, and until that is released the page will say AlpacaBridge is too old and point to the updates page. The author notes it has not yet been tried with a real Tailscale account or real hardware.",
+      "category": "feature",
+      "summaryHash": "5e0f6d0c9cecf4cd9d044be8409dd6ab2db61db0"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2555,
