@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T03:29:26.977Z",
+  "generatedAt": "2027-01-02T04:28:46.756Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2554,
+      "title": "Release 0.9.0-beta.1",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2554",
+      "author": "joeytroy",
+      "base": "stable/0.9",
+      "mergedAt": "2027-01-02T03:56:59Z",
+      "additions": 176,
+      "deletions": 203,
+      "changedFiles": 12,
+      "labels": [],
+      "summary": "This prepares OpenAstro Ara's first public release, a beta numbered 0.9.0-beta.1, so testers will be able to install ready-made versions instead of building everything themselves. It updates the version number throughout, adds release notes in place of an outdated 1.0.0 draft, and revises the install pages to explain where to get the beta. The server package now also recommends a slightly newer version of the companion Guider program (3.2.1). The beta is not published by this change alone: a maintainer still has to tag the release, and the author warns not to do so until Guider 3.2.1 is available to download, or existing servers will not update.",
+      "category": "chore",
+      "summaryHash": "22cfa738f88d179b15a3547116af0b91e7df8c0b"
+    },
     {
       "repo": "open-astro/openastro-guider",
       "number": 379,
