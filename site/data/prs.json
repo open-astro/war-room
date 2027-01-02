@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T04:28:46.756Z",
+  "generatedAt": "2027-01-02T07:26:13.436Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,38 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2555,
+      "title": "Remember a rig by its Tailscale name (#2552)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2555",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2027-01-02T07:20:27Z",
+      "additions": 559,
+      "deletions": 9,
+      "changedFiles": 14,
+      "labels": [],
+      "summary": "People who reach their telescope computer (\"rig\") through Tailscale, a private remote-access network, can now tick a box to have the app remember its full Tailscale name instead of typing it every time. Saved rigs appear in their own list on the connect screen, where one tap connects and a bin button forgets them; the app never connects to them by itself. It also warns if a different rig answers at a saved name, and suggests checking Tailscale when nothing answers. The author notes this has not yet been tried over a real Tailscale network or on real hardware.",
+      "category": "feature",
+      "summaryHash": "8c7221477a27d95a4b60b22caf404f1cce4f2683"
+    },
+    {
+      "repo": "open-astro/openastro-ara",
+      "number": 2553,
+      "title": "Leave a Tailscale network out of the search for a rig (#2552)",
+      "url": "https://github.com/open-astro/openastro-ara/pull/2553",
+      "author": "joeytroy",
+      "base": "master",
+      "mergedAt": "2027-01-02T06:40:00Z",
+      "additions": 10,
+      "deletions": 0,
+      "changedFiles": 3,
+      "labels": [],
+      "summary": "When the app searches for a telescope computer, it no longer looks through a Tailscale private network on Linux and Windows. Previously it mistook Tailscale for the local network and contacted addresses there, which it already avoided doing for other VPNs. People who connect through Tailscale need to type in the address themselves, as the search will not find it. The author has not tested this on a computer with Tailscale installed.",
+      "category": "fix",
+      "summaryHash": "f3481ba81f88c6be6a31eba7dd77cfb5c821c6e9"
+    },
     {
       "repo": "open-astro/openastro-ara",
       "number": 2554,
