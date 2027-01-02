@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T00:31:23.371Z",
+  "generatedAt": "2027-01-02T02:30:12.222Z",
   "repos": [
     "open-astro/AlpacaBridge",
     "open-astro/araos-ioptron-imate-h6",
@@ -18,6 +18,22 @@
     "open-astro/phdlogview"
   ],
   "prs": [
+    {
+      "repo": "open-astro/AlpacaBridge",
+      "number": 4442,
+      "title": "test(synscan): leave the GOTO of an Alt-Az Park unanswered (#3371)",
+      "url": "https://github.com/open-astro/AlpacaBridge/pull/4442",
+      "author": "diegopereiran",
+      "base": "main",
+      "mergedAt": "2027-01-02T02:07:44Z",
+      "additions": 42,
+      "deletions": 0,
+      "changedFiles": 2,
+      "labels": [],
+      "summary": "This is a test-only change; nothing about how the software controls telescopes is different. It adds an automated test for SynScan mounts of the Alt-Az type (which move up/down and left/right), covering what happens when the mount is told to park but never replies to the move command. The test confirms that the park fails with a timeout, a stop is sent, the move is not repeated, and the mount is not reported as parked. Until now this situation was only exercised by chance in some automated runs, which made the project's test coverage comparison too inconsistent to use for blocking changes; more stable runs are still needed before that check can be enforced.",
+      "category": "tests",
+      "summaryHash": "81da34c993fdc5885b064916104f4919cbecc884"
+    },
     {
       "repo": "open-astro/AlpacaBridge",
       "number": 4438,
